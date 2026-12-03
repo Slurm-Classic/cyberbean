@@ -35,12 +35,14 @@
 param(
     [ValidateSet('core', 'dlc', 'all')]
     [string]$Source = 'all',
-    [string]$OutRoot = (Join-Path $PSScriptRoot '..\data\raw'),
+    [string]$OutRoot,
     [string]$Ref = 'dev'
 )
 
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
+
+if (-not $OutRoot) { $OutRoot = Join-Path $PSScriptRoot '..\data\raw' }
 
 $repos = [ordered]@{
     core = @{ Id = 22820629; Label = 'Core rulebook' }

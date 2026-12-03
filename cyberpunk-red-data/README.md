@@ -5,9 +5,14 @@ scaffold for a free character manager.
 
 **Status**
 
-- **1,591** catalog entries merged from two upstream repos
-- **44** source-book codes (COR, BLC, IR3, DGD, TGT, …) attached to every item
-- Book prose stripped by default, with a CI gate to keep it out
+- **1,609** catalog entries merged from two upstream repos
+- **44** source-book codes (COR, BLC, IR3, DGD, TGT, …) attached to tagged items
+- **117** real roll tables (Foundry folder stubs and the empty "DV Generic"
+  template are removed)
+- **198** `installedItems.list` links, all resolving to catalog entries
+  (26 install-tree children are promoted into the catalog)
+- Book prose stripped by default, with a prose gate **and** a structural
+  integrity gate to keep it out
 - App scaffold in `../cyberpunk-red-app` (React + TypeScript + Vite, static)
 
 ```
@@ -17,16 +22,17 @@ cyberpunk-red-data/
 ├─ scripts/
 │  ├─ fetch-packs.ps1         ← downloads core + DLC YAML (~1.8 MB total)
 │  ├─ convert-packs.ps1       ← merge, tag source codes, dedupe → JSON
-│  └─ verify-no-prose.ps1     ← CI gate: fails if book text is present
+│  ├─ verify-no-prose.ps1     ← gate: fails if book text is present
+│  └─ verify-data.ps1         ← gate: IDs, install links, table links, counts
 └─ data/
-   ├─ raw/core/packs/         ← 729 core YAML files
-   ├─ raw/dlc/packs/          ← 881 expansion YAML files
+   ├─ raw/core/packs/         ← 729 core YAML files (not committed)
+   ├─ raw/dlc/packs/          ← 881 expansion YAML files (not committed)
    └─ cpr/
-      ├─ items.json           ← 1,591 normalized entries
+      ├─ items.json           ← 1,609 normalized entries (compact JSON)
       ├─ by-type/*.json       ← one file per type
       ├─ roles.json           ← flat role + role-ability view
       ├─ book-codes.json      ← code → book legend for UI badges
-      └─ manifest.json        ← counts, provenance, timestamp
+      └─ manifest.json        ← counts, provenance, integrity counters
 ```
 
 ---
@@ -36,12 +42,12 @@ cyberpunk-red-data/
 | Type | Count |
 |---|---:|
 | weapon | 282 |
-| cyberware | 227 |
+| cyberware | 231 |
 | gear | 223 |
+| itemUpgrade | 162 |
 | skill | 147 |
-| itemUpgrade | 140 |
-| rollTable (DV, lifepath, encounters, critical injuries) | 126 |
-| ammo | 107 |
+| rollTable (DV, lifepath, encounters, critical injuries) | 117 |
+| ammo | 108 |
 | clothing | 92 |
 | armor | 64 |
 | vehicle | 63 |
@@ -72,50 +78,50 @@ but a high `appearsIn`: Danger Gal Dossier mostly reprints Black Chrome gear.
 
 | Code | Book | Originals | Appears in |
 |---|---|---:|---:|
-| COR | Cyberpunk RED (core) | 739 | 739 |
-| BLC | Black Chrome | 199 | 199 |
-| BCP | Black Chrome+ | 21 | 21 |
-| IR1 | Interface RED v1 | 0 | 27 |
-| IR2 | Interface RED v2 | 1 | 29 |
-| IR3 | Interface RED v3 | 0 | 152 |
-| IR4 | Interface RED v4 | 0 | 73 |
-| IR5 | Interface RED v5 | 0 | 116 |
-| DGD | Danger Gal Dossier | 2 | 36 |
-| DGX | Danger Gal Dossier+ | 0 | 1 |
+| COR | Cyberpunk RED | 739 | 739 |
+| BLC | Black Chrome | 214 | 214 |
 | TGT | Toggle's Temple | 51 | 87 |
-| ELO | Elflines Online | 19 | 19 |
-| ELT | Elflines Online – TCG | 30 | 30 |
-| TSS | Tales of the RED – Street Stories | 16 | 16 |
-| THR | Tales of the RED – Hope Reborn | 2 | 7 |
-| THX | Hope Reborn+ | 2 | 2 |
-| MDC | Mixing Drinks – Changing Lives | 39 | 39 |
+| MDC | Mixing Drinks - Changing Lives | 39 | 39 |
+| ELT | Elflines Online - TCG | 30 | 30 |
 | MWU | Midnight with the Upload | 26 | 26 |
-| AGT | All About Agents | 20 | 20 |
-| DRN | All About Drones | 6 | 6 |
+| VEM | 12 Days of Vehiclemas | 25 | 25 |
+| CUT | 12 Days of Cutimas | 25 | 25 |
+| BCP | Black Chrome+ | 21 | 21 |
+| CTR | Collecting the Random | 20 | 20 |
 | HRP | Hornet's Pharmacy | 20 | 20 |
-| WCG | Woodchipper's Garage | 16 | 16 |
-| NCW | Night City Weather | 15 | 15 |
-| SYW | Spinning Your Wheels | 16 | 16 |
+| AGT | All About Agents | 20 | 20 |
+| TSS | TotR - Street Stories | 20 | 20 |
+| ELO | Elflines Online | 19 | 21 |
+| SYW | Spinning Your Wheels | 17 | 17 |
+| WCG | Woodchipper's Garage | 17 | 17 |
 | GQT | Going Quiet | 17 | 17 |
+| CYM | 12 Days of Cybermas | 16 | 16 |
+| NCW | Night City Weather | 15 | 15 |
 | GMT | Going Metal | 15 | 15 |
+| GUN | 12 Days of Gunmas | 14 | 14 |
+| GER | 12 Days of Gearmas | 14 | 14 |
+| RDM | 12 Days of Redmas | 14 | 14 |
+| MHC | Must Have Cyberware Deals | 13 | 13 |
 | PNK | Dreaded Punknaught | 11 | 11 |
-| MIC | Micro Chrome | 4 | 4 |
-| EXO | Exotics of 2045 | 3 | 9 |
-| SGP | Segotari Power | 6 | 9 |
+| ACL | Achievments & Lootboxes | 10 | 10 |
 | CCH | Cargo Containers & Cube Hotels | 9 | 9 |
 | CCA | Corporate Conapts & Studio Apartments | 8 | 8 |
-| CYC | Cyberchairs | 2 | 2 |
+| SGP | Segotari Power | 6 | 9 |
+| DRN | All About Drones | 6 | 6 |
+| MIC | Micro Chrome | 4 | 4 |
+| EXO | Exotics of 2045 | 3 | 9 |
 | CHR | Chasing the Rabbit | 3 | 3 |
+| THR | TotR - Hope Reborn | 2 | 7 |
+| THX | Hope Reborn+ | 2 | 2 |
+| DGD | Danger Gal Dossier | 2 | 36 |
+| CYC | Cyberchairs | 2 | 2 |
+| IR2 | Interface RED v2 | 1 | 29 |
+| IR5 | Interface RED v5 | 0 | 116 |
+| DGX | Danger Gal Dossier+ | 0 | 1 |
+| IR1 | Interface RED v1 | 0 | 29 |
 | YNB | Your New Best Friend | 0 | 6 |
-| ACL | Achievments & Lootboxes | 10 | 10 |
-| CTR | Collecting the Random | 20 | 20 |
-| VEM | 12 Days of Vehiclemas | 25 | 25 |
-| GUN | 12 Days of Gunmas | 14 | 14 |
-| CYM | 12 Days of Cybermas | 15 | 15 |
-| GER | 12 Days of Gearmas | 13 | 13 |
-| RDM | 12 Days of Redmas | 13 | 13 |
-| CUT | 12 Days of Cutimas | 23 | 23 |
-| MHC | Must Have Cyberware Deals | 13 | 13 |
+| IR4 | Interface RED v4 | 0 | 73 |
+| IR3 | Interface RED v3 | 0 | 155 |
 
 Full machine-readable legend: `data/cpr/book-codes.json`
 (`{ code, book, count, appearsIn, auto }`).
@@ -155,6 +161,7 @@ cd cyberpunk-red-data
 ./scripts/fetch-packs.ps1          # core + dlc → data/raw/*/packs
 ./scripts/convert-packs.ps1        # → data/cpr/*.json
 ./scripts/verify-no-prose.ps1      # must PASS before you publish
+./scripts/verify-data.ps1          # IDs, install/table links, counts must PASS
 ```
 
 Manual archive URLs:
@@ -199,10 +206,22 @@ section **"Virtual Tabletops and Apps."**
 
 - `convert-packs.ps1` removes `system.description` and root `description` by
   default. Use `-IncludeDescriptions` only for a private local build.
+- Source IDs are merged across reprints; genuine ID collisions get a stable
+  suffix instead of being dropped.
+- Install-tree children are promoted into the catalog and
+  `installedItems.list` is rewritten from instance IDs to catalog IDs.
+- Roll-table results are reduced to `{ range, weight, type, description, name,
+  documentId }`; Foundry bookkeeping is removed.
+- JSON is written as UTF-8 **without a BOM**, and input YAML is read with
+  `-Encoding UTF8`. This keeps `Kevlar®` and book titles intact under Windows
+  PowerShell 5.1 as well as PowerShell 7.
 - Roll-table entries (lifepath, encounters, DV charts, critical injuries) are
   retained: the policy explicitly allows randomly generated content and tables.
-- `verify-no-prose.ps1` fails the build if sentence-length prose appears outside
-  roll tables. Run it in CI.
+- `verify-no-prose.ps1` fails the build if sentence-length prose appears
+  outside roll tables, and enforces a wider 600-character cap inside them.
+  Run it in CI.
+- `verify-data.ps1` fails on duplicate IDs, dangling install/table links,
+  count mismatches, folder stubs, and replacement characters.
 - The Foundry **code** is GPL-3.0; the **content** is RTG's. If you copy their
   JavaScript, your app inherits GPL-3.0. Reimplementing the rules is cleaner.
 

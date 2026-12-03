@@ -14,29 +14,24 @@ This is a two-part project:
 
 **Working**
 
-- Production build passes (`npm run build`), TypeScript clean.
-- 1,591 catalog entries from the core book and 30+ expansions / DLC.
+- Production build passes (`npm run build`), TypeScript clean, 14 rules tests pass.
+- 1,609 catalog entries from the core book and 30+ expansions / DLC.
 - Character sheet: stats, derived HP / Seriously Wounded / Death Save,
-  Humanity, 147 skills with rolls, role rank + themes, gear browser with
-  source-book badges, weapons/armor/cyberware/gear lists, dice log.
+  permanent Humanity, current EMP, 147 skills with rolls, role rank + themes,
+  gear browser with source-book badges, weapons/armor/cyberware/gear lists,
+  dice log, critical injuries and death saves.
 - Multiple characters, autosave, JSON import/export, per-Role accent themes.
-- Data pipeline produces valid JSON and the current dataset has no prose
-  leakage (checked manually while the CI script is repaired).
+- Data pipeline produces valid, compact UTF-8 JSON; prose and structural gates
+  pass (unique IDs, resolved install links, clean roll tables, 44 book codes).
 
 **Known gaps / where it stopped**
 
-- Humanity loss is recomputed from currently-installed cyberware, so removing
-  chrome restores Humanity; current EMP is displayed but not used for rolls.
-- Wound penalties, death saves, and critical injuries are not applied.
 - Combat rolls dice but does not resolve damage through armor.
 - ROF 2/3, autofire, suppressive fire, magazines, ammo, and weapon upgrades
   are not wired.
 - Inventory is collapsed into `gear[]`; vehicles, drugs, decks, programs,
   clothing, ammo, and upgrades have no mechanics.
 - Six of ten roles have no structured ability data.
-- Data pipeline: broken dedupe loses one item and some reprint codes;
-  213/213 `installedItems.list` references dangle; 8 folder stubs are emitted
-  as roll tables; `verify-no-prose.ps1` fails under Windows PowerShell 5.1.
 
 See the README inside each folder for details.
 
@@ -67,6 +62,7 @@ cd cyberpunk-red-data
 ./scripts/fetch-packs.ps1
 ./scripts/convert-packs.ps1
 ./scripts/verify-no-prose.ps1
+./scripts/verify-data.ps1
 ```
 
 Then copy `data/cpr/items.json` and `data/cpr/book-codes.json` into

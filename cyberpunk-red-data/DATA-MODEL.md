@@ -121,8 +121,7 @@ export interface Cyberware extends CatalogBase {
     isFoundational: boolean;      // foundational vs. optional
     isWeapon: boolean;
     isElectronic: boolean;
-    slots: number;
-    installedItems: InstalledItems;
+    installedItems: InstalledItems;   // slot count lives here
     price: { market: number };
     sources: SourceRef[];
   };
@@ -133,7 +132,7 @@ export interface InstalledItems {
   allowedTypes: string[];         // ["itemUpgrade","ammo"]
   slots: number;
   usedSlots: number;
-  list: string[];                 // child catalog IDs
+  list: string[];                 // child CATALOG IDs (resolved by the pipeline)
 }
 
 export interface Armor extends CatalogBase {
@@ -157,8 +156,11 @@ export interface RollTable extends CatalogBase {
   type: "rollTable";
   results: Array<{
     range: [number, number];
-    description: string;          // DV value or table text
     weight: number;
+    type?: "text" | "document";
+    description?: string;         // DV value or table text
+    name?: string;
+    documentId?: string;          // resolved catalog id, when the result links one
   }>;
 }
 ```
@@ -169,7 +171,7 @@ export interface RollTable extends CatalogBase {
 ## Character (your own table)
 
 ```ts
-export type WoundState = "unharmed" | "lightly" | "seriously" | "mortally" | "dead";
+export type WoundState = "unharmed" | "seriously" | "mortally";
 
 export interface Character {
   id: string;
@@ -190,6 +192,12 @@ export interface Character {
   weapons: EquippedItem[];
   armor: EquippedItem[];
   gear: EquippedItem[];
+
+  /** Permanent Humanity lost to cyberware. Removing chrome does not refund it. */
+  humanityLoss: number;
+  /** Catalog IDs of current Critical Injuries; each can add +1 to Death Saves. */
+  criticalInjuries: string[];
+  dead?: boolean;
 
   eurobucks: number;
   lifepath?: Lifepath;
@@ -217,11 +225,13 @@ export interface DerivedStats {
   maxHP: number;
   currentHP: number;
   seriouslyWounded: number;       // ceil(maxHP / 2)
-  deathSave: number;              // BODY (verify against your printing)
+  deathSave: number;              // BODY
+  deathSaveTarget: number;        // BODY - Critical Injury penalty
   woundState: WoundState;
+  actionPenalty: number;          // 0, -2 (Seriously), -4 (Mortally)
 
   humanityMax: number;            // EMP x 10 at creation
-  humanityCurrent: number;
+  humanityCurrent: number;        // max - permanent humanityLoss
   empCurrent: number;             // floor(humanityCurrent / 10)
   cyberwarePsychosis: boolean;    // humanityCurrent <= 0
 
@@ -251,8 +261,10 @@ export interface DerivedStats {
 | Max HP | `10 + 5 × ceil((BODY + WILL) / 2)` |
 | Humanity | starts at `EMP × 10`; cyberware subtracts static or rolled loss |
 | EMP | `floor(humanity / 10)` |
-| Seriously Wounded | `ceil(maxHP / 2)` (confirmed upstream) |
-| Death Save | roll `1d10` under BODY when mortally wounded |
+| Seriously Wounded | `ceil(maxHP / 2)`; −2 to all Actions |
+| Mortally Wounded | 0 HP; −4 to Actions and −6 MOVE; Death Save each turn |
+| Death Save | roll `1d10` under BODY minus Critical Injury penalty; natural 10 fails |
+| Critical Injuries | each `deathSaveIncrease` injury adds +1 to the Death Save target penalty |
 | Armor | SP reduces damage per location; ablate by 1 per penetrating hit |
 | Autofire | consumes 10 rounds, DV table lookup, damage multiplier |
 

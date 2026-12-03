@@ -1,266 +1,347 @@
 {
-  "generatedAt": "2026-12-02T15:45:17Z",
-  "sources": [
-    "https://gitlab.com/cyberpunk-red-team/fvtt-cyberpunk-red-core",
-    "https://gitlab.com/cyberpunk-red-team/fvtt-cyberpunk-red-dlc"
-  ],
-  "sourceLicense": "GPL-3.0 (code); game content (c) R. Talsorian Games, used under the Homebrew Content Policy",
-  "includesProse": false,
-  "totalItems": 1591,
-  "countsByType": [
-    {
-      "type": "weapon",
-      "count": 282
-    },
-    {
-      "type": "cyberware",
-      "count": 227
-    },
-    {
-      "type": "gear",
-      "count": 223
-    },
-    {
-      "type": "skill",
-      "count": 147
-    },
-    {
-      "type": "itemUpgrade",
-      "count": 140
-    },
-    {
-      "type": "rollTable",
-      "count": 126
-    },
-    {
-      "type": "ammo",
-      "count": 107
-    },
-    {
-      "type": "clothing",
-      "count": 92
-    },
-    {
-      "type": "armor",
-      "count": 64
-    },
-    {
-      "type": "vehicle",
-      "count": 63
-    },
-    {
-      "type": "drug",
-      "count": 45
-    },
-    {
-      "type": "criticalInjury",
-      "count": 32
-    },
-    {
-      "type": "cyberdeck",
-      "count": 18
-    },
-    {
-      "type": "program",
-      "count": 15
-    },
-    {
-      "type": "role",
-      "count": 10
-    }
-  ],
-  "countsByBook": [
-    {
-      "code": "COR",
-      "book": "Cyberpunk RED",
-      "count": 739
-    },
-    {
-      "code": "BLC",
-      "book": "Black Chrome",
-      "count": 199
-    },
-    {
-      "code": "TGT",
-      "book": "Toggle's Temple",
-      "count": 51
-    },
-    {
-      "code": "MDC",
-      "book": "Mixing Drinks — Changing Lives",
-      "count": 39
-    },
-    {
-      "code": "ELT",
-      "book": "Elflines Online — TCG",
-      "count": 30
-    },
-    {
-      "code": "MWU",
-      "book": "Midnight with the Upload",
-      "count": 26
-    },
-    {
-      "code": "VEM",
-      "book": "12 Days of Vehiclemas",
-      "count": 25
-    },
-    {
-      "code": "CUT",
-      "book": "12 Days of Cutimas",
-      "count": 23
-    },
-    {
-      "code": "BCP",
-      "book": "Black Chrome+",
-      "count": 21
-    },
-    {
-      "code": "HRP",
-      "book": "Hornet's Pharmacy",
-      "count": 20
-    },
-    {
-      "code": "CTR",
-      "book": "Collecting the Random",
-      "count": 20
-    },
-    {
-      "code": "AGT",
-      "book": "All About Agents",
-      "count": 20
-    },
-    {
-      "code": "ELO",
-      "book": "Elflines Online",
-      "count": 19
-    },
-    {
-      "code": "GQT",
-      "book": "Going Quiet",
-      "count": 17
-    },
-    {
-      "code": "SYW",
-      "book": "Spinning Your Wheels",
-      "count": 16
-    },
-    {
-      "code": "TSS",
-      "book": "TotR — Street Stories",
-      "count": 16
-    },
-    {
-      "code": "WCG",
-      "book": "Woodchipper's Garage",
-      "count": 16
-    },
-    {
-      "code": "NCW",
-      "book": "Night City Weather",
-      "count": 15
-    },
-    {
-      "code": "GMT",
-      "book": "Going Metal",
-      "count": 15
-    },
-    {
-      "code": "CYM",
-      "book": "12 Days of Cybermas",
-      "count": 15
-    },
-    {
-      "code": "GUN",
-      "book": "12 Days of Gunmas",
-      "count": 14
-    },
-    {
-      "code": "RDM",
-      "book": "12 Days of Redmas",
-      "count": 13
-    },
-    {
-      "code": "GER",
-      "book": "12 Days of Gearmas",
-      "count": 13
-    },
-    {
-      "code": "MHC",
-      "book": "Must Have Cyberware Deals",
-      "count": 13
-    },
-    {
-      "code": "PNK",
-      "book": "Dreaded Punknaught",
-      "count": 11
-    },
-    {
-      "code": "ACL",
-      "book": "Achievments & Lootboxes",
-      "count": 10
-    },
-    {
-      "code": "CCH",
-      "book": "Cargo Containers & Cube Hotels",
-      "count": 9
-    },
-    {
-      "code": "CCA",
-      "book": "Corporate Conapts & Studio Apartments",
-      "count": 8
-    },
-    {
-      "code": "DRN",
-      "book": "All About Drones",
-      "count": 6
-    },
-    {
-      "code": "SGP",
-      "book": "Segotari Power",
-      "count": 6
-    },
-    {
-      "code": "MIC",
-      "book": "Micro Chrome",
-      "count": 4
-    },
-    {
-      "code": "CHR",
-      "book": "Chasing the Rabbit",
-      "count": 3
-    },
-    {
-      "code": "EXO",
-      "book": "Exotics of 2045",
-      "count": 3
-    },
-    {
-      "code": "DGD",
-      "book": "Danger Gal Dossier",
-      "count": 2
-    },
-    {
-      "code": "CYC",
-      "book": "Cyberchairs",
-      "count": 2
-    },
-    {
-      "code": "THR",
-      "book": "TotR — Hope Reborn",
-      "count": 2
-    },
-    {
-      "code": "THX",
-      "book": "Hope Reborn+",
-      "count": 2
-    },
-    {
-      "code": "IR2",
-      "book": "Interface RED v2",
-      "count": 1
-    }
-  ],
-  "autoCodedBooks": [],
-  "parseErrors": 0
+    "generatedAt":  "2026-12-03T02:56:19Z",
+    "sources":  [
+                    "https://gitlab.com/cyberpunk-red-team/fvtt-cyberpunk-red-core",
+                    "https://gitlab.com/cyberpunk-red-team/fvtt-cyberpunk-red-dlc"
+                ],
+    "sourceLicense":  "GPL-3.0 (code); game content (c) R. Talsorian Games, used under the Homebrew Content Policy",
+    "includesProse":  false,
+    "totalItems":  1609,
+    "taggedItems":  1490,
+    "untaggedItems":  119,
+    "countsByType":  [
+                         {
+                             "type":  "weapon",
+                             "count":  282
+                         },
+                         {
+                             "type":  "cyberware",
+                             "count":  231
+                         },
+                         {
+                             "type":  "gear",
+                             "count":  223
+                         },
+                         {
+                             "type":  "itemUpgrade",
+                             "count":  162
+                         },
+                         {
+                             "type":  "skill",
+                             "count":  147
+                         },
+                         {
+                             "type":  "rollTable",
+                             "count":  117
+                         },
+                         {
+                             "type":  "ammo",
+                             "count":  108
+                         },
+                         {
+                             "type":  "clothing",
+                             "count":  92
+                         },
+                         {
+                             "type":  "armor",
+                             "count":  64
+                         },
+                         {
+                             "type":  "vehicle",
+                             "count":  63
+                         },
+                         {
+                             "type":  "drug",
+                             "count":  45
+                         },
+                         {
+                             "type":  "criticalInjury",
+                             "count":  32
+                         },
+                         {
+                             "type":  "cyberdeck",
+                             "count":  18
+                         },
+                         {
+                             "type":  "program",
+                             "count":  15
+                         },
+                         {
+                             "type":  "role",
+                             "count":  10
+                         }
+                     ],
+    "countsByBook":  [
+                         {
+                             "code":  "COR",
+                             "book":  "Cyberpunk RED",
+                             "count":  739,
+                             "appearsIn":  739
+                         },
+                         {
+                             "code":  "BLC",
+                             "book":  "Black Chrome",
+                             "count":  214,
+                             "appearsIn":  214
+                         },
+                         {
+                             "code":  "TGT",
+                             "book":  "Toggle\u0027s Temple",
+                             "count":  51,
+                             "appearsIn":  87
+                         },
+                         {
+                             "code":  "MDC",
+                             "book":  "Mixing Drinks - Changing Lives",
+                             "count":  39,
+                             "appearsIn":  39
+                         },
+                         {
+                             "code":  "ELT",
+                             "book":  "Elflines Online - TCG",
+                             "count":  30,
+                             "appearsIn":  30
+                         },
+                         {
+                             "code":  "MWU",
+                             "book":  "Midnight with the Upload",
+                             "count":  26,
+                             "appearsIn":  26
+                         },
+                         {
+                             "code":  "CUT",
+                             "book":  "12 Days of Cutimas",
+                             "count":  25,
+                             "appearsIn":  25
+                         },
+                         {
+                             "code":  "VEM",
+                             "book":  "12 Days of Vehiclemas",
+                             "count":  25,
+                             "appearsIn":  25
+                         },
+                         {
+                             "code":  "BCP",
+                             "book":  "Black Chrome+",
+                             "count":  21,
+                             "appearsIn":  21
+                         },
+                         {
+                             "code":  "AGT",
+                             "book":  "All About Agents",
+                             "count":  20,
+                             "appearsIn":  20
+                         },
+                         {
+                             "code":  "TSS",
+                             "book":  "TotR - Street Stories",
+                             "count":  20,
+                             "appearsIn":  20
+                         },
+                         {
+                             "code":  "CTR",
+                             "book":  "Collecting the Random",
+                             "count":  20,
+                             "appearsIn":  20
+                         },
+                         {
+                             "code":  "HRP",
+                             "book":  "Hornet\u0027s Pharmacy",
+                             "count":  20,
+                             "appearsIn":  20
+                         },
+                         {
+                             "code":  "ELO",
+                             "book":  "Elflines Online",
+                             "count":  19,
+                             "appearsIn":  21
+                         },
+                         {
+                             "code":  "GQT",
+                             "book":  "Going Quiet",
+                             "count":  17,
+                             "appearsIn":  17
+                         },
+                         {
+                             "code":  "WCG",
+                             "book":  "Woodchipper\u0027s Garage",
+                             "count":  17,
+                             "appearsIn":  17
+                         },
+                         {
+                             "code":  "SYW",
+                             "book":  "Spinning Your Wheels",
+                             "count":  17,
+                             "appearsIn":  17
+                         },
+                         {
+                             "code":  "CYM",
+                             "book":  "12 Days of Cybermas",
+                             "count":  16,
+                             "appearsIn":  16
+                         },
+                         {
+                             "code":  "GMT",
+                             "book":  "Going Metal",
+                             "count":  15,
+                             "appearsIn":  15
+                         },
+                         {
+                             "code":  "NCW",
+                             "book":  "Night City Weather",
+                             "count":  15,
+                             "appearsIn":  15
+                         },
+                         {
+                             "code":  "RDM",
+                             "book":  "12 Days of Redmas",
+                             "count":  14,
+                             "appearsIn":  14
+                         },
+                         {
+                             "code":  "GER",
+                             "book":  "12 Days of Gearmas",
+                             "count":  14,
+                             "appearsIn":  14
+                         },
+                         {
+                             "code":  "GUN",
+                             "book":  "12 Days of Gunmas",
+                             "count":  14,
+                             "appearsIn":  14
+                         },
+                         {
+                             "code":  "MHC",
+                             "book":  "Must Have Cyberware Deals",
+                             "count":  13,
+                             "appearsIn":  13
+                         },
+                         {
+                             "code":  "PNK",
+                             "book":  "Dreaded Punknaught",
+                             "count":  11,
+                             "appearsIn":  11
+                         },
+                         {
+                             "code":  "ACL",
+                             "book":  "Achievments \u0026 Lootboxes",
+                             "count":  10,
+                             "appearsIn":  10
+                         },
+                         {
+                             "code":  "CCH",
+                             "book":  "Cargo Containers \u0026 Cube Hotels",
+                             "count":  9,
+                             "appearsIn":  9
+                         },
+                         {
+                             "code":  "CCA",
+                             "book":  "Corporate Conapts \u0026 Studio Apartments",
+                             "count":  8,
+                             "appearsIn":  8
+                         },
+                         {
+                             "code":  "DRN",
+                             "book":  "All About Drones",
+                             "count":  6,
+                             "appearsIn":  6
+                         },
+                         {
+                             "code":  "SGP",
+                             "book":  "Segotari Power",
+                             "count":  6,
+                             "appearsIn":  9
+                         },
+                         {
+                             "code":  "MIC",
+                             "book":  "Micro Chrome",
+                             "count":  4,
+                             "appearsIn":  4
+                         },
+                         {
+                             "code":  "CHR",
+                             "book":  "Chasing the Rabbit",
+                             "count":  3,
+                             "appearsIn":  3
+                         },
+                         {
+                             "code":  "EXO",
+                             "book":  "Exotics of 2045",
+                             "count":  3,
+                             "appearsIn":  9
+                         },
+                         {
+                             "code":  "DGD",
+                             "book":  "Danger Gal Dossier",
+                             "count":  2,
+                             "appearsIn":  36
+                         },
+                         {
+                             "code":  "CYC",
+                             "book":  "Cyberchairs",
+                             "count":  2,
+                             "appearsIn":  2
+                         },
+                         {
+                             "code":  "THR",
+                             "book":  "TotR - Hope Reborn",
+                             "count":  2,
+                             "appearsIn":  7
+                         },
+                         {
+                             "code":  "THX",
+                             "book":  "Hope Reborn+",
+                             "count":  2,
+                             "appearsIn":  2
+                         },
+                         {
+                             "code":  "IR2",
+                             "book":  "Interface RED v2",
+                             "count":  1,
+                             "appearsIn":  29
+                         },
+                         {
+                             "code":  "YNB",
+                             "book":  "Your New Best Friend",
+                             "count":  0,
+                             "appearsIn":  6
+                         },
+                         {
+                             "code":  "IR4",
+                             "book":  "Interface RED v4",
+                             "count":  0,
+                             "appearsIn":  73
+                         },
+                         {
+                             "code":  "IR3",
+                             "book":  "Interface RED v3",
+                             "count":  0,
+                             "appearsIn":  155
+                         },
+                         {
+                             "code":  "IR5",
+                             "book":  "Interface RED v5",
+                             "count":  0,
+                             "appearsIn":  116
+                         },
+                         {
+                             "code":  "DGX",
+                             "book":  "Danger Gal Dossier+",
+                             "count":  0,
+                             "appearsIn":  1
+                         },
+                         {
+                             "code":  "IR1",
+                             "book":  "Interface RED v1",
+                             "count":  0,
+                             "appearsIn":  29
+                         }
+                     ],
+    "danglingInstalls":  0,
+    "danglingDocuments":  3,
+    "installChildrenAdded":  26,
+    "autoCodedBooks":  [
+
+                       ],
+    "parseErrors":  0
 }
