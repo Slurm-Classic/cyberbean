@@ -1,0 +1,134 @@
+import type { Character } from "../types";
+import { STAT_KEYS } from "../types";
+import { uid } from "./rules";
+
+const INDEX_KEY = "ncs.characters.v1";
+const LAST_KEY = "ncs.last.v1";
+
+/**
+ * Fills in fields an older or hand-edited file may be missing. Without this a
+ * partial import crashes the first render (e.g. `resolveItems(undefined)`).
+ */
+export function normalizeCharacter(input: Partial<Character>): Character {
+  const now = new Date().toISOString();
+  const stats = { ...(input.stats ?? {}) } as Character["stats"];
+  for (const key of STAT_KEYS) {
+    if (!Number.isFinite(stats[key])) stats[key] = 6;
+  }
+
+  const skills: Character["skills"] = {};
+  for (const [id, level] of Object.entries(input.skills ?? {})) {
+    const n = Number(level);
+    if (id && Number.isFinite(n) && n > 0) skills[id] = n;
+  }
+
+  return {
+    id: input.id || uid(),
+    name: input.name ?? "",
+    handle: input.handle ?? "",
+    roleId: input.roleId ?? null,
+    roleRank: Number.isFinite(input.roleRank) ? Number(input.roleRank) : 4,
+    stats,
+    damage: Number.isFinite(input.damage) ? Math.max(0, Number(input.damage)) : 0,
+    skills,
+    cyberware: Array.isArray(input.cyberware) ? input.cyberware.filter(Boolean) : [],
+    weapons: Array.isArray(input.weapons)
+      ? input.weapons
+          .filter((w) => w && typeof w.catalogId === "string")
+          .map((w) => ({
+            catalogId: w.catalogId,
+            qty: Number.isFinite(w.qty) ? Math.max(1, Number(w.qty)) : 1,
+            equipped: w.equipped !== false,
+          }))
+      : [],
+    armor: Array.isArray(input.armor) ? input.armor.filter(Boolean) : [],
+    gear: Array.isArray(input.gear) ? input.gear.filter(Boolean) : [],
+    eurobucks: Number.isFinite(input.eurobucks) ? Math.max(0, Number(input.eurobucks)) : 0,
+    notes: input.notes ?? "",
+    createdAt: input.createdAt || now,
+    updatedAt: input.updatedAt || now,
+  };
+}
+
+function readAll(): Character[] {
+  try {
+    const raw = localStorage.getItem(INDEX_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    return parsed.map((c) => normalizeCharacter(c as Partial<Character>));
+  } catch {
+    return [];
+  }
+}
+
+function writeAll(list: Character[]): void {
+  localStorage.setItem(INDEX_KEY, JSON.stringify(list));
+}
+
+export function listCharacters(): Character[] {
+  return readAll().sort((a, b) => (b.updatedAt ?? "").localeCompare(a.updatedAt ?? ""));
+}
+
+export function saveCharacter(character: Character): Character {
+  const saved: Character = normalizeCharacter(character);
+  saved.updatedAt = new Date().toISOString();
+  const list = readAll();
+  const index = list.findIndex((c) => c.id === saved.id);
+  if (index >= 0) list[index] = saved;
+  else list.push(saved);
+  writeAll(list);
+  localStorage.setItem(LAST_KEY, saved.id);
+  return saved;
+}
+
+export function deleteCharacter(id: string): void {
+  writeAll(readAll().filter((c) => c.id !== id));
+  if (localStorage.getItem(LAST_KEY) === id) localStorage.removeItem(LAST_KEY);
+}
+
+export function setLastId(id: string): void {
+  localStorage.setItem(LAST_KEY, id);
+}
+
+export function loadLastCharacter(): Character | null {
+  const id = localStorage.getItem(LAST_KEY);
+  if (!id) return null;
+  return readAll().find((c) => c.id === id) ?? null;
+}
+
+export function downloadCharacter(character: Character): void {
+  const blob = new Blob([JSON.stringify(character, null, 2)], {
+    type: "application/json",
+  });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `${slug(character.name || "character")}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+export function readCharacterFile(file: File): Promise<Character> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(String(reader.result)) as Partial<Character>;
+        if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+          throw new Error("Not a character file");
+        }
+        // Normalize so older/partial files can't crash the first render.
+        resolve(normalizeCharacter(parsed));
+      } catch (error) {
+        reject(error);
+      }
+    };
+    reader.onerror = () => reject(reader.error);
+    reader.readAsText(file);
+  });
+}
+
+function slug(value: string): string {
+  return value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "character";
+}

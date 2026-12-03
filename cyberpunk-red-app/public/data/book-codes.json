@@ -1,0 +1,310 @@
+[
+  {
+    "code": "ACL",
+    "book": "Achievments & Lootboxes",
+    "count": 10,
+    "appearsIn": 10,
+    "auto": false
+  },
+  {
+    "code": "AGT",
+    "book": "All About Agents",
+    "count": 20,
+    "appearsIn": 20,
+    "auto": false
+  },
+  {
+    "code": "BCP",
+    "book": "Black Chrome+",
+    "count": 21,
+    "appearsIn": 21,
+    "auto": false
+  },
+  {
+    "code": "BLC",
+    "book": "Black Chrome",
+    "count": 199,
+    "appearsIn": 199,
+    "auto": false
+  },
+  {
+    "code": "CCA",
+    "book": "Corporate Conapts & Studio Apartments",
+    "count": 8,
+    "appearsIn": 8,
+    "auto": false
+  },
+  {
+    "code": "CCH",
+    "book": "Cargo Containers & Cube Hotels",
+    "count": 9,
+    "appearsIn": 9,
+    "auto": false
+  },
+  {
+    "code": "CHR",
+    "book": "Chasing the Rabbit",
+    "count": 3,
+    "appearsIn": 3,
+    "auto": false
+  },
+  {
+    "code": "COR",
+    "book": "Cyberpunk RED",
+    "count": 739,
+    "appearsIn": 739,
+    "auto": false
+  },
+  {
+    "code": "CTR",
+    "book": "Collecting the Random",
+    "count": 20,
+    "appearsIn": 20,
+    "auto": false
+  },
+  {
+    "code": "CUT",
+    "book": "12 Days of Cutimas",
+    "count": 23,
+    "appearsIn": 23,
+    "auto": false
+  },
+  {
+    "code": "CYC",
+    "book": "Cyberchairs",
+    "count": 2,
+    "appearsIn": 2,
+    "auto": false
+  },
+  {
+    "code": "CYM",
+    "book": "12 Days of Cybermas",
+    "count": 15,
+    "appearsIn": 15,
+    "auto": false
+  },
+  {
+    "code": "DGD",
+    "book": "Danger Gal Dossier",
+    "count": 2,
+    "appearsIn": 36,
+    "auto": false
+  },
+  {
+    "code": "DGX",
+    "book": "Danger Gal Dossier+",
+    "count": 0,
+    "appearsIn": 1,
+    "auto": false
+  },
+  {
+    "code": "DRN",
+    "book": "All About Drones",
+    "count": 6,
+    "appearsIn": 6,
+    "auto": false
+  },
+  {
+    "code": "ELO",
+    "book": "Elflines Online",
+    "count": 19,
+    "appearsIn": 19,
+    "auto": false
+  },
+  {
+    "code": "ELT",
+    "book": "Elflines Online — TCG",
+    "count": 30,
+    "appearsIn": 30,
+    "auto": false
+  },
+  {
+    "code": "EXO",
+    "book": "Exotics of 2045",
+    "count": 3,
+    "appearsIn": 9,
+    "auto": false
+  },
+  {
+    "code": "GER",
+    "book": "12 Days of Gearmas",
+    "count": 13,
+    "appearsIn": 13,
+    "auto": false
+  },
+  {
+    "code": "GMT",
+    "book": "Going Metal",
+    "count": 15,
+    "appearsIn": 15,
+    "auto": false
+  },
+  {
+    "code": "GQT",
+    "book": "Going Quiet",
+    "count": 17,
+    "appearsIn": 17,
+    "auto": false
+  },
+  {
+    "code": "GUN",
+    "book": "12 Days of Gunmas",
+    "count": 14,
+    "appearsIn": 14,
+    "auto": false
+  },
+  {
+    "code": "HRP",
+    "book": "Hornet's Pharmacy",
+    "count": 20,
+    "appearsIn": 20,
+    "auto": false
+  },
+  {
+    "code": "IR1",
+    "book": "Interface RED v1",
+    "count": 0,
+    "appearsIn": 27,
+    "auto": false
+  },
+  {
+    "code": "IR2",
+    "book": "Interface RED v2",
+    "count": 1,
+    "appearsIn": 29,
+    "auto": false
+  },
+  {
+    "code": "IR3",
+    "book": "Interface RED v3",
+    "count": 0,
+    "appearsIn": 152,
+    "auto": false
+  },
+  {
+    "code": "IR4",
+    "book": "Interface RED v4",
+    "count": 0,
+    "appearsIn": 73,
+    "auto": false
+  },
+  {
+    "code": "IR5",
+    "book": "Interface RED v5",
+    "count": 0,
+    "appearsIn": 116,
+    "auto": false
+  },
+  {
+    "code": "MDC",
+    "book": "Mixing Drinks — Changing Lives",
+    "count": 39,
+    "appearsIn": 39,
+    "auto": false
+  },
+  {
+    "code": "MHC",
+    "book": "Must Have Cyberware Deals",
+    "count": 13,
+    "appearsIn": 13,
+    "auto": false
+  },
+  {
+    "code": "MIC",
+    "book": "Micro Chrome",
+    "count": 4,
+    "appearsIn": 4,
+    "auto": false
+  },
+  {
+    "code": "MWU",
+    "book": "Midnight with the Upload",
+    "count": 26,
+    "appearsIn": 26,
+    "auto": false
+  },
+  {
+    "code": "NCW",
+    "book": "Night City Weather",
+    "count": 15,
+    "appearsIn": 15,
+    "auto": false
+  },
+  {
+    "code": "PNK",
+    "book": "Dreaded Punknaught",
+    "count": 11,
+    "appearsIn": 11,
+    "auto": false
+  },
+  {
+    "code": "RDM",
+    "book": "12 Days of Redmas",
+    "count": 13,
+    "appearsIn": 13,
+    "auto": false
+  },
+  {
+    "code": "SGP",
+    "book": "Segotari Power",
+    "count": 6,
+    "appearsIn": 9,
+    "auto": false
+  },
+  {
+    "code": "SYW",
+    "book": "Spinning Your Wheels",
+    "count": 16,
+    "appearsIn": 16,
+    "auto": false
+  },
+  {
+    "code": "TGT",
+    "book": "Toggle's Temple",
+    "count": 51,
+    "appearsIn": 87,
+    "auto": false
+  },
+  {
+    "code": "THR",
+    "book": "TotR — Hope Reborn",
+    "count": 2,
+    "appearsIn": 7,
+    "auto": false
+  },
+  {
+    "code": "THX",
+    "book": "Hope Reborn+",
+    "count": 2,
+    "appearsIn": 2,
+    "auto": false
+  },
+  {
+    "code": "TSS",
+    "book": "TotR — Street Stories",
+    "count": 16,
+    "appearsIn": 16,
+    "auto": false
+  },
+  {
+    "code": "VEM",
+    "book": "12 Days of Vehiclemas",
+    "count": 25,
+    "appearsIn": 25,
+    "auto": false
+  },
+  {
+    "code": "WCG",
+    "book": "Woodchipper's Garage",
+    "count": 16,
+    "appearsIn": 16,
+    "auto": false
+  },
+  {
+    "code": "YNB",
+    "book": "Your New Best Friend",
+    "count": 0,
+    "appearsIn": 6,
+    "auto": false
+  }
+]

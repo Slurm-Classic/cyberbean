@@ -1,0 +1,13 @@
+# Dependencies and build output
+node_modules/
+dist/
+.vite/
+
+# Upstream raw compendium YAML: book text, not redistributable.
+# Re-create with cyberpunk-red-data/scripts/fetch-packs.ps1
+cyberpunk-red-data/data/raw/
+
+# OS / editor noise
+*.local
+.DS_Store
+Thumbs.db

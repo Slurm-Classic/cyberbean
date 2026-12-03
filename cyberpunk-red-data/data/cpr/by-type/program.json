@@ -1,0 +1,722 @@
+[
+  {
+    "id": "yommG7jwlXzoyf8Z",
+    "img": "systems/cyberpunk-red-core/icons/compendium/programs/armor.svg",
+    "name": "Armor",
+    "system": {
+      "atk": 0,
+      "blackIceType": "antipersonnel",
+      "class": "defender",
+      "damage": {
+        "blackIce": "1d6",
+        "standard": "1d6"
+      },
+      "def": 0,
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installLocation": "mall",
+      "interface": 0,
+      "isRezzed": false,
+      "per": 0,
+      "price": {
+        "market": 50
+      },
+      "prototypeActor": "",
+      "revealed": true,
+      "rez": {
+        "max": 7,
+        "transactions": [],
+        "value": 7
+      },
+      "size": 1,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 369
+        }
+      ],
+      "spd": 0,
+      "usage": "toggled",
+      "hasDescription": true
+    },
+    "type": "program",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "ccLHU1Ym4K4mnOds",
+    "img": "systems/cyberpunk-red-core/icons/compendium/programs/banhammer.svg",
+    "name": "Banhammer",
+    "system": {
+      "atk": 1,
+      "blackIceType": "antipersonnel",
+      "class": "antiprogramattacker",
+      "damage": {
+        "blackIce": "2d6",
+        "standard": "3d6"
+      },
+      "def": 0,
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installLocation": "mall",
+      "interface": 0,
+      "isRezzed": false,
+      "per": 0,
+      "price": {
+        "market": 50
+      },
+      "prototypeActor": "",
+      "revealed": true,
+      "rez": {
+        "max": 0,
+        "transactions": [],
+        "value": 0
+      },
+      "size": 1,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 369
+        }
+      ],
+      "spd": 0,
+      "usage": "toggled",
+      "hasDescription": true
+    },
+    "type": "program",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "qKOBTqM4sJzBjUXq",
+    "img": "systems/cyberpunk-red-core/icons/compendium/programs/deckkrash.svg",
+    "name": "DeckKRASH",
+    "system": {
+      "atk": 0,
+      "blackIceType": "antipersonnel",
+      "class": "antipersonnelattacker",
+      "damage": {
+        "blackIce": "0",
+        "standard": "0"
+      },
+      "def": 0,
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installLocation": "mall",
+      "interface": 0,
+      "isRezzed": false,
+      "per": 0,
+      "price": {
+        "market": 100
+      },
+      "prototypeActor": "",
+      "revealed": true,
+      "rez": {
+        "max": 0,
+        "transactions": [],
+        "value": 0
+      },
+      "size": 1,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 369
+        }
+      ],
+      "spd": 0,
+      "usage": "toggled",
+      "hasDescription": true
+    },
+    "type": "program",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "h6lsYlaAZLd6eoo2",
+    "img": "systems/cyberpunk-red-core/icons/compendium/programs/eraser.svg",
+    "name": "Eraser",
+    "system": {
+      "atk": 0,
+      "blackIceType": "antipersonnel",
+      "class": "booster",
+      "damage": {
+        "blackIce": "1d6",
+        "standard": "1d6"
+      },
+      "def": 0,
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installLocation": "mall",
+      "interface": 0,
+      "isRezzed": false,
+      "per": 0,
+      "price": {
+        "market": 20
+      },
+      "prototypeActor": "",
+      "revealed": true,
+      "rez": {
+        "max": 7,
+        "transactions": [],
+        "value": 7
+      },
+      "size": 1,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 368
+        }
+      ],
+      "spd": 0,
+      "usage": "rezzed",
+      "hasDescription": true
+    },
+    "type": "program",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "PDYabXG1H9XbpAWS",
+    "img": "systems/cyberpunk-red-core/icons/compendium/programs/flak.svg",
+    "name": "Flak",
+    "system": {
+      "atk": 0,
+      "blackIceType": "antipersonnel",
+      "class": "defender",
+      "damage": {
+        "blackIce": "1d6",
+        "standard": "1d6"
+      },
+      "def": 0,
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installLocation": "mall",
+      "interface": 0,
+      "isRezzed": false,
+      "per": 0,
+      "price": {
+        "market": 50
+      },
+      "prototypeActor": "",
+      "revealed": true,
+      "rez": {
+        "max": 7,
+        "transactions": [],
+        "value": 7
+      },
+      "size": 1,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 369
+        }
+      ],
+      "spd": 0,
+      "usage": "toggled",
+      "hasDescription": true
+    },
+    "type": "program",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "LArvxvm3JE9Yc9l2",
+    "img": "systems/cyberpunk-red-core/icons/compendium/programs/hellbolt.svg",
+    "name": "Hellbolt",
+    "system": {
+      "atk": 2,
+      "blackIceType": "antipersonnel",
+      "class": "antipersonnelattacker",
+      "damage": {
+        "blackIce": "0",
+        "standard": "2d6"
+      },
+      "def": 0,
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installLocation": "mall",
+      "interface": 0,
+      "isRezzed": false,
+      "per": 0,
+      "price": {
+        "market": 100
+      },
+      "prototypeActor": "",
+      "revealed": true,
+      "rez": {
+        "max": 0,
+        "transactions": [],
+        "value": 0
+      },
+      "size": 1,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 369
+        }
+      ],
+      "spd": 0,
+      "usage": "toggled",
+      "hasDescription": true
+    },
+    "type": "program",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "iq3V4YMib0WVSZZD",
+    "img": "systems/cyberpunk-red-core/icons/compendium/programs/nervescrub.svg",
+    "name": "Nervescrub",
+    "system": {
+      "atk": 0,
+      "blackIceType": "antipersonnel",
+      "class": "antipersonnelattacker",
+      "damage": {
+        "blackIce": "0",
+        "standard": "1d6"
+      },
+      "def": 0,
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installLocation": "mall",
+      "interface": 0,
+      "isRezzed": false,
+      "per": 0,
+      "price": {
+        "market": 100
+      },
+      "prototypeActor": "",
+      "revealed": true,
+      "rez": {
+        "max": 0,
+        "transactions": [],
+        "value": 0
+      },
+      "size": 1,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 369
+        }
+      ],
+      "spd": 0,
+      "usage": "toggled",
+      "hasDescription": true
+    },
+    "type": "program",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "Jgck7Y4kHbiOCNIv",
+    "img": "systems/cyberpunk-red-core/icons/compendium/programs/poison_flatline.svg",
+    "name": "Poison Flatline",
+    "system": {
+      "atk": 0,
+      "blackIceType": "antipersonnel",
+      "class": "antipersonnelattacker",
+      "damage": {
+        "blackIce": "0",
+        "standard": "0"
+      },
+      "def": 0,
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installLocation": "mall",
+      "interface": 0,
+      "isRezzed": false,
+      "per": 0,
+      "price": {
+        "market": 100
+      },
+      "prototypeActor": "",
+      "revealed": true,
+      "rez": {
+        "max": 0,
+        "transactions": [],
+        "value": 0
+      },
+      "size": 1,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 370
+        }
+      ],
+      "spd": 0,
+      "usage": "toggled",
+      "hasDescription": true
+    },
+    "type": "program",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "KwNqQrQpLzbhpDNR",
+    "img": "systems/cyberpunk-red-core/icons/compendium/programs/see_ya.svg",
+    "name": "See Ya",
+    "system": {
+      "atk": 0,
+      "blackIceType": "antipersonnel",
+      "class": "booster",
+      "damage": {
+        "blackIce": "1d6",
+        "standard": "1d6"
+      },
+      "def": 0,
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installLocation": "mall",
+      "interface": 0,
+      "isRezzed": false,
+      "per": 0,
+      "price": {
+        "market": 20
+      },
+      "prototypeActor": "",
+      "revealed": true,
+      "rez": {
+        "max": 7,
+        "transactions": [],
+        "value": 7
+      },
+      "size": 1,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 368
+        }
+      ],
+      "spd": 0,
+      "usage": "rezzed",
+      "hasDescription": true
+    },
+    "type": "program",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "XIIBLQw8yb3DSnHv",
+    "img": "systems/cyberpunk-red-core/icons/compendium/programs/shield.svg",
+    "name": "Shield",
+    "system": {
+      "atk": 0,
+      "blackIceType": "antipersonnel",
+      "class": "defender",
+      "damage": {
+        "blackIce": "1d6",
+        "standard": "1d6"
+      },
+      "def": 0,
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installLocation": "mall",
+      "interface": 0,
+      "isRezzed": false,
+      "per": 0,
+      "price": {
+        "market": 20
+      },
+      "prototypeActor": "",
+      "revealed": true,
+      "rez": {
+        "max": 7,
+        "transactions": [],
+        "value": 7
+      },
+      "size": 1,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 369
+        }
+      ],
+      "spd": 0,
+      "usage": "toggled",
+      "hasDescription": true
+    },
+    "type": "program",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "XySJZT4SbLBmOihf",
+    "img": "systems/cyberpunk-red-core/icons/compendium/programs/speedy_gonzalvez.svg",
+    "name": "Speedy Gonzalvez",
+    "system": {
+      "atk": 0,
+      "blackIceType": "antipersonnel",
+      "class": "booster",
+      "damage": {
+        "blackIce": "1d6",
+        "standard": "1d6"
+      },
+      "def": 0,
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installLocation": "mall",
+      "interface": 0,
+      "isRezzed": false,
+      "per": 0,
+      "price": {
+        "market": 100
+      },
+      "prototypeActor": "",
+      "revealed": true,
+      "rez": {
+        "max": 7,
+        "transactions": [],
+        "value": 7
+      },
+      "size": 1,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 368
+        }
+      ],
+      "spd": 0,
+      "usage": "rezzed",
+      "hasDescription": true
+    },
+    "type": "program",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "HLOBpJRg7sZRZWTO",
+    "img": "systems/cyberpunk-red-core/icons/compendium/programs/superglue.svg",
+    "name": "Superglue",
+    "system": {
+      "atk": 2,
+      "blackIceType": "antipersonnel",
+      "class": "antipersonnelattacker",
+      "damage": {
+        "blackIce": "1d6",
+        "standard": "1d6"
+      },
+      "def": 0,
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installLocation": "mall",
+      "interface": 0,
+      "isRezzed": false,
+      "per": 0,
+      "price": {
+        "market": 100
+      },
+      "prototypeActor": "",
+      "revealed": true,
+      "rez": {
+        "max": 0,
+        "transactions": [],
+        "value": 0
+      },
+      "size": 1,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 370
+        }
+      ],
+      "spd": 0,
+      "usage": "toggled",
+      "hasDescription": true
+    },
+    "type": "program",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "iHUrp2OkBZb3Ugf8",
+    "img": "systems/cyberpunk-red-core/icons/compendium/programs/sword.svg",
+    "name": "Sword",
+    "system": {
+      "atk": 1,
+      "blackIceType": "antipersonnel",
+      "class": "antiprogramattacker",
+      "damage": {
+        "blackIce": "3d6",
+        "standard": "2d6"
+      },
+      "def": 0,
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installLocation": "mall",
+      "interface": 0,
+      "isRezzed": false,
+      "per": 0,
+      "price": {
+        "market": 50
+      },
+      "prototypeActor": "",
+      "revealed": true,
+      "rez": {
+        "max": 0,
+        "transactions": [],
+        "value": 0
+      },
+      "size": 1,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 369
+        }
+      ],
+      "spd": 0,
+      "usage": "toggled",
+      "hasDescription": true
+    },
+    "type": "program",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "4D6wNDXnBUKCbJTF",
+    "img": "systems/cyberpunk-red-core/icons/compendium/programs/vrizzbolt.svg",
+    "name": "Vrizzbolt",
+    "system": {
+      "atk": 1,
+      "blackIceType": "antipersonnel",
+      "class": "antipersonnelattacker",
+      "damage": {
+        "blackIce": "1d6",
+        "standard": "1d6"
+      },
+      "def": 0,
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installLocation": "mall",
+      "interface": 0,
+      "isRezzed": false,
+      "per": 0,
+      "price": {
+        "market": 50
+      },
+      "prototypeActor": "",
+      "revealed": true,
+      "rez": {
+        "max": 0,
+        "transactions": [],
+        "value": 0
+      },
+      "size": 1,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 370
+        }
+      ],
+      "spd": 0,
+      "usage": "toggled",
+      "hasDescription": true
+    },
+    "type": "program",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "SmwW6B3Qi6svIClB",
+    "img": "systems/cyberpunk-red-core/icons/compendium/programs/worm.svg",
+    "name": "Worm",
+    "system": {
+      "atk": 0,
+      "blackIceType": "antipersonnel",
+      "class": "booster",
+      "damage": {
+        "blackIce": "1d6",
+        "standard": "1d6"
+      },
+      "def": 0,
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installLocation": "mall",
+      "interface": 0,
+      "isRezzed": false,
+      "per": 0,
+      "price": {
+        "market": 50
+      },
+      "prototypeActor": "",
+      "revealed": true,
+      "rez": {
+        "max": 7,
+        "transactions": [],
+        "value": 7
+      },
+      "size": 1,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 368
+        }
+      ],
+      "spd": 0,
+      "usage": "rezzed",
+      "hasDescription": true
+    },
+    "type": "program",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  }
+]

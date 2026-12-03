@@ -1,0 +1,392 @@
+[
+  {
+    "id": "MauQVKqh2mLLWXA8",
+    "name": "Exec",
+    "sourceCode": "COR",
+    "sourceBook": "Cyberpunk RED",
+    "mainAbility": "Teamwork",
+    "addRank": true,
+    "sources": [
+      {
+        "book": "Cyberpunk RED",
+        "page": 153
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "fR6KBqJgywWfhI2n",
+    "name": "Fixer",
+    "sourceCode": "COR",
+    "sourceBook": "Cyberpunk RED",
+    "mainAbility": "Operator",
+    "addRank": true,
+    "sources": [
+      {
+        "book": "Cyberpunk RED",
+        "page": 159
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Haggle",
+        "rank": 4,
+        "multiplier": 1,
+        "bonusRatio": 1,
+        "stat": "cool",
+        "skill": "Trading",
+        "hasRoll": true,
+        "isSituational": false,
+        "universalBonuses": [],
+        "bonuses": []
+      }
+    ]
+  },
+  {
+    "id": "kDE2jnvcsbbz1vaL",
+    "name": "Lawman",
+    "sourceCode": "COR",
+    "sourceBook": "Cyberpunk RED",
+    "mainAbility": "Backup",
+    "addRank": true,
+    "sources": [
+      {
+        "book": "Cyberpunk RED",
+        "page": 158
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "Ek251OMdphcqzWPP",
+    "name": "Media",
+    "sourceCode": "COR",
+    "sourceBook": "Cyberpunk RED",
+    "mainAbility": "Credibility",
+    "addRank": true,
+    "sources": [
+      {
+        "book": "Cyberpunk RED",
+        "page": 151
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "8wRoRsRQnpt3Je00",
+    "name": "Medtech",
+    "sourceCode": "COR",
+    "sourceBook": "Cyberpunk RED",
+    "mainAbility": "Medicine",
+    "addRank": true,
+    "sources": [
+      {
+        "book": "Cyberpunk RED",
+        "page": 149
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Medical Tech (Cryosystem Operation)",
+        "rank": 0,
+        "multiplier": 0.5,
+        "bonusRatio": 1,
+        "stat": "--",
+        "skill": "--",
+        "hasRoll": false,
+        "isSituational": false,
+        "universalBonuses": [],
+        "bonuses": []
+      },
+      {
+        "name": "Medical Tech (Pharmaceuticals)",
+        "rank": 0,
+        "multiplier": 0.5,
+        "bonusRatio": 1,
+        "stat": "--",
+        "skill": "--",
+        "hasRoll": false,
+        "isSituational": false,
+        "universalBonuses": [],
+        "bonuses": []
+      },
+      {
+        "name": "Medical Tech Skill",
+        "rank": 0,
+        "multiplier": 0.5,
+        "bonusRatio": 1,
+        "stat": "tech",
+        "skill": "--",
+        "hasRoll": true,
+        "isSituational": false,
+        "universalBonuses": [],
+        "bonuses": []
+      },
+      {
+        "name": "Surgery",
+        "rank": 0,
+        "multiplier": 0.5,
+        "bonusRatio": 1,
+        "stat": "--",
+        "skill": "--",
+        "hasRoll": false,
+        "isSituational": false,
+        "universalBonuses": [],
+        "bonuses": []
+      },
+      {
+        "name": "Surgery Skill",
+        "rank": 0,
+        "multiplier": 0.25,
+        "bonusRatio": 1,
+        "stat": "tech",
+        "skill": "--",
+        "hasRoll": true,
+        "isSituational": false,
+        "universalBonuses": [],
+        "bonuses": []
+      }
+    ]
+  },
+  {
+    "id": "g5S5E8UG1QJ4yFsp",
+    "name": "Netrunner",
+    "sourceCode": "COR",
+    "sourceBook": "Cyberpunk RED",
+    "mainAbility": "Interface",
+    "addRank": true,
+    "sources": [
+      {
+        "book": "Cyberpunk RED",
+        "page": 147
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "E2NkaEAx8Rv4nqWQ",
+    "name": "Nomad",
+    "sourceCode": "COR",
+    "sourceBook": "Cyberpunk RED",
+    "mainAbility": "Moto",
+    "addRank": true,
+    "sources": [
+      {
+        "book": "Cyberpunk RED",
+        "page": 161
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "ybQOwW3ICzHY7LiQ",
+    "name": "Rockerboy",
+    "sourceCode": "COR",
+    "sourceBook": "Cyberpunk RED",
+    "mainAbility": "Charismatic Impact",
+    "addRank": true,
+    "sources": [
+      {
+        "book": "Cyberpunk RED",
+        "page": 144
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "I4qtphsiVa4rj9U8",
+    "name": "Solo",
+    "sourceCode": "COR",
+    "sourceBook": "Cyberpunk RED",
+    "mainAbility": "Combat Awareness",
+    "addRank": true,
+    "sources": [
+      {
+        "book": "Cyberpunk RED",
+        "page": 146
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Damage Deflection",
+        "rank": 0,
+        "multiplier": 1,
+        "bonusRatio": 2,
+        "stat": "--",
+        "skill": "--",
+        "hasRoll": false,
+        "isSituational": true,
+        "universalBonuses": [
+          "damageReduction"
+        ],
+        "bonuses": []
+      },
+      {
+        "name": "Fumble Recovery",
+        "rank": 0,
+        "multiplier": 1,
+        "bonusRatio": 4,
+        "stat": "--",
+        "skill": "--",
+        "hasRoll": false,
+        "isSituational": false,
+        "universalBonuses": [
+          "fumbleRecovery"
+        ],
+        "bonuses": []
+      },
+      {
+        "name": "Initiative Reaction",
+        "rank": 0,
+        "multiplier": 1,
+        "bonusRatio": 1,
+        "stat": "--",
+        "skill": "--",
+        "hasRoll": false,
+        "isSituational": false,
+        "universalBonuses": [
+          "initiative"
+        ],
+        "bonuses": []
+      },
+      {
+        "name": "Precision Attack",
+        "rank": 0,
+        "multiplier": 1,
+        "bonusRatio": 3,
+        "stat": "--",
+        "skill": "--",
+        "hasRoll": false,
+        "isSituational": false,
+        "universalBonuses": [
+          "attack"
+        ],
+        "bonuses": []
+      },
+      {
+        "name": "Spot Weakness",
+        "rank": 0,
+        "multiplier": 1,
+        "bonusRatio": 1,
+        "stat": "--",
+        "skill": "--",
+        "hasRoll": false,
+        "isSituational": true,
+        "universalBonuses": [
+          "damage"
+        ],
+        "bonuses": []
+      },
+      {
+        "name": "Threat Detection",
+        "rank": 0,
+        "multiplier": 1,
+        "bonusRatio": 1,
+        "stat": "--",
+        "skill": "--",
+        "hasRoll": false,
+        "isSituational": false,
+        "universalBonuses": [],
+        "bonuses": [
+          "Perception"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "f815HiiDpThbd7eY",
+    "name": "Tech",
+    "sourceCode": "COR",
+    "sourceBook": "Cyberpunk RED",
+    "mainAbility": "Maker",
+    "addRank": true,
+    "sources": [
+      {
+        "book": "Cyberpunk RED",
+        "page": 147
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Fabrication Expertise",
+        "rank": 0,
+        "multiplier": 0.5,
+        "bonusRatio": 1,
+        "stat": "--",
+        "skill": "--",
+        "hasRoll": false,
+        "isSituational": true,
+        "universalBonuses": [],
+        "bonuses": [
+          "Air Vehicle Tech",
+          "Basic Tech",
+          "Cybertech",
+          "Electronics/Security Tech",
+          "Land Vehicle Tech",
+          "Sea Vehicle Tech",
+          "Weaponstech"
+        ]
+      },
+      {
+        "name": "Field Expertise",
+        "rank": 0,
+        "multiplier": 0.5,
+        "bonusRatio": 1,
+        "stat": "--",
+        "skill": "--",
+        "hasRoll": false,
+        "isSituational": true,
+        "universalBonuses": [],
+        "bonuses": [
+          "Air Vehicle Tech",
+          "Basic Tech",
+          "Cybertech",
+          "Electronics/Security Tech",
+          "Land Vehicle Tech",
+          "Sea Vehicle Tech",
+          "Weaponstech"
+        ]
+      },
+      {
+        "name": "Invention Expertise",
+        "rank": 0,
+        "multiplier": 0.5,
+        "bonusRatio": 1,
+        "stat": "--",
+        "skill": "--",
+        "hasRoll": false,
+        "isSituational": true,
+        "universalBonuses": [],
+        "bonuses": [
+          "Air Vehicle Tech",
+          "Basic Tech",
+          "Cybertech",
+          "Electronics/Security Tech",
+          "Land Vehicle Tech",
+          "Sea Vehicle Tech",
+          "Weaponstech"
+        ]
+      },
+      {
+        "name": "Upgrade Expertise",
+        "rank": 0,
+        "multiplier": 0.5,
+        "bonusRatio": 1,
+        "stat": "--",
+        "skill": "--",
+        "hasRoll": false,
+        "isSituational": true,
+        "universalBonuses": [],
+        "bonuses": [
+          "Air Vehicle Tech",
+          "Basic Tech",
+          "Cybertech",
+          "Electronics/Security Tech",
+          "Land Vehicle Tech",
+          "Sea Vehicle Tech",
+          "Weaponstech"
+        ]
+      }
+    ]
+  }
+]

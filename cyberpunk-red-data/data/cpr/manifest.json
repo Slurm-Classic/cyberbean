@@ -1,0 +1,266 @@
+{
+  "generatedAt": "2026-12-02T15:45:17Z",
+  "sources": [
+    "https://gitlab.com/cyberpunk-red-team/fvtt-cyberpunk-red-core",
+    "https://gitlab.com/cyberpunk-red-team/fvtt-cyberpunk-red-dlc"
+  ],
+  "sourceLicense": "GPL-3.0 (code); game content (c) R. Talsorian Games, used under the Homebrew Content Policy",
+  "includesProse": false,
+  "totalItems": 1591,
+  "countsByType": [
+    {
+      "type": "weapon",
+      "count": 282
+    },
+    {
+      "type": "cyberware",
+      "count": 227
+    },
+    {
+      "type": "gear",
+      "count": 223
+    },
+    {
+      "type": "skill",
+      "count": 147
+    },
+    {
+      "type": "itemUpgrade",
+      "count": 140
+    },
+    {
+      "type": "rollTable",
+      "count": 126
+    },
+    {
+      "type": "ammo",
+      "count": 107
+    },
+    {
+      "type": "clothing",
+      "count": 92
+    },
+    {
+      "type": "armor",
+      "count": 64
+    },
+    {
+      "type": "vehicle",
+      "count": 63
+    },
+    {
+      "type": "drug",
+      "count": 45
+    },
+    {
+      "type": "criticalInjury",
+      "count": 32
+    },
+    {
+      "type": "cyberdeck",
+      "count": 18
+    },
+    {
+      "type": "program",
+      "count": 15
+    },
+    {
+      "type": "role",
+      "count": 10
+    }
+  ],
+  "countsByBook": [
+    {
+      "code": "COR",
+      "book": "Cyberpunk RED",
+      "count": 739
+    },
+    {
+      "code": "BLC",
+      "book": "Black Chrome",
+      "count": 199
+    },
+    {
+      "code": "TGT",
+      "book": "Toggle's Temple",
+      "count": 51
+    },
+    {
+      "code": "MDC",
+      "book": "Mixing Drinks — Changing Lives",
+      "count": 39
+    },
+    {
+      "code": "ELT",
+      "book": "Elflines Online — TCG",
+      "count": 30
+    },
+    {
+      "code": "MWU",
+      "book": "Midnight with the Upload",
+      "count": 26
+    },
+    {
+      "code": "VEM",
+      "book": "12 Days of Vehiclemas",
+      "count": 25
+    },
+    {
+      "code": "CUT",
+      "book": "12 Days of Cutimas",
+      "count": 23
+    },
+    {
+      "code": "BCP",
+      "book": "Black Chrome+",
+      "count": 21
+    },
+    {
+      "code": "HRP",
+      "book": "Hornet's Pharmacy",
+      "count": 20
+    },
+    {
+      "code": "CTR",
+      "book": "Collecting the Random",
+      "count": 20
+    },
+    {
+      "code": "AGT",
+      "book": "All About Agents",
+      "count": 20
+    },
+    {
+      "code": "ELO",
+      "book": "Elflines Online",
+      "count": 19
+    },
+    {
+      "code": "GQT",
+      "book": "Going Quiet",
+      "count": 17
+    },
+    {
+      "code": "SYW",
+      "book": "Spinning Your Wheels",
+      "count": 16
+    },
+    {
+      "code": "TSS",
+      "book": "TotR — Street Stories",
+      "count": 16
+    },
+    {
+      "code": "WCG",
+      "book": "Woodchipper's Garage",
+      "count": 16
+    },
+    {
+      "code": "NCW",
+      "book": "Night City Weather",
+      "count": 15
+    },
+    {
+      "code": "GMT",
+      "book": "Going Metal",
+      "count": 15
+    },
+    {
+      "code": "CYM",
+      "book": "12 Days of Cybermas",
+      "count": 15
+    },
+    {
+      "code": "GUN",
+      "book": "12 Days of Gunmas",
+      "count": 14
+    },
+    {
+      "code": "RDM",
+      "book": "12 Days of Redmas",
+      "count": 13
+    },
+    {
+      "code": "GER",
+      "book": "12 Days of Gearmas",
+      "count": 13
+    },
+    {
+      "code": "MHC",
+      "book": "Must Have Cyberware Deals",
+      "count": 13
+    },
+    {
+      "code": "PNK",
+      "book": "Dreaded Punknaught",
+      "count": 11
+    },
+    {
+      "code": "ACL",
+      "book": "Achievments & Lootboxes",
+      "count": 10
+    },
+    {
+      "code": "CCH",
+      "book": "Cargo Containers & Cube Hotels",
+      "count": 9
+    },
+    {
+      "code": "CCA",
+      "book": "Corporate Conapts & Studio Apartments",
+      "count": 8
+    },
+    {
+      "code": "DRN",
+      "book": "All About Drones",
+      "count": 6
+    },
+    {
+      "code": "SGP",
+      "book": "Segotari Power",
+      "count": 6
+    },
+    {
+      "code": "MIC",
+      "book": "Micro Chrome",
+      "count": 4
+    },
+    {
+      "code": "CHR",
+      "book": "Chasing the Rabbit",
+      "count": 3
+    },
+    {
+      "code": "EXO",
+      "book": "Exotics of 2045",
+      "count": 3
+    },
+    {
+      "code": "DGD",
+      "book": "Danger Gal Dossier",
+      "count": 2
+    },
+    {
+      "code": "CYC",
+      "book": "Cyberchairs",
+      "count": 2
+    },
+    {
+      "code": "THR",
+      "book": "TotR — Hope Reborn",
+      "count": 2
+    },
+    {
+      "code": "THX",
+      "book": "Hope Reborn+",
+      "count": 2
+    },
+    {
+      "code": "IR2",
+      "book": "Interface RED v2",
+      "count": 1
+    }
+  ],
+  "autoCodedBooks": [],
+  "parseErrors": 0
+}

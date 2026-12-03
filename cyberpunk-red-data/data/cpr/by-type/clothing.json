@@ -1,0 +1,4421 @@
+[
+  {
+    "id": "yU8v6k5o1hbnsQnX",
+    "img": "systems/cyberpunk-red-core/icons/compendium/clothing/generic_bottoms.svg",
+    "name": "Asia Pop Bottoms",
+    "system": {
+      "amount": 1,
+      "brand": "",
+      "concealable": {
+        "concealable": false,
+        "isConcealed": false
+      },
+      "equipped": "owned",
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installedItems": {
+        "allowed": false,
+        "allowedTypes": [
+          "itemUpgrade"
+        ],
+        "list": [],
+        "slots": 0,
+        "usedSlots": 0
+      },
+      "isElectronic": false,
+      "price": {
+        "market": 100
+      },
+      "providesHardening": false,
+      "revealed": true,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 356
+        }
+      ],
+      "style": "asiaPop",
+      "type": "bottoms",
+      "usage": "equipped",
+      "hasDescription": true
+    },
+    "type": "clothing",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "DCKlDDJE2cSxhTzr",
+    "img": "systems/cyberpunk-red-core/icons/compendium/clothing/generic_contact_lenses.svg",
+    "name": "Asia Pop Contact Lenses",
+    "system": {
+      "amount": 1,
+      "brand": "",
+      "concealable": {
+        "concealable": false,
+        "isConcealed": false
+      },
+      "equipped": "owned",
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installedItems": {
+        "allowed": false,
+        "allowedTypes": [
+          "itemUpgrade"
+        ],
+        "list": [],
+        "slots": 0,
+        "usedSlots": 0
+      },
+      "isElectronic": false,
+      "price": {
+        "market": 100
+      },
+      "providesHardening": false,
+      "revealed": true,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 356
+        }
+      ],
+      "style": "asiaPop",
+      "type": "contactLenses",
+      "usage": "equipped",
+      "hasDescription": true
+    },
+    "type": "clothing",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "zbGmb4qw3DWOX9c5",
+    "img": "systems/cyberpunk-red-core/icons/compendium/clothing/generic_footwear.svg",
+    "name": "Asia Pop Footwear",
+    "system": {
+      "amount": 1,
+      "brand": "",
+      "concealable": {
+        "concealable": false,
+        "isConcealed": false
+      },
+      "equipped": "owned",
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installedItems": {
+        "allowed": false,
+        "allowedTypes": [
+          "itemUpgrade"
+        ],
+        "list": [],
+        "slots": 0,
+        "usedSlots": 0
+      },
+      "isElectronic": false,
+      "price": {
+        "market": 100
+      },
+      "providesHardening": false,
+      "revealed": true,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 356
+        }
+      ],
+      "style": "asiaPop",
+      "type": "footwear",
+      "usage": "equipped",
+      "hasDescription": true
+    },
+    "type": "clothing",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "JP2GQY2TWRuIWOmw",
+    "img": "systems/cyberpunk-red-core/icons/compendium/clothing/generic_glasses.svg",
+    "name": "Asia Pop Glasses",
+    "system": {
+      "amount": 1,
+      "brand": "",
+      "concealable": {
+        "concealable": false,
+        "isConcealed": false
+      },
+      "equipped": "owned",
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installedItems": {
+        "allowed": false,
+        "allowedTypes": [
+          "itemUpgrade"
+        ],
+        "list": [],
+        "slots": 0,
+        "usedSlots": 0
+      },
+      "isElectronic": false,
+      "price": {
+        "market": 100
+      },
+      "providesHardening": false,
+      "revealed": true,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 356
+        }
+      ],
+      "style": "asiaPop",
+      "type": "glasses",
+      "usage": "equipped",
+      "hasDescription": true
+    },
+    "type": "clothing",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "b5wJC5AY37YLCGds",
+    "img": "systems/cyberpunk-red-core/icons/compendium/clothing/generic_hat.svg",
+    "name": "Asia Pop Hat",
+    "system": {
+      "amount": 1,
+      "brand": "",
+      "concealable": {
+        "concealable": false,
+        "isConcealed": false
+      },
+      "equipped": "owned",
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installedItems": {
+        "allowed": false,
+        "allowedTypes": [
+          "itemUpgrade"
+        ],
+        "list": [],
+        "slots": 0,
+        "usedSlots": 0
+      },
+      "isElectronic": false,
+      "price": {
+        "market": 100
+      },
+      "providesHardening": false,
+      "revealed": true,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 356
+        }
+      ],
+      "style": "asiaPop",
+      "type": "hats",
+      "usage": "equipped",
+      "hasDescription": true
+    },
+    "type": "clothing",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "GeRARcHHEFINHOzz",
+    "img": "systems/cyberpunk-red-core/icons/compendium/clothing/generic_jacket.svg",
+    "name": "Asia Pop Jacket",
+    "system": {
+      "amount": 1,
+      "brand": "",
+      "concealable": {
+        "concealable": false,
+        "isConcealed": false
+      },
+      "equipped": "owned",
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installedItems": {
+        "allowed": false,
+        "allowedTypes": [
+          "itemUpgrade"
+        ],
+        "list": [],
+        "slots": 0,
+        "usedSlots": 0
+      },
+      "isElectronic": false,
+      "price": {
+        "market": 100
+      },
+      "providesHardening": false,
+      "revealed": true,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 356
+        }
+      ],
+      "style": "asiaPop",
+      "type": "jacket",
+      "usage": "equipped",
+      "hasDescription": true
+    },
+    "type": "clothing",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "97AeokKQvAdkafXo",
+    "img": "systems/cyberpunk-red-core/icons/compendium/clothing/generic_jewelry.svg",
+    "name": "Asia Pop Jewelry",
+    "system": {
+      "amount": 1,
+      "brand": "",
+      "concealable": {
+        "concealable": false,
+        "isConcealed": false
+      },
+      "equipped": "owned",
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installedItems": {
+        "allowed": false,
+        "allowedTypes": [
+          "itemUpgrade"
+        ],
+        "list": [],
+        "slots": 0,
+        "usedSlots": 0
+      },
+      "isElectronic": false,
+      "price": {
+        "market": 100
+      },
+      "providesHardening": false,
+      "revealed": true,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 356
+        }
+      ],
+      "style": "asiaPop",
+      "type": "jewelry",
+      "usage": "equipped",
+      "hasDescription": true
+    },
+    "type": "clothing",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "eUitNUdtpaMrvxgl",
+    "img": "systems/cyberpunk-red-core/icons/compendium/clothing/generic_mirrorshades.svg",
+    "name": "Asia Pop Mirrorshades",
+    "system": {
+      "amount": 1,
+      "brand": "",
+      "concealable": {
+        "concealable": false,
+        "isConcealed": false
+      },
+      "equipped": "owned",
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installedItems": {
+        "allowed": false,
+        "allowedTypes": [
+          "itemUpgrade"
+        ],
+        "list": [],
+        "slots": 0,
+        "usedSlots": 0
+      },
+      "isElectronic": false,
+      "price": {
+        "market": 100
+      },
+      "providesHardening": false,
+      "revealed": true,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 356
+        }
+      ],
+      "style": "asiaPop",
+      "type": "mirrorshades",
+      "usage": "equipped",
+      "hasDescription": true
+    },
+    "type": "clothing",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "50Al0zACJwqGIfP9",
+    "img": "systems/cyberpunk-red-core/icons/compendium/clothing/generic_top.svg",
+    "name": "Asia Pop Top",
+    "system": {
+      "amount": 1,
+      "brand": "",
+      "concealable": {
+        "concealable": false,
+        "isConcealed": false
+      },
+      "equipped": "owned",
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installedItems": {
+        "allowed": false,
+        "allowedTypes": [
+          "itemUpgrade"
+        ],
+        "list": [],
+        "slots": 0,
+        "usedSlots": 0
+      },
+      "isElectronic": false,
+      "price": {
+        "market": 20
+      },
+      "providesHardening": false,
+      "revealed": true,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 356
+        }
+      ],
+      "style": "asiaPop",
+      "type": "top",
+      "usage": "equipped",
+      "hasDescription": true
+    },
+    "type": "clothing",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "RaaoLjnQAWDI1ovs",
+    "img": "systems/cyberpunk-red-core/icons/compendium/clothing/generic_bottoms.svg",
+    "name": "Bag Lady Chic Bottoms",
+    "system": {
+      "amount": 1,
+      "brand": "",
+      "concealable": {
+        "concealable": false,
+        "isConcealed": false
+      },
+      "equipped": "owned",
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installedItems": {
+        "allowed": false,
+        "allowedTypes": [
+          "itemUpgrade"
+        ],
+        "list": [],
+        "slots": 0,
+        "usedSlots": 0
+      },
+      "isElectronic": false,
+      "price": {
+        "market": 20
+      },
+      "providesHardening": false,
+      "revealed": true,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 356
+        }
+      ],
+      "style": "bagLadyChic",
+      "type": "bottoms",
+      "usage": "equipped",
+      "hasDescription": true
+    },
+    "type": "clothing",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "OdeOEmoocJix2BbC",
+    "img": "systems/cyberpunk-red-core/icons/compendium/clothing/generic_contact_lenses.svg",
+    "name": "Bag Lady Chic Contact Lenses",
+    "system": {
+      "amount": 1,
+      "brand": "",
+      "concealable": {
+        "concealable": false,
+        "isConcealed": false
+      },
+      "equipped": "owned",
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installedItems": {
+        "allowed": false,
+        "allowedTypes": [
+          "itemUpgrade"
+        ],
+        "list": [],
+        "slots": 0,
+        "usedSlots": 0
+      },
+      "isElectronic": false,
+      "price": {
+        "market": 10
+      },
+      "providesHardening": false,
+      "revealed": true,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 356
+        }
+      ],
+      "style": "bagLadyChic",
+      "type": "contactLenses",
+      "usage": "equipped",
+      "hasDescription": true
+    },
+    "type": "clothing",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "Zvx0Pnn2kyammdnL",
+    "img": "systems/cyberpunk-red-core/icons/compendium/clothing/generic_footwear.svg",
+    "name": "Bag Lady Chic Footwear",
+    "system": {
+      "amount": 1,
+      "brand": "",
+      "concealable": {
+        "concealable": false,
+        "isConcealed": false
+      },
+      "equipped": "owned",
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installedItems": {
+        "allowed": false,
+        "allowedTypes": [
+          "itemUpgrade"
+        ],
+        "list": [],
+        "slots": 0,
+        "usedSlots": 0
+      },
+      "isElectronic": false,
+      "price": {
+        "market": 20
+      },
+      "providesHardening": false,
+      "revealed": true,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 356
+        }
+      ],
+      "style": "bagLadyChic",
+      "type": "footwear",
+      "usage": "equipped",
+      "hasDescription": true
+    },
+    "type": "clothing",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "j7uqIHY7bGmEL0Ma",
+    "img": "systems/cyberpunk-red-core/icons/compendium/clothing/generic_glasses.svg",
+    "name": "Bag Lady Chic Glasses",
+    "system": {
+      "amount": 1,
+      "brand": "",
+      "concealable": {
+        "concealable": false,
+        "isConcealed": false
+      },
+      "equipped": "owned",
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installedItems": {
+        "allowed": false,
+        "allowedTypes": [
+          "itemUpgrade"
+        ],
+        "list": [],
+        "slots": 0,
+        "usedSlots": 0
+      },
+      "isElectronic": false,
+      "price": {
+        "market": 10
+      },
+      "providesHardening": false,
+      "revealed": true,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 356
+        }
+      ],
+      "style": "bagLadyChic",
+      "type": "glasses",
+      "usage": "equipped",
+      "hasDescription": true
+    },
+    "type": "clothing",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "jkQRu6sUEHd2d5Hp",
+    "img": "systems/cyberpunk-red-core/icons/compendium/clothing/generic_hat.svg",
+    "name": "Bag Lady Chic Hat",
+    "system": {
+      "amount": 1,
+      "brand": "",
+      "concealable": {
+        "concealable": false,
+        "isConcealed": false
+      },
+      "equipped": "owned",
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installedItems": {
+        "allowed": false,
+        "allowedTypes": [
+          "itemUpgrade"
+        ],
+        "list": [],
+        "slots": 0,
+        "usedSlots": 0
+      },
+      "isElectronic": false,
+      "price": {
+        "market": 10
+      },
+      "providesHardening": false,
+      "revealed": true,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 356
+        }
+      ],
+      "style": "bagLadyChic",
+      "type": "hats",
+      "usage": "equipped",
+      "hasDescription": true
+    },
+    "type": "clothing",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "3g3tb3EuuakVaYgt",
+    "img": "systems/cyberpunk-red-core/icons/compendium/clothing/generic_jacket.svg",
+    "name": "Bag Lady Chic Jacket",
+    "system": {
+      "amount": 1,
+      "brand": "",
+      "concealable": {
+        "concealable": false,
+        "isConcealed": false
+      },
+      "equipped": "owned",
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installedItems": {
+        "allowed": false,
+        "allowedTypes": [
+          "itemUpgrade"
+        ],
+        "list": [],
+        "slots": 0,
+        "usedSlots": 0
+      },
+      "isElectronic": false,
+      "price": {
+        "market": 20
+      },
+      "providesHardening": false,
+      "revealed": true,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 356
+        }
+      ],
+      "style": "bagLadyChic",
+      "type": "jacket",
+      "usage": "equipped",
+      "hasDescription": true
+    },
+    "type": "clothing",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "JDA2y7WMXXmAiB4f",
+    "img": "systems/cyberpunk-red-core/icons/compendium/clothing/generic_jewelry.svg",
+    "name": "Bag Lady Chic Jewelry",
+    "system": {
+      "amount": 1,
+      "brand": "",
+      "concealable": {
+        "concealable": false,
+        "isConcealed": false
+      },
+      "equipped": "owned",
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installedItems": {
+        "allowed": false,
+        "allowedTypes": [
+          "itemUpgrade"
+        ],
+        "list": [],
+        "slots": 0,
+        "usedSlots": 0
+      },
+      "isElectronic": false,
+      "price": {
+        "market": 20
+      },
+      "providesHardening": false,
+      "revealed": true,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 356
+        }
+      ],
+      "style": "bagLadyChic",
+      "type": "jewelry",
+      "usage": "equipped",
+      "hasDescription": true
+    },
+    "type": "clothing",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "L9M6cOzuRRjr5nzK",
+    "img": "systems/cyberpunk-red-core/icons/compendium/clothing/generic_mirrorshades.svg",
+    "name": "Bag Lady Chic Mirrorshades",
+    "system": {
+      "amount": 1,
+      "brand": "",
+      "concealable": {
+        "concealable": false,
+        "isConcealed": false
+      },
+      "equipped": "owned",
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installedItems": {
+        "allowed": false,
+        "allowedTypes": [
+          "itemUpgrade"
+        ],
+        "list": [],
+        "slots": 0,
+        "usedSlots": 0
+      },
+      "isElectronic": false,
+      "price": {
+        "market": 20
+      },
+      "providesHardening": false,
+      "revealed": true,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 356
+        }
+      ],
+      "style": "bagLadyChic",
+      "type": "mirrorshades",
+      "usage": "equipped",
+      "hasDescription": true
+    },
+    "type": "clothing",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "lC8eVVZeNha8IVW3",
+    "img": "systems/cyberpunk-red-core/icons/compendium/clothing/generic_top.svg",
+    "name": "Bag Lady Chic Top",
+    "system": {
+      "amount": 1,
+      "brand": "",
+      "concealable": {
+        "concealable": false,
+        "isConcealed": false
+      },
+      "equipped": "owned",
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installedItems": {
+        "allowed": false,
+        "allowedTypes": [
+          "itemUpgrade"
+        ],
+        "list": [],
+        "slots": 0,
+        "usedSlots": 0
+      },
+      "isElectronic": false,
+      "price": {
+        "market": 10
+      },
+      "providesHardening": false,
+      "revealed": true,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 356
+        }
+      ],
+      "style": "bagLadyChic",
+      "type": "top",
+      "usage": "equipped",
+      "hasDescription": true
+    },
+    "type": "clothing",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "vzfQwOODnGR0FmF0",
+    "img": "systems/cyberpunk-red-core/icons/compendium/clothing/generic_bottoms.svg",
+    "name": "Bohemian Bottoms",
+    "system": {
+      "amount": 1,
+      "brand": "",
+      "concealable": {
+        "concealable": false,
+        "isConcealed": false
+      },
+      "equipped": "owned",
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installedItems": {
+        "allowed": false,
+        "allowedTypes": [
+          "itemUpgrade"
+        ],
+        "list": [],
+        "slots": 0,
+        "usedSlots": 0
+      },
+      "isElectronic": false,
+      "price": {
+        "market": 50
+      },
+      "providesHardening": false,
+      "revealed": true,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 356
+        }
+      ],
+      "style": "bohemian",
+      "type": "bottoms",
+      "usage": "equipped",
+      "hasDescription": true
+    },
+    "type": "clothing",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "i519Cys4b0yd1Cr0",
+    "img": "systems/cyberpunk-red-core/icons/compendium/clothing/generic_contact_lenses.svg",
+    "name": "Bohemian Contact Lenses",
+    "system": {
+      "amount": 1,
+      "brand": "",
+      "concealable": {
+        "concealable": false,
+        "isConcealed": false
+      },
+      "equipped": "owned",
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installedItems": {
+        "allowed": false,
+        "allowedTypes": [
+          "itemUpgrade"
+        ],
+        "list": [],
+        "slots": 0,
+        "usedSlots": 0
+      },
+      "isElectronic": false,
+      "price": {
+        "market": 10
+      },
+      "providesHardening": false,
+      "revealed": true,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 356
+        }
+      ],
+      "style": "bohemian",
+      "type": "contactLenses",
+      "usage": "equipped",
+      "hasDescription": true
+    },
+    "type": "clothing",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "gyknELQ6i5opCrix",
+    "img": "systems/cyberpunk-red-core/icons/compendium/clothing/generic_footwear.svg",
+    "name": "Bohemian Footwear",
+    "system": {
+      "amount": 1,
+      "brand": "",
+      "concealable": {
+        "concealable": false,
+        "isConcealed": false
+      },
+      "equipped": "owned",
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installedItems": {
+        "allowed": false,
+        "allowedTypes": [
+          "itemUpgrade"
+        ],
+        "list": [],
+        "slots": 0,
+        "usedSlots": 0
+      },
+      "isElectronic": false,
+      "price": {
+        "market": 50
+      },
+      "providesHardening": false,
+      "revealed": true,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 356
+        }
+      ],
+      "style": "bohemian",
+      "type": "footwear",
+      "usage": "equipped",
+      "hasDescription": true
+    },
+    "type": "clothing",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "NLERUj14kVq8X2Ni",
+    "img": "systems/cyberpunk-red-core/icons/compendium/clothing/generic_glasses.svg",
+    "name": "Bohemian Glasses",
+    "system": {
+      "amount": 1,
+      "brand": "",
+      "concealable": {
+        "concealable": false,
+        "isConcealed": false
+      },
+      "equipped": "owned",
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installedItems": {
+        "allowed": false,
+        "allowedTypes": [
+          "itemUpgrade"
+        ],
+        "list": [],
+        "slots": 0,
+        "usedSlots": 0
+      },
+      "isElectronic": false,
+      "price": {
+        "market": 50
+      },
+      "providesHardening": false,
+      "revealed": true,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 356
+        }
+      ],
+      "style": "bohemian",
+      "type": "glasses",
+      "usage": "equipped",
+      "hasDescription": true
+    },
+    "type": "clothing",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "eWcG5hrHa4ZbExyd",
+    "img": "systems/cyberpunk-red-core/icons/compendium/clothing/generic_hat.svg",
+    "name": "Bohemian Hat",
+    "system": {
+      "amount": 1,
+      "brand": "",
+      "concealable": {
+        "concealable": false,
+        "isConcealed": false
+      },
+      "equipped": "owned",
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installedItems": {
+        "allowed": false,
+        "allowedTypes": [
+          "itemUpgrade"
+        ],
+        "list": [],
+        "slots": 0,
+        "usedSlots": 0
+      },
+      "isElectronic": false,
+      "price": {
+        "market": 10
+      },
+      "providesHardening": false,
+      "revealed": true,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 356
+        }
+      ],
+      "style": "bohemian",
+      "type": "hats",
+      "usage": "equipped",
+      "hasDescription": true
+    },
+    "type": "clothing",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "N2mtHxxCi3GZOKlA",
+    "img": "systems/cyberpunk-red-core/icons/compendium/clothing/generic_jacket.svg",
+    "name": "Bohemian Jacket",
+    "system": {
+      "amount": 1,
+      "brand": "",
+      "concealable": {
+        "concealable": false,
+        "isConcealed": false
+      },
+      "equipped": "owned",
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installedItems": {
+        "allowed": false,
+        "allowedTypes": [
+          "itemUpgrade"
+        ],
+        "list": [],
+        "slots": 0,
+        "usedSlots": 0
+      },
+      "isElectronic": false,
+      "price": {
+        "market": 50
+      },
+      "providesHardening": false,
+      "revealed": true,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 356
+        }
+      ],
+      "style": "bohemian",
+      "type": "jacket",
+      "usage": "equipped",
+      "hasDescription": true
+    },
+    "type": "clothing",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "e8XHcBePafMJsvEa",
+    "img": "systems/cyberpunk-red-core/icons/compendium/clothing/generic_jewelry.svg",
+    "name": "Bohemian Jewelry",
+    "system": {
+      "amount": 1,
+      "brand": "",
+      "concealable": {
+        "concealable": false,
+        "isConcealed": false
+      },
+      "equipped": "owned",
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installedItems": {
+        "allowed": false,
+        "allowedTypes": [
+          "itemUpgrade"
+        ],
+        "list": [],
+        "slots": 0,
+        "usedSlots": 0
+      },
+      "isElectronic": false,
+      "price": {
+        "market": 100
+      },
+      "providesHardening": false,
+      "revealed": true,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 356
+        }
+      ],
+      "style": "bohemian",
+      "type": "jewelry",
+      "usage": "equipped",
+      "hasDescription": true
+    },
+    "type": "clothing",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "Xi3LUVQem3nBHgB1",
+    "img": "systems/cyberpunk-red-core/icons/compendium/clothing/generic_mirrorshades.svg",
+    "name": "Bohemian Mirrorshades",
+    "system": {
+      "amount": 1,
+      "brand": "",
+      "concealable": {
+        "concealable": false,
+        "isConcealed": false
+      },
+      "equipped": "owned",
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installedItems": {
+        "allowed": false,
+        "allowedTypes": [
+          "itemUpgrade"
+        ],
+        "list": [],
+        "slots": 0,
+        "usedSlots": 0
+      },
+      "isElectronic": false,
+      "price": {
+        "market": 50
+      },
+      "providesHardening": false,
+      "revealed": true,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 356
+        }
+      ],
+      "style": "bohemian",
+      "type": "mirrorshades",
+      "usage": "equipped",
+      "hasDescription": true
+    },
+    "type": "clothing",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "1H2rlvYXvDwoHpu2",
+    "img": "systems/cyberpunk-red-core/icons/compendium/clothing/generic_top.svg",
+    "name": "Bohemian Top",
+    "system": {
+      "amount": 1,
+      "brand": "",
+      "concealable": {
+        "concealable": false,
+        "isConcealed": false
+      },
+      "equipped": "owned",
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installedItems": {
+        "allowed": false,
+        "allowedTypes": [
+          "itemUpgrade"
+        ],
+        "list": [],
+        "slots": 0,
+        "usedSlots": 0
+      },
+      "isElectronic": false,
+      "price": {
+        "market": 20
+      },
+      "providesHardening": false,
+      "revealed": true,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 356
+        }
+      ],
+      "style": "bohemian",
+      "type": "top",
+      "usage": "equipped",
+      "hasDescription": true
+    },
+    "type": "clothing",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "7R9YRIcp19dPV3eV",
+    "img": "systems/cyberpunk-red-core/icons/compendium/clothing/generic_bottoms.svg",
+    "name": "Businesswear Bottoms",
+    "system": {
+      "amount": 1,
+      "brand": "",
+      "concealable": {
+        "concealable": false,
+        "isConcealed": false
+      },
+      "equipped": "owned",
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installedItems": {
+        "allowed": false,
+        "allowedTypes": [
+          "itemUpgrade"
+        ],
+        "list": [],
+        "slots": 0,
+        "usedSlots": 0
+      },
+      "isElectronic": false,
+      "price": {
+        "market": 500
+      },
+      "providesHardening": false,
+      "revealed": true,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 356
+        }
+      ],
+      "style": "businesswear",
+      "type": "bottoms",
+      "usage": "equipped",
+      "hasDescription": true
+    },
+    "type": "clothing",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "CUIEsrA1cRWCwIcT",
+    "img": "systems/cyberpunk-red-core/icons/compendium/clothing/generic_contact_lenses.svg",
+    "name": "Businesswear Contact Lenses",
+    "system": {
+      "amount": 1,
+      "brand": "",
+      "concealable": {
+        "concealable": false,
+        "isConcealed": false
+      },
+      "equipped": "owned",
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installedItems": {
+        "allowed": false,
+        "allowedTypes": [
+          "itemUpgrade"
+        ],
+        "list": [],
+        "slots": 0,
+        "usedSlots": 0
+      },
+      "isElectronic": false,
+      "price": {
+        "market": 100
+      },
+      "providesHardening": false,
+      "revealed": true,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 356
+        }
+      ],
+      "style": "businesswear",
+      "type": "contactLenses",
+      "usage": "equipped",
+      "hasDescription": true
+    },
+    "type": "clothing",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "snWlKhOmEC7nbAE6",
+    "img": "systems/cyberpunk-red-core/icons/compendium/clothing/generic_footwear.svg",
+    "name": "Businesswear Footwear",
+    "system": {
+      "amount": 1,
+      "brand": "",
+      "concealable": {
+        "concealable": false,
+        "isConcealed": false
+      },
+      "equipped": "owned",
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installedItems": {
+        "allowed": false,
+        "allowedTypes": [
+          "itemUpgrade"
+        ],
+        "list": [],
+        "slots": 0,
+        "usedSlots": 0
+      },
+      "isElectronic": false,
+      "price": {
+        "market": 500
+      },
+      "providesHardening": false,
+      "revealed": true,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 356
+        }
+      ],
+      "style": "businesswear",
+      "type": "footwear",
+      "usage": "equipped",
+      "hasDescription": true
+    },
+    "type": "clothing",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "XHzLjyq4D1XSeX0f",
+    "img": "systems/cyberpunk-red-core/icons/compendium/clothing/generic_glasses.svg",
+    "name": "Businesswear Glasses",
+    "system": {
+      "amount": 1,
+      "brand": "",
+      "concealable": {
+        "concealable": false,
+        "isConcealed": false
+      },
+      "equipped": "owned",
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installedItems": {
+        "allowed": false,
+        "allowedTypes": [
+          "itemUpgrade"
+        ],
+        "list": [],
+        "slots": 0,
+        "usedSlots": 0
+      },
+      "isElectronic": false,
+      "price": {
+        "market": 500
+      },
+      "providesHardening": false,
+      "revealed": true,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 356
+        }
+      ],
+      "style": "businesswear",
+      "type": "glasses",
+      "usage": "equipped",
+      "hasDescription": true
+    },
+    "type": "clothing",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "QO0mHo3XjlRs8iyS",
+    "img": "systems/cyberpunk-red-core/icons/compendium/clothing/generic_hat.svg",
+    "name": "Businesswear Hat",
+    "system": {
+      "amount": 1,
+      "brand": "",
+      "concealable": {
+        "concealable": false,
+        "isConcealed": false
+      },
+      "equipped": "owned",
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installedItems": {
+        "allowed": false,
+        "allowedTypes": [
+          "itemUpgrade"
+        ],
+        "list": [],
+        "slots": 0,
+        "usedSlots": 0
+      },
+      "isElectronic": false,
+      "price": {
+        "market": 500
+      },
+      "providesHardening": false,
+      "revealed": true,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 356
+        }
+      ],
+      "style": "businesswear",
+      "type": "hats",
+      "usage": "equipped",
+      "hasDescription": true
+    },
+    "type": "clothing",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "2mb53u4D65ddOlNx",
+    "img": "systems/cyberpunk-red-core/icons/compendium/clothing/generic_jacket.svg",
+    "name": "Businesswear Jacket",
+    "system": {
+      "amount": 1,
+      "brand": "",
+      "concealable": {
+        "concealable": false,
+        "isConcealed": false
+      },
+      "equipped": "owned",
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installedItems": {
+        "allowed": false,
+        "allowedTypes": [
+          "itemUpgrade"
+        ],
+        "list": [],
+        "slots": 0,
+        "usedSlots": 0
+      },
+      "isElectronic": false,
+      "price": {
+        "market": 500
+      },
+      "providesHardening": false,
+      "revealed": true,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 356
+        }
+      ],
+      "style": "businesswear",
+      "type": "jacket",
+      "usage": "equipped",
+      "hasDescription": true
+    },
+    "type": "clothing",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "J0OQweZ1zPP9Izdc",
+    "img": "systems/cyberpunk-red-core/icons/compendium/clothing/generic_jewelry.svg",
+    "name": "Businesswear Jewelry",
+    "system": {
+      "amount": 1,
+      "brand": "",
+      "concealable": {
+        "concealable": false,
+        "isConcealed": false
+      },
+      "equipped": "owned",
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installedItems": {
+        "allowed": false,
+        "allowedTypes": [
+          "itemUpgrade"
+        ],
+        "list": [],
+        "slots": 0,
+        "usedSlots": 0
+      },
+      "isElectronic": false,
+      "price": {
+        "market": 5000
+      },
+      "providesHardening": false,
+      "revealed": true,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 356
+        }
+      ],
+      "style": "businesswear",
+      "type": "jewelry",
+      "usage": "equipped",
+      "hasDescription": true
+    },
+    "type": "clothing",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "OaYG5oUfDQ8VAT71",
+    "img": "systems/cyberpunk-red-core/icons/compendium/clothing/generic_mirrorshades.svg",
+    "name": "Businesswear Mirrorshades",
+    "system": {
+      "amount": 1,
+      "brand": "",
+      "concealable": {
+        "concealable": false,
+        "isConcealed": false
+      },
+      "equipped": "owned",
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installedItems": {
+        "allowed": false,
+        "allowedTypes": [
+          "itemUpgrade"
+        ],
+        "list": [],
+        "slots": 0,
+        "usedSlots": 0
+      },
+      "isElectronic": false,
+      "price": {
+        "market": 500
+      },
+      "providesHardening": false,
+      "revealed": true,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 356
+        }
+      ],
+      "style": "businesswear",
+      "type": "mirrorshades",
+      "usage": "equipped",
+      "hasDescription": true
+    },
+    "type": "clothing",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "0NrP4N71Kcvywx31",
+    "img": "systems/cyberpunk-red-core/icons/compendium/clothing/generic_top.svg",
+    "name": "Businesswear Top",
+    "system": {
+      "amount": 1,
+      "brand": "",
+      "concealable": {
+        "concealable": false,
+        "isConcealed": false
+      },
+      "equipped": "owned",
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installedItems": {
+        "allowed": false,
+        "allowedTypes": [
+          "itemUpgrade"
+        ],
+        "list": [],
+        "slots": 0,
+        "usedSlots": 0
+      },
+      "isElectronic": false,
+      "price": {
+        "market": 50
+      },
+      "providesHardening": false,
+      "revealed": true,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 356
+        }
+      ],
+      "style": "businesswear",
+      "type": "top",
+      "usage": "equipped",
+      "hasDescription": true
+    },
+    "type": "clothing",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "cSpS0OVoCyH7Fy35",
+    "img": "systems/cyberpunk-red-core/icons/compendium/clothing/generic_bottoms.svg",
+    "name": "Gang Colors Bottoms",
+    "system": {
+      "amount": 1,
+      "brand": "",
+      "concealable": {
+        "concealable": false,
+        "isConcealed": false
+      },
+      "equipped": "owned",
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installedItems": {
+        "allowed": false,
+        "allowedTypes": [
+          "itemUpgrade"
+        ],
+        "list": [],
+        "slots": 0,
+        "usedSlots": 0
+      },
+      "isElectronic": false,
+      "price": {
+        "market": 50
+      },
+      "providesHardening": false,
+      "revealed": true,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 356
+        }
+      ],
+      "style": "gangColors",
+      "type": "bottoms",
+      "usage": "equipped",
+      "hasDescription": true
+    },
+    "type": "clothing",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "wkB34RhKmRQdjsxi",
+    "img": "systems/cyberpunk-red-core/icons/compendium/clothing/generic_contact_lenses.svg",
+    "name": "Gang Colors Contact Lenses",
+    "system": {
+      "amount": 1,
+      "brand": "",
+      "concealable": {
+        "concealable": false,
+        "isConcealed": false
+      },
+      "equipped": "owned",
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installedItems": {
+        "allowed": false,
+        "allowedTypes": [
+          "itemUpgrade"
+        ],
+        "list": [],
+        "slots": 0,
+        "usedSlots": 0
+      },
+      "isElectronic": false,
+      "price": {
+        "market": 10
+      },
+      "providesHardening": false,
+      "revealed": true,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 356
+        }
+      ],
+      "style": "gangColors",
+      "type": "contactLenses",
+      "usage": "equipped",
+      "hasDescription": true
+    },
+    "type": "clothing",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "vTV6oSFUewadZRrZ",
+    "img": "systems/cyberpunk-red-core/icons/compendium/clothing/generic_footwear.svg",
+    "name": "Gang Colors Footwear",
+    "system": {
+      "amount": 1,
+      "brand": "",
+      "concealable": {
+        "concealable": false,
+        "isConcealed": false
+      },
+      "equipped": "owned",
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installedItems": {
+        "allowed": false,
+        "allowedTypes": [
+          "itemUpgrade"
+        ],
+        "list": [],
+        "slots": 0,
+        "usedSlots": 0
+      },
+      "isElectronic": false,
+      "price": {
+        "market": 20
+      },
+      "providesHardening": false,
+      "revealed": true,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 356
+        }
+      ],
+      "style": "gangColors",
+      "type": "footwear",
+      "usage": "equipped",
+      "hasDescription": true
+    },
+    "type": "clothing",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "PGK96hSYe39toOam",
+    "img": "systems/cyberpunk-red-core/icons/compendium/clothing/generic_glasses.svg",
+    "name": "Gang Colors Glasses",
+    "system": {
+      "amount": 1,
+      "brand": "",
+      "concealable": {
+        "concealable": false,
+        "isConcealed": false
+      },
+      "equipped": "owned",
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installedItems": {
+        "allowed": false,
+        "allowedTypes": [
+          "itemUpgrade"
+        ],
+        "list": [],
+        "slots": 0,
+        "usedSlots": 0
+      },
+      "isElectronic": false,
+      "price": {
+        "market": 20
+      },
+      "providesHardening": false,
+      "revealed": true,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 356
+        }
+      ],
+      "style": "gangColors",
+      "type": "glasses",
+      "usage": "equipped",
+      "hasDescription": true
+    },
+    "type": "clothing",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "WtKsSJYtOlqhoLAp",
+    "img": "systems/cyberpunk-red-core/icons/compendium/clothing/generic_hat.svg",
+    "name": "Gang Colors Hat",
+    "system": {
+      "amount": 1,
+      "brand": "",
+      "concealable": {
+        "concealable": false,
+        "isConcealed": false
+      },
+      "equipped": "owned",
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installedItems": {
+        "allowed": false,
+        "allowedTypes": [
+          "itemUpgrade"
+        ],
+        "list": [],
+        "slots": 0,
+        "usedSlots": 0
+      },
+      "isElectronic": false,
+      "price": {
+        "market": 10
+      },
+      "providesHardening": false,
+      "revealed": true,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 356
+        }
+      ],
+      "style": "gangColors",
+      "type": "hats",
+      "usage": "equipped",
+      "hasDescription": true
+    },
+    "type": "clothing",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "BGTQ3MinP72azZ8C",
+    "img": "systems/cyberpunk-red-core/icons/compendium/clothing/generic_jacket.svg",
+    "name": "Gang Colors Jacket",
+    "system": {
+      "amount": 1,
+      "brand": "",
+      "concealable": {
+        "concealable": false,
+        "isConcealed": false
+      },
+      "equipped": "owned",
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installedItems": {
+        "allowed": false,
+        "allowedTypes": [
+          "itemUpgrade"
+        ],
+        "list": [],
+        "slots": 0,
+        "usedSlots": 0
+      },
+      "isElectronic": false,
+      "price": {
+        "market": 50
+      },
+      "providesHardening": false,
+      "revealed": true,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 356
+        }
+      ],
+      "style": "gangColors",
+      "type": "jacket",
+      "usage": "equipped",
+      "hasDescription": true
+    },
+    "type": "clothing",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "Ya6Zu2KQ1u5SC6Xj",
+    "img": "systems/cyberpunk-red-core/icons/compendium/clothing/generic_jewelry.svg",
+    "name": "Gang Colors Jewelry",
+    "system": {
+      "amount": 1,
+      "brand": "",
+      "concealable": {
+        "concealable": false,
+        "isConcealed": false
+      },
+      "equipped": "owned",
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installedItems": {
+        "allowed": false,
+        "allowedTypes": [
+          "itemUpgrade"
+        ],
+        "list": [],
+        "slots": 0,
+        "usedSlots": 0
+      },
+      "isElectronic": false,
+      "price": {
+        "market": 50
+      },
+      "providesHardening": false,
+      "revealed": true,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 356
+        }
+      ],
+      "style": "gangColors",
+      "type": "jewelry",
+      "usage": "equipped",
+      "hasDescription": true
+    },
+    "type": "clothing",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "Q3Cd7mARIdnaDH6o",
+    "img": "systems/cyberpunk-red-core/icons/compendium/clothing/generic_mirrorshades.svg",
+    "name": "Gang Colors Mirrorshades",
+    "system": {
+      "amount": 1,
+      "brand": "",
+      "concealable": {
+        "concealable": false,
+        "isConcealed": false
+      },
+      "equipped": "owned",
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installedItems": {
+        "allowed": false,
+        "allowedTypes": [
+          "itemUpgrade"
+        ],
+        "list": [],
+        "slots": 0,
+        "usedSlots": 0
+      },
+      "isElectronic": false,
+      "price": {
+        "market": 20
+      },
+      "providesHardening": false,
+      "revealed": true,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 356
+        }
+      ],
+      "style": "gangColors",
+      "type": "mirrorshades",
+      "usage": "equipped",
+      "hasDescription": true
+    },
+    "type": "clothing",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "sWcT0Dw2kpW172Al",
+    "img": "systems/cyberpunk-red-core/icons/compendium/clothing/generic_top.svg",
+    "name": "Gang Colors Top",
+    "system": {
+      "amount": 1,
+      "brand": "",
+      "concealable": {
+        "concealable": false,
+        "isConcealed": false
+      },
+      "equipped": "owned",
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installedItems": {
+        "allowed": false,
+        "allowedTypes": [
+          "itemUpgrade"
+        ],
+        "list": [],
+        "slots": 0,
+        "usedSlots": 0
+      },
+      "isElectronic": false,
+      "price": {
+        "market": 20
+      },
+      "providesHardening": false,
+      "revealed": true,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 356
+        }
+      ],
+      "style": "gangColors",
+      "type": "top",
+      "usage": "equipped",
+      "hasDescription": true
+    },
+    "type": "clothing",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "pBeQLCw69Zbb11gc",
+    "img": "systems/cyberpunk-red-core/icons/compendium/clothing/generic_bottoms.svg",
+    "name": "Generic Chic Bottoms",
+    "system": {
+      "amount": 1,
+      "brand": "",
+      "concealable": {
+        "concealable": false,
+        "isConcealed": false
+      },
+      "equipped": "owned",
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installedItems": {
+        "allowed": false,
+        "allowedTypes": [
+          "itemUpgrade"
+        ],
+        "list": [],
+        "slots": 0,
+        "usedSlots": 0
+      },
+      "isElectronic": false,
+      "price": {
+        "market": 50
+      },
+      "providesHardening": false,
+      "revealed": true,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 356
+        }
+      ],
+      "style": "genericChic",
+      "type": "bottoms",
+      "usage": "equipped",
+      "hasDescription": true
+    },
+    "type": "clothing",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "uElnJYV2LregEulH",
+    "img": "systems/cyberpunk-red-core/icons/compendium/clothing/generic_contact_lenses.svg",
+    "name": "Generic Chic Contact Lenses",
+    "system": {
+      "amount": 1,
+      "brand": "",
+      "concealable": {
+        "concealable": false,
+        "isConcealed": false
+      },
+      "equipped": "owned",
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installedItems": {
+        "allowed": false,
+        "allowedTypes": [
+          "itemUpgrade"
+        ],
+        "list": [],
+        "slots": 0,
+        "usedSlots": 0
+      },
+      "isElectronic": false,
+      "price": {
+        "market": 10
+      },
+      "providesHardening": false,
+      "revealed": true,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 356
+        }
+      ],
+      "style": "genericChic",
+      "type": "contactLenses",
+      "usage": "equipped",
+      "hasDescription": true
+    },
+    "type": "clothing",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "U0wWSqKmvGPtipyp",
+    "img": "systems/cyberpunk-red-core/icons/compendium/clothing/generic_footwear.svg",
+    "name": "Generic Chic Footwear",
+    "system": {
+      "amount": 1,
+      "brand": "",
+      "concealable": {
+        "concealable": false,
+        "isConcealed": false
+      },
+      "equipped": "owned",
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installedItems": {
+        "allowed": false,
+        "allowedTypes": [
+          "itemUpgrade"
+        ],
+        "list": [],
+        "slots": 0,
+        "usedSlots": 0
+      },
+      "isElectronic": false,
+      "price": {
+        "market": 20
+      },
+      "providesHardening": false,
+      "revealed": true,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 356
+        }
+      ],
+      "style": "genericChic",
+      "type": "footwear",
+      "usage": "equipped",
+      "hasDescription": true
+    },
+    "type": "clothing",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "M8voGXTG2a8S1CzV",
+    "img": "systems/cyberpunk-red-core/icons/compendium/clothing/generic_glasses.svg",
+    "name": "Generic Chic Glasses",
+    "system": {
+      "amount": 1,
+      "brand": "",
+      "concealable": {
+        "concealable": false,
+        "isConcealed": false
+      },
+      "equipped": "owned",
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installedItems": {
+        "allowed": false,
+        "allowedTypes": [
+          "itemUpgrade"
+        ],
+        "list": [],
+        "slots": 0,
+        "usedSlots": 0
+      },
+      "isElectronic": false,
+      "price": {
+        "market": 20
+      },
+      "providesHardening": false,
+      "revealed": true,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 356
+        }
+      ],
+      "style": "genericChic",
+      "type": "glasses",
+      "usage": "equipped",
+      "hasDescription": true
+    },
+    "type": "clothing",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "HVP2iZPeOjhXbPrE",
+    "img": "systems/cyberpunk-red-core/icons/compendium/clothing/generic_hat.svg",
+    "name": "Generic Chic Hat",
+    "system": {
+      "amount": 1,
+      "brand": "",
+      "concealable": {
+        "concealable": false,
+        "isConcealed": false
+      },
+      "equipped": "owned",
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installedItems": {
+        "allowed": false,
+        "allowedTypes": [
+          "itemUpgrade"
+        ],
+        "list": [],
+        "slots": 0,
+        "usedSlots": 0
+      },
+      "isElectronic": false,
+      "price": {
+        "market": 10
+      },
+      "providesHardening": false,
+      "revealed": true,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 356
+        }
+      ],
+      "style": "genericChic",
+      "type": "hats",
+      "usage": "equipped",
+      "hasDescription": true
+    },
+    "type": "clothing",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "YVSKLAkTxhNRnap2",
+    "img": "systems/cyberpunk-red-core/icons/compendium/clothing/generic_jacket.svg",
+    "name": "Generic Chic Jacket",
+    "system": {
+      "amount": 1,
+      "brand": "",
+      "concealable": {
+        "concealable": false,
+        "isConcealed": false
+      },
+      "equipped": "owned",
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installedItems": {
+        "allowed": false,
+        "allowedTypes": [
+          "itemUpgrade"
+        ],
+        "list": [],
+        "slots": 0,
+        "usedSlots": 0
+      },
+      "isElectronic": false,
+      "price": {
+        "market": 50
+      },
+      "providesHardening": false,
+      "revealed": true,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 356
+        }
+      ],
+      "style": "genericChic",
+      "type": "jacket",
+      "usage": "equipped",
+      "hasDescription": true
+    },
+    "type": "clothing",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "dpOkYM9UIo4oQ0iy",
+    "img": "systems/cyberpunk-red-core/icons/compendium/clothing/generic_jewelry.svg",
+    "name": "Generic Chic Jewelry",
+    "system": {
+      "amount": 1,
+      "brand": "",
+      "concealable": {
+        "concealable": false,
+        "isConcealed": false
+      },
+      "equipped": "owned",
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installedItems": {
+        "allowed": false,
+        "allowedTypes": [
+          "itemUpgrade"
+        ],
+        "list": [],
+        "slots": 0,
+        "usedSlots": 0
+      },
+      "isElectronic": false,
+      "price": {
+        "market": 50
+      },
+      "providesHardening": false,
+      "revealed": true,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 356
+        }
+      ],
+      "style": "genericChic",
+      "type": "jewelry",
+      "usage": "equipped",
+      "hasDescription": true
+    },
+    "type": "clothing",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "Ubp6Vdc9NjCpW1as",
+    "img": "systems/cyberpunk-red-core/icons/compendium/clothing/generic_mirrorshades.svg",
+    "name": "Generic Chic Mirrorshades",
+    "system": {
+      "amount": 1,
+      "brand": "",
+      "concealable": {
+        "concealable": false,
+        "isConcealed": false
+      },
+      "equipped": "owned",
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installedItems": {
+        "allowed": false,
+        "allowedTypes": [
+          "itemUpgrade"
+        ],
+        "list": [],
+        "slots": 0,
+        "usedSlots": 0
+      },
+      "isElectronic": false,
+      "price": {
+        "market": 20
+      },
+      "providesHardening": false,
+      "revealed": true,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 356
+        }
+      ],
+      "style": "genericChic",
+      "type": "mirrorshades",
+      "usage": "equipped",
+      "hasDescription": true
+    },
+    "type": "clothing",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "ZfvZg3yRrs9mHEqT",
+    "img": "systems/cyberpunk-red-core/icons/compendium/clothing/generic_top.svg",
+    "name": "Generic Chic Top",
+    "system": {
+      "amount": 1,
+      "brand": "",
+      "concealable": {
+        "concealable": false,
+        "isConcealed": false
+      },
+      "equipped": "owned",
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installedItems": {
+        "allowed": false,
+        "allowedTypes": [
+          "itemUpgrade"
+        ],
+        "list": [],
+        "slots": 0,
+        "usedSlots": 0
+      },
+      "isElectronic": false,
+      "price": {
+        "market": 20
+      },
+      "providesHardening": false,
+      "revealed": true,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 356
+        }
+      ],
+      "style": "genericChic",
+      "type": "top",
+      "usage": "equipped",
+      "hasDescription": true
+    },
+    "type": "clothing",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "jw1y8Cznu8PPD8Vk",
+    "img": "systems/cyberpunk-red-core/icons/compendium/clothing/generic_bottoms.svg",
+    "name": "High Fashion Bottoms",
+    "system": {
+      "amount": 1,
+      "brand": "",
+      "concealable": {
+        "concealable": false,
+        "isConcealed": false
+      },
+      "equipped": "owned",
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installedItems": {
+        "allowed": false,
+        "allowedTypes": [
+          "itemUpgrade"
+        ],
+        "list": [],
+        "slots": 0,
+        "usedSlots": 0
+      },
+      "isElectronic": false,
+      "price": {
+        "market": 1000
+      },
+      "providesHardening": false,
+      "revealed": true,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 356
+        }
+      ],
+      "style": "highFashion",
+      "type": "bottoms",
+      "usage": "equipped",
+      "hasDescription": true
+    },
+    "type": "clothing",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "ZJJEcMX3RdfsRFMK",
+    "img": "systems/cyberpunk-red-core/icons/compendium/clothing/generic_contact_lenses.svg",
+    "name": "High Fashion Contact Lenses",
+    "system": {
+      "amount": 1,
+      "brand": "",
+      "concealable": {
+        "concealable": false,
+        "isConcealed": false
+      },
+      "equipped": "owned",
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installedItems": {
+        "allowed": false,
+        "allowedTypes": [
+          "itemUpgrade"
+        ],
+        "list": [],
+        "slots": 0,
+        "usedSlots": 0
+      },
+      "isElectronic": false,
+      "price": {
+        "market": 1000
+      },
+      "providesHardening": false,
+      "revealed": true,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 356
+        }
+      ],
+      "style": "highFashion",
+      "type": "contactLenses",
+      "usage": "equipped",
+      "hasDescription": true
+    },
+    "type": "clothing",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "KrtzKNCfYvzuV4Vm",
+    "img": "systems/cyberpunk-red-core/icons/compendium/clothing/generic_footwear.svg",
+    "name": "High Fashion Footwear",
+    "system": {
+      "amount": 1,
+      "brand": "",
+      "concealable": {
+        "concealable": false,
+        "isConcealed": false
+      },
+      "equipped": "owned",
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installedItems": {
+        "allowed": false,
+        "allowedTypes": [
+          "itemUpgrade"
+        ],
+        "list": [],
+        "slots": 0,
+        "usedSlots": 0
+      },
+      "isElectronic": false,
+      "price": {
+        "market": 5000
+      },
+      "providesHardening": false,
+      "revealed": true,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 356
+        }
+      ],
+      "style": "highFashion",
+      "type": "footwear",
+      "usage": "equipped",
+      "hasDescription": true
+    },
+    "type": "clothing",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "H8pEV5gEnaBWoDE4",
+    "img": "systems/cyberpunk-red-core/icons/compendium/clothing/generic_glasses.svg",
+    "name": "High Fashion Glasses",
+    "system": {
+      "amount": 1,
+      "brand": "",
+      "concealable": {
+        "concealable": false,
+        "isConcealed": false
+      },
+      "equipped": "owned",
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installedItems": {
+        "allowed": false,
+        "allowedTypes": [
+          "itemUpgrade"
+        ],
+        "list": [],
+        "slots": 0,
+        "usedSlots": 0
+      },
+      "isElectronic": false,
+      "price": {
+        "market": 1000
+      },
+      "providesHardening": false,
+      "revealed": true,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 356
+        }
+      ],
+      "style": "highFashion",
+      "type": "glasses",
+      "usage": "equipped",
+      "hasDescription": true
+    },
+    "type": "clothing",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "GVQ1Q3Zi4d8IOLSB",
+    "img": "systems/cyberpunk-red-core/icons/compendium/clothing/generic_hat.svg",
+    "name": "High Fashion Hat",
+    "system": {
+      "amount": 1,
+      "brand": "",
+      "concealable": {
+        "concealable": false,
+        "isConcealed": false
+      },
+      "equipped": "owned",
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installedItems": {
+        "allowed": false,
+        "allowedTypes": [
+          "itemUpgrade"
+        ],
+        "list": [],
+        "slots": 0,
+        "usedSlots": 0
+      },
+      "isElectronic": false,
+      "price": {
+        "market": 5000
+      },
+      "providesHardening": false,
+      "revealed": true,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 356
+        }
+      ],
+      "style": "highFashion",
+      "type": "hats",
+      "usage": "equipped",
+      "hasDescription": true
+    },
+    "type": "clothing",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "z2Gfkljp1A65Onoo",
+    "img": "systems/cyberpunk-red-core/icons/compendium/clothing/generic_jacket.svg",
+    "name": "High Fashion Jacket",
+    "system": {
+      "amount": 1,
+      "brand": "",
+      "concealable": {
+        "concealable": false,
+        "isConcealed": false
+      },
+      "equipped": "owned",
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installedItems": {
+        "allowed": false,
+        "allowedTypes": [
+          "itemUpgrade"
+        ],
+        "list": [],
+        "slots": 0,
+        "usedSlots": 0
+      },
+      "isElectronic": false,
+      "price": {
+        "market": 1000
+      },
+      "providesHardening": false,
+      "revealed": true,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 356
+        }
+      ],
+      "style": "highFashion",
+      "type": "jacket",
+      "usage": "equipped",
+      "hasDescription": true
+    },
+    "type": "clothing",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "v6QgCemk6DInkpZJ",
+    "img": "systems/cyberpunk-red-core/icons/compendium/clothing/generic_jewelry.svg",
+    "name": "High Fashion Jewelry",
+    "system": {
+      "amount": 1,
+      "brand": "",
+      "concealable": {
+        "concealable": false,
+        "isConcealed": false
+      },
+      "equipped": "owned",
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installedItems": {
+        "allowed": false,
+        "allowedTypes": [
+          "itemUpgrade"
+        ],
+        "list": [],
+        "slots": 0,
+        "usedSlots": 0
+      },
+      "isElectronic": false,
+      "price": {
+        "market": 5000
+      },
+      "providesHardening": false,
+      "revealed": true,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 356
+        }
+      ],
+      "style": "highFashion",
+      "type": "jewelry",
+      "usage": "equipped",
+      "hasDescription": true
+    },
+    "type": "clothing",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "TYQQDKiVA8NWE4Rp",
+    "img": "systems/cyberpunk-red-core/icons/compendium/clothing/generic_mirrorshades.svg",
+    "name": "High Fashion Mirrorshades",
+    "system": {
+      "amount": 1,
+      "brand": "",
+      "concealable": {
+        "concealable": false,
+        "isConcealed": false
+      },
+      "equipped": "owned",
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installedItems": {
+        "allowed": false,
+        "allowedTypes": [
+          "itemUpgrade"
+        ],
+        "list": [],
+        "slots": 0,
+        "usedSlots": 0
+      },
+      "isElectronic": false,
+      "price": {
+        "market": 1000
+      },
+      "providesHardening": false,
+      "revealed": true,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 356
+        }
+      ],
+      "style": "highFashion",
+      "type": "mirrorshades",
+      "usage": "equipped",
+      "hasDescription": true
+    },
+    "type": "clothing",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "DFAw9OL3K2Msi4lv",
+    "img": "systems/cyberpunk-red-core/icons/compendium/clothing/generic_top.svg",
+    "name": "High Fashion Top",
+    "system": {
+      "amount": 1,
+      "brand": "",
+      "concealable": {
+        "concealable": false,
+        "isConcealed": false
+      },
+      "equipped": "owned",
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installedItems": {
+        "allowed": false,
+        "allowedTypes": [
+          "itemUpgrade"
+        ],
+        "list": [],
+        "slots": 0,
+        "usedSlots": 0
+      },
+      "isElectronic": false,
+      "price": {
+        "market": 500
+      },
+      "providesHardening": false,
+      "revealed": true,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 356
+        }
+      ],
+      "style": "highFashion",
+      "type": "top",
+      "usage": "equipped",
+      "hasDescription": true
+    },
+    "type": "clothing",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "7vOAIJh1UcjUjnek",
+    "img": "systems/cyberpunk-red-core/icons/compendium/clothing/generic_bottoms.svg",
+    "name": "Leisurewear Bottoms",
+    "system": {
+      "amount": 1,
+      "brand": "",
+      "concealable": {
+        "concealable": false,
+        "isConcealed": false
+      },
+      "equipped": "owned",
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installedItems": {
+        "allowed": false,
+        "allowedTypes": [
+          "itemUpgrade"
+        ],
+        "list": [],
+        "slots": 0,
+        "usedSlots": 0
+      },
+      "isElectronic": false,
+      "price": {
+        "market": 100
+      },
+      "providesHardening": false,
+      "revealed": true,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 356
+        }
+      ],
+      "style": "leisurewear",
+      "type": "bottoms",
+      "usage": "equipped",
+      "hasDescription": true
+    },
+    "type": "clothing",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "CWjTYdVe0wQmVcaT",
+    "img": "systems/cyberpunk-red-core/icons/compendium/clothing/generic_contact_lenses.svg",
+    "name": "Leisurewear Contact Lenses",
+    "system": {
+      "amount": 1,
+      "brand": "",
+      "concealable": {
+        "concealable": false,
+        "isConcealed": false
+      },
+      "equipped": "owned",
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installedItems": {
+        "allowed": false,
+        "allowedTypes": [
+          "itemUpgrade"
+        ],
+        "list": [],
+        "slots": 0,
+        "usedSlots": 0
+      },
+      "isElectronic": false,
+      "price": {
+        "market": 20
+      },
+      "providesHardening": false,
+      "revealed": true,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 356
+        }
+      ],
+      "style": "leisurewear",
+      "type": "contactLenses",
+      "usage": "equipped",
+      "hasDescription": true
+    },
+    "type": "clothing",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "4XMXfUzsDo3y14nw",
+    "img": "systems/cyberpunk-red-core/icons/compendium/clothing/generic_footwear.svg",
+    "name": "Leisurewear Footwear",
+    "system": {
+      "amount": 1,
+      "brand": "",
+      "concealable": {
+        "concealable": false,
+        "isConcealed": false
+      },
+      "equipped": "owned",
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installedItems": {
+        "allowed": false,
+        "allowedTypes": [
+          "itemUpgrade"
+        ],
+        "list": [],
+        "slots": 0,
+        "usedSlots": 0
+      },
+      "isElectronic": false,
+      "price": {
+        "market": 50
+      },
+      "providesHardening": false,
+      "revealed": true,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 356
+        }
+      ],
+      "style": "leisurewear",
+      "type": "footwear",
+      "usage": "equipped",
+      "hasDescription": true
+    },
+    "type": "clothing",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "5su6o5CwmT0dNdZ7",
+    "img": "systems/cyberpunk-red-core/icons/compendium/clothing/generic_glasses.svg",
+    "name": "Leisurewear Glasses",
+    "system": {
+      "amount": 1,
+      "brand": "",
+      "concealable": {
+        "concealable": false,
+        "isConcealed": false
+      },
+      "equipped": "owned",
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installedItems": {
+        "allowed": false,
+        "allowedTypes": [
+          "itemUpgrade"
+        ],
+        "list": [],
+        "slots": 0,
+        "usedSlots": 0
+      },
+      "isElectronic": false,
+      "price": {
+        "market": 50
+      },
+      "providesHardening": false,
+      "revealed": true,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 356
+        }
+      ],
+      "style": "leisurewear",
+      "type": "glasses",
+      "usage": "equipped",
+      "hasDescription": true
+    },
+    "type": "clothing",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "8wOCTUwRwIWMdbEH",
+    "img": "systems/cyberpunk-red-core/icons/compendium/clothing/generic_hat.svg",
+    "name": "Leisurewear Hat",
+    "system": {
+      "amount": 1,
+      "brand": "",
+      "concealable": {
+        "concealable": false,
+        "isConcealed": false
+      },
+      "equipped": "owned",
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installedItems": {
+        "allowed": false,
+        "allowedTypes": [
+          "itemUpgrade"
+        ],
+        "list": [],
+        "slots": 0,
+        "usedSlots": 0
+      },
+      "isElectronic": false,
+      "price": {
+        "market": 50
+      },
+      "providesHardening": false,
+      "revealed": true,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 356
+        }
+      ],
+      "style": "leisurewear",
+      "type": "hats",
+      "usage": "equipped",
+      "hasDescription": true
+    },
+    "type": "clothing",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "Yxw3WxrFc8yIz2Vh",
+    "img": "systems/cyberpunk-red-core/icons/compendium/clothing/generic_jacket.svg",
+    "name": "Leisurewear Jacket",
+    "system": {
+      "amount": 1,
+      "brand": "",
+      "concealable": {
+        "concealable": false,
+        "isConcealed": false
+      },
+      "equipped": "owned",
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installedItems": {
+        "allowed": false,
+        "allowedTypes": [
+          "itemUpgrade"
+        ],
+        "list": [],
+        "slots": 0,
+        "usedSlots": 0
+      },
+      "isElectronic": false,
+      "price": {
+        "market": 100
+      },
+      "providesHardening": false,
+      "revealed": true,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 356
+        }
+      ],
+      "style": "leisurewear",
+      "type": "jacket",
+      "usage": "equipped",
+      "hasDescription": true
+    },
+    "type": "clothing",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "Q7LFdojJFEIRaLlN",
+    "img": "systems/cyberpunk-red-core/icons/compendium/clothing/generic_jewelry.svg",
+    "name": "Leisurewear Jewelry",
+    "system": {
+      "amount": 1,
+      "brand": "",
+      "concealable": {
+        "concealable": false,
+        "isConcealed": false
+      },
+      "equipped": "owned",
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installedItems": {
+        "allowed": false,
+        "allowedTypes": [
+          "itemUpgrade"
+        ],
+        "list": [],
+        "slots": 0,
+        "usedSlots": 0
+      },
+      "isElectronic": false,
+      "price": {
+        "market": 100
+      },
+      "providesHardening": false,
+      "revealed": true,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 356
+        }
+      ],
+      "style": "leisurewear",
+      "type": "jewelry",
+      "usage": "equipped",
+      "hasDescription": true
+    },
+    "type": "clothing",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "f9Wfqq0Pda55uhxv",
+    "img": "systems/cyberpunk-red-core/icons/compendium/clothing/generic_mirrorshades.svg",
+    "name": "Leisurewear Mirrorshades",
+    "system": {
+      "amount": 1,
+      "brand": "",
+      "concealable": {
+        "concealable": false,
+        "isConcealed": false
+      },
+      "equipped": "owned",
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installedItems": {
+        "allowed": false,
+        "allowedTypes": [
+          "itemUpgrade"
+        ],
+        "list": [],
+        "slots": 0,
+        "usedSlots": 0
+      },
+      "isElectronic": false,
+      "price": {
+        "market": 50
+      },
+      "providesHardening": false,
+      "revealed": true,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 356
+        }
+      ],
+      "style": "leisurewear",
+      "type": "mirrorshades",
+      "usage": "equipped",
+      "hasDescription": true
+    },
+    "type": "clothing",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "2FdvqlQU1RTvefq6",
+    "img": "systems/cyberpunk-red-core/icons/compendium/clothing/generic_top.svg",
+    "name": "Leisurewear Top",
+    "system": {
+      "amount": 1,
+      "brand": "",
+      "concealable": {
+        "concealable": false,
+        "isConcealed": false
+      },
+      "equipped": "owned",
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installedItems": {
+        "allowed": false,
+        "allowedTypes": [
+          "itemUpgrade"
+        ],
+        "list": [],
+        "slots": 0,
+        "usedSlots": 0
+      },
+      "isElectronic": false,
+      "price": {
+        "market": 20
+      },
+      "providesHardening": false,
+      "revealed": true,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 356
+        }
+      ],
+      "style": "leisurewear",
+      "type": "top",
+      "usage": "equipped",
+      "hasDescription": true
+    },
+    "type": "clothing",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "dPKmuX8WliDFZxT0",
+    "img": "systems/cyberpunk-red-core/icons/compendium/clothing/generic_bottoms.svg",
+    "name": "Nomad Leathers Bottoms",
+    "system": {
+      "amount": 1,
+      "brand": "",
+      "concealable": {
+        "concealable": false,
+        "isConcealed": false
+      },
+      "equipped": "owned",
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installedItems": {
+        "allowed": false,
+        "allowedTypes": [
+          "itemUpgrade"
+        ],
+        "list": [],
+        "slots": 0,
+        "usedSlots": 0
+      },
+      "isElectronic": false,
+      "price": {
+        "market": 100
+      },
+      "providesHardening": false,
+      "revealed": true,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 356
+        }
+      ],
+      "style": "nomadLeathers",
+      "type": "bottoms",
+      "usage": "equipped",
+      "hasDescription": true
+    },
+    "type": "clothing",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "cmgqzHg3KxyJx7LP",
+    "img": "systems/cyberpunk-red-core/icons/compendium/clothing/generic_contact_lenses.svg",
+    "name": "Nomad Leathers Contact Lenses",
+    "system": {
+      "amount": 1,
+      "brand": "",
+      "concealable": {
+        "concealable": false,
+        "isConcealed": false
+      },
+      "equipped": "owned",
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installedItems": {
+        "allowed": false,
+        "allowedTypes": [
+          "itemUpgrade"
+        ],
+        "list": [],
+        "slots": 0,
+        "usedSlots": 0
+      },
+      "isElectronic": false,
+      "price": {
+        "market": 20
+      },
+      "providesHardening": false,
+      "revealed": true,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 356
+        }
+      ],
+      "style": "nomadLeathers",
+      "type": "contactLenses",
+      "usage": "equipped",
+      "hasDescription": true
+    },
+    "type": "clothing",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "CcIZ23rub5QtcOHJ",
+    "img": "systems/cyberpunk-red-core/icons/compendium/clothing/generic_footwear.svg",
+    "name": "Nomad Leathers Footwear",
+    "system": {
+      "amount": 1,
+      "brand": "",
+      "concealable": {
+        "concealable": false,
+        "isConcealed": false
+      },
+      "equipped": "owned",
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installedItems": {
+        "allowed": false,
+        "allowedTypes": [
+          "itemUpgrade"
+        ],
+        "list": [],
+        "slots": 0,
+        "usedSlots": 0
+      },
+      "isElectronic": false,
+      "price": {
+        "market": 100
+      },
+      "providesHardening": false,
+      "revealed": true,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 356
+        }
+      ],
+      "style": "nomadLeathers",
+      "type": "footwear",
+      "usage": "equipped",
+      "hasDescription": true
+    },
+    "type": "clothing",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "qz3mGN6hZXCzdl6d",
+    "img": "systems/cyberpunk-red-core/icons/compendium/clothing/generic_glasses.svg",
+    "name": "Nomad Leathers Glasses",
+    "system": {
+      "amount": 1,
+      "brand": "",
+      "concealable": {
+        "concealable": false,
+        "isConcealed": false
+      },
+      "equipped": "owned",
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installedItems": {
+        "allowed": false,
+        "allowedTypes": [
+          "itemUpgrade"
+        ],
+        "list": [],
+        "slots": 0,
+        "usedSlots": 0
+      },
+      "isElectronic": false,
+      "price": {
+        "market": 50
+      },
+      "providesHardening": false,
+      "revealed": true,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 356
+        }
+      ],
+      "style": "nomadLeathers",
+      "type": "glasses",
+      "usage": "equipped",
+      "hasDescription": true
+    },
+    "type": "clothing",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "AEwopHOgEL32MM1h",
+    "img": "systems/cyberpunk-red-core/icons/compendium/clothing/generic_hat.svg",
+    "name": "Nomad Leathers Hat",
+    "system": {
+      "amount": 1,
+      "brand": "",
+      "concealable": {
+        "concealable": false,
+        "isConcealed": false
+      },
+      "equipped": "owned",
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installedItems": {
+        "allowed": false,
+        "allowedTypes": [
+          "itemUpgrade"
+        ],
+        "list": [],
+        "slots": 0,
+        "usedSlots": 0
+      },
+      "isElectronic": false,
+      "price": {
+        "market": 100
+      },
+      "providesHardening": false,
+      "revealed": true,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 356
+        }
+      ],
+      "style": "nomadLeathers",
+      "type": "hats",
+      "usage": "equipped",
+      "hasDescription": true
+    },
+    "type": "clothing",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "5ieeaIfU392bw34p",
+    "img": "systems/cyberpunk-red-core/icons/compendium/clothing/generic_jacket.svg",
+    "name": "Nomad Leathers Jacket",
+    "system": {
+      "amount": 1,
+      "brand": "",
+      "concealable": {
+        "concealable": false,
+        "isConcealed": false
+      },
+      "equipped": "owned",
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installedItems": {
+        "allowed": false,
+        "allowedTypes": [
+          "itemUpgrade"
+        ],
+        "list": [],
+        "slots": 0,
+        "usedSlots": 0
+      },
+      "isElectronic": false,
+      "price": {
+        "market": 100
+      },
+      "providesHardening": false,
+      "revealed": true,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 356
+        }
+      ],
+      "style": "nomadLeathers",
+      "type": "jacket",
+      "usage": "equipped",
+      "hasDescription": true
+    },
+    "type": "clothing",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "bT9GZSkMTG1Flubj",
+    "img": "systems/cyberpunk-red-core/icons/compendium/clothing/generic_jewelry.svg",
+    "name": "Nomad Leathers Jewelry",
+    "system": {
+      "amount": 1,
+      "brand": "",
+      "concealable": {
+        "concealable": false,
+        "isConcealed": false
+      },
+      "equipped": "owned",
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installedItems": {
+        "allowed": false,
+        "allowedTypes": [
+          "itemUpgrade"
+        ],
+        "list": [],
+        "slots": 0,
+        "usedSlots": 0
+      },
+      "isElectronic": false,
+      "price": {
+        "market": 100
+      },
+      "providesHardening": false,
+      "revealed": true,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 356
+        }
+      ],
+      "style": "nomadLeathers",
+      "type": "jewelry",
+      "usage": "equipped",
+      "hasDescription": true
+    },
+    "type": "clothing",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "VxOL6dzFySRECegA",
+    "img": "systems/cyberpunk-red-core/icons/compendium/clothing/generic_mirrorshades.svg",
+    "name": "Nomad Leathers Mirrorshades",
+    "system": {
+      "amount": 1,
+      "brand": "",
+      "concealable": {
+        "concealable": false,
+        "isConcealed": false
+      },
+      "equipped": "owned",
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installedItems": {
+        "allowed": false,
+        "allowedTypes": [
+          "itemUpgrade"
+        ],
+        "list": [],
+        "slots": 0,
+        "usedSlots": 0
+      },
+      "isElectronic": false,
+      "price": {
+        "market": 50
+      },
+      "providesHardening": false,
+      "revealed": true,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 356
+        }
+      ],
+      "style": "nomadLeathers",
+      "type": "mirrorshades",
+      "usage": "equipped",
+      "hasDescription": true
+    },
+    "type": "clothing",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "7JZ0haq31YU8GUOr",
+    "img": "systems/cyberpunk-red-core/icons/compendium/clothing/generic_top.svg",
+    "name": "Nomad Leathers Top",
+    "system": {
+      "amount": 1,
+      "brand": "",
+      "concealable": {
+        "concealable": false,
+        "isConcealed": false
+      },
+      "equipped": "owned",
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installedItems": {
+        "allowed": false,
+        "allowedTypes": [
+          "itemUpgrade"
+        ],
+        "list": [],
+        "slots": 0,
+        "usedSlots": 0
+      },
+      "isElectronic": false,
+      "price": {
+        "market": 20
+      },
+      "providesHardening": false,
+      "revealed": true,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 356
+        }
+      ],
+      "style": "nomadLeathers",
+      "type": "top",
+      "usage": "equipped",
+      "hasDescription": true
+    },
+    "type": "clothing",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "6VsqiX9SBrnhmObd",
+    "img": "systems/cyberpunk-red-core/icons/compendium/clothing/generic_bottoms.svg",
+    "name": "Urban Flash Bottoms",
+    "system": {
+      "amount": 1,
+      "brand": "",
+      "concealable": {
+        "concealable": false,
+        "isConcealed": false
+      },
+      "equipped": "owned",
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installedItems": {
+        "allowed": false,
+        "allowedTypes": [
+          "itemUpgrade"
+        ],
+        "list": [],
+        "slots": 0,
+        "usedSlots": 0
+      },
+      "isElectronic": false,
+      "price": {
+        "market": 100
+      },
+      "providesHardening": false,
+      "revealed": true,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 356
+        }
+      ],
+      "style": "urbanFlash",
+      "type": "bottoms",
+      "usage": "equipped",
+      "hasDescription": true
+    },
+    "type": "clothing",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "tbSiwiQcgojrOWdn",
+    "img": "systems/cyberpunk-red-core/icons/compendium/clothing/generic_contact_lenses.svg",
+    "name": "Urban Flash Contact Lenses",
+    "system": {
+      "amount": 1,
+      "brand": "",
+      "concealable": {
+        "concealable": false,
+        "isConcealed": false
+      },
+      "equipped": "owned",
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installedItems": {
+        "allowed": false,
+        "allowedTypes": [
+          "itemUpgrade"
+        ],
+        "list": [],
+        "slots": 0,
+        "usedSlots": 0
+      },
+      "isElectronic": false,
+      "price": {
+        "market": 100
+      },
+      "providesHardening": false,
+      "revealed": true,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 356
+        }
+      ],
+      "style": "urbanFlash",
+      "type": "contactLenses",
+      "usage": "equipped",
+      "hasDescription": true
+    },
+    "type": "clothing",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "qwQVhWkGL2hJ2H1q",
+    "img": "systems/cyberpunk-red-core/icons/compendium/clothing/generic_footwear.svg",
+    "name": "Urban Flash Footwear",
+    "system": {
+      "amount": 1,
+      "brand": "",
+      "concealable": {
+        "concealable": false,
+        "isConcealed": false
+      },
+      "equipped": "owned",
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installedItems": {
+        "allowed": false,
+        "allowedTypes": [
+          "itemUpgrade"
+        ],
+        "list": [],
+        "slots": 0,
+        "usedSlots": 0
+      },
+      "isElectronic": false,
+      "price": {
+        "market": 100
+      },
+      "providesHardening": false,
+      "revealed": true,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 356
+        }
+      ],
+      "style": "urbanFlash",
+      "type": "footwear",
+      "usage": "equipped",
+      "hasDescription": true
+    },
+    "type": "clothing",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "lNAutq2C1if6vjlT",
+    "img": "systems/cyberpunk-red-core/icons/compendium/clothing/generic_glasses.svg",
+    "name": "Urban Flash Glasses",
+    "system": {
+      "amount": 1,
+      "brand": "",
+      "concealable": {
+        "concealable": false,
+        "isConcealed": false
+      },
+      "equipped": "owned",
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installedItems": {
+        "allowed": false,
+        "allowedTypes": [
+          "itemUpgrade"
+        ],
+        "list": [],
+        "slots": 0,
+        "usedSlots": 0
+      },
+      "isElectronic": false,
+      "price": {
+        "market": 100
+      },
+      "providesHardening": false,
+      "revealed": true,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 356
+        }
+      ],
+      "style": "urbanFlash",
+      "type": "glasses",
+      "usage": "equipped",
+      "hasDescription": true
+    },
+    "type": "clothing",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "ltqjJsZ9XSRxUvHs",
+    "img": "systems/cyberpunk-red-core/icons/compendium/clothing/generic_hat.svg",
+    "name": "Urban Flash Hat",
+    "system": {
+      "amount": 1,
+      "brand": "",
+      "concealable": {
+        "concealable": false,
+        "isConcealed": false
+      },
+      "equipped": "owned",
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installedItems": {
+        "allowed": false,
+        "allowedTypes": [
+          "itemUpgrade"
+        ],
+        "list": [],
+        "slots": 0,
+        "usedSlots": 0
+      },
+      "isElectronic": false,
+      "price": {
+        "market": 100
+      },
+      "providesHardening": false,
+      "revealed": true,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 356
+        }
+      ],
+      "style": "urbanFlash",
+      "type": "hats",
+      "usage": "equipped",
+      "hasDescription": true
+    },
+    "type": "clothing",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "y3Ij43Eg3b0tq16F",
+    "img": "systems/cyberpunk-red-core/icons/compendium/clothing/generic_jacket.svg",
+    "name": "Urban Flash Jacket",
+    "system": {
+      "amount": 1,
+      "brand": "",
+      "concealable": {
+        "concealable": false,
+        "isConcealed": false
+      },
+      "equipped": "owned",
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installedItems": {
+        "allowed": false,
+        "allowedTypes": [
+          "itemUpgrade"
+        ],
+        "list": [],
+        "slots": 0,
+        "usedSlots": 0
+      },
+      "isElectronic": false,
+      "price": {
+        "market": 100
+      },
+      "providesHardening": false,
+      "revealed": true,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 356
+        }
+      ],
+      "style": "urbanFlash",
+      "type": "jacket",
+      "usage": "equipped",
+      "hasDescription": true
+    },
+    "type": "clothing",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "iwf7yiZyvmhW3rPj",
+    "img": "systems/cyberpunk-red-core/icons/compendium/clothing/generic_jewelry.svg",
+    "name": "Urban Flash Jewelry",
+    "system": {
+      "amount": 1,
+      "brand": "",
+      "concealable": {
+        "concealable": false,
+        "isConcealed": false
+      },
+      "equipped": "owned",
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installedItems": {
+        "allowed": false,
+        "allowedTypes": [
+          "itemUpgrade"
+        ],
+        "list": [],
+        "slots": 0,
+        "usedSlots": 0
+      },
+      "isElectronic": false,
+      "price": {
+        "market": 100
+      },
+      "providesHardening": false,
+      "revealed": true,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 356
+        }
+      ],
+      "style": "urbanFlash",
+      "type": "jewelry",
+      "usage": "equipped",
+      "hasDescription": true
+    },
+    "type": "clothing",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "jhwXtXIbJFgwirQO",
+    "img": "systems/cyberpunk-red-core/icons/compendium/clothing/generic_mirrorshades.svg",
+    "name": "Urban Flash Mirrorshades",
+    "system": {
+      "amount": 1,
+      "brand": "",
+      "concealable": {
+        "concealable": false,
+        "isConcealed": false
+      },
+      "equipped": "owned",
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installedItems": {
+        "allowed": false,
+        "allowedTypes": [
+          "itemUpgrade"
+        ],
+        "list": [],
+        "slots": 0,
+        "usedSlots": 0
+      },
+      "isElectronic": false,
+      "price": {
+        "market": 100
+      },
+      "providesHardening": false,
+      "revealed": true,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 356
+        }
+      ],
+      "style": "urbanFlash",
+      "type": "mirrorshades",
+      "usage": "equipped",
+      "hasDescription": true
+    },
+    "type": "clothing",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "7RWqk1fmaZdfddaT",
+    "img": "systems/cyberpunk-red-core/icons/compendium/clothing/generic_top.svg",
+    "name": "Urban Flash Top",
+    "system": {
+      "amount": 1,
+      "brand": "",
+      "concealable": {
+        "concealable": false,
+        "isConcealed": false
+      },
+      "equipped": "owned",
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installedItems": {
+        "allowed": false,
+        "allowedTypes": [
+          "itemUpgrade"
+        ],
+        "list": [],
+        "slots": 0,
+        "usedSlots": 0
+      },
+      "isElectronic": false,
+      "price": {
+        "market": 20
+      },
+      "providesHardening": false,
+      "revealed": true,
+      "sources": [
+        {
+          "book": "Cyberpunk RED",
+          "page": 356
+        }
+      ],
+      "style": "urbanFlash",
+      "type": "top",
+      "usage": "equipped",
+      "hasDescription": true
+    },
+    "type": "clothing",
+    "_set": "core",
+    "sourceBook": "Cyberpunk RED",
+    "sourceCode": "COR",
+    "sourceCodes": [
+      "COR"
+    ]
+  },
+  {
+    "id": "Ik8mQIo1XkBrPmN4",
+    "img": "modules/cyberpunk-red-dlc/icons/black-chrome/clothing/holo-wear.svg",
+    "name": "Masetto Holo-Wear",
+    "system": {
+      "amount": 1,
+      "brand": "Masetto Tech Clothing",
+      "concealable": {
+        "concealable": false,
+        "isConcealed": false
+      },
+      "equipped": "owned",
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installedItems": {
+        "allowed": false,
+        "allowedTypes": [
+          "itemUpgrade"
+        ],
+        "list": [],
+        "slots": 0,
+        "usedSlots": 0
+      },
+      "isElectronic": true,
+      "price": {
+        "market": 1000
+      },
+      "providesHardening": false,
+      "revealed": true,
+      "sources": [
+        {
+          "book": "Black Chrome",
+          "page": 35
+        }
+      ],
+      "style": "genericChic",
+      "type": "jacket",
+      "usage": "toggled",
+      "hasDescription": true
+    },
+    "type": "clothing",
+    "_set": "dlc",
+    "sourceBook": "Black Chrome",
+    "sourceCode": "BLC",
+    "sourceCodes": [
+      "BLC"
+    ]
+  },
+  {
+    "id": "CJB0sTptAOnLoEfu",
+    "img": "systems/cyberpunk-red-core/icons/compendium/clothing/generic_jacket.svg",
+    "name": "Superflash Jacket",
+    "system": {
+      "amount": 1,
+      "brand": "",
+      "concealable": {
+        "concealable": false,
+        "isConcealed": false
+      },
+      "equipped": "owned",
+      "favorite": false,
+      "ignoredByBrowser": false,
+      "installedItems": {
+        "allowed": true,
+        "allowedTypes": [],
+        "list": [],
+        "slots": 0,
+        "usedSlots": 0
+      },
+      "isElectronic": false,
+      "price": {
+        "market": 500
+      },
+      "providesHardening": false,
+      "revealed": true,
+      "sources": [
+        {
+          "book": "Micro Chrome",
+          "page": 1
+        },
+        {
+          "book": "Danger Gal Dossier+",
+          "page": 11
+        }
+      ],
+      "style": "urbanFlash",
+      "type": "jacket",
+      "usage": "equipped",
+      "hasDescription": true
+    },
+    "type": "clothing",
+    "_set": "dlc",
+    "sourceBook": "Micro Chrome",
+    "sourceCode": "MIC",
+    "sourceCodes": [
+      "MIC",
+      "DGX"
+    ]
+  }
+]
