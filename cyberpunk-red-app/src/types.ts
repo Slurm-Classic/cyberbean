@@ -56,6 +56,11 @@ export interface EquippedItem {
   equipped: boolean;
 }
 
+export interface InventoryEntry {
+  catalogId: string;
+  qty: number;
+}
+
 export interface Character {
   id: string;
   name: string;
@@ -72,7 +77,8 @@ export interface Character {
   cyberware: string[];
   weapons: EquippedItem[];
   armor: string[];
-  gear: string[];
+  /** Typed, counted inventory: gear, clothing, ammo, upgrades, vehicles, etc. */
+  inventory: InventoryEntry[];
 
   /**
    * Permanent Humanity lost to cyberware. Optional on legacy sheets: when it

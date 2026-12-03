@@ -3,6 +3,7 @@ import type {
   Character,
   DerivedStats,
   EquippedItem,
+  InventoryEntry,
   StatKey,
   WoundState,
 } from "../types";
@@ -269,6 +270,15 @@ export function resolveEquipped(
   return equipped
     .map((entry) => ({ entry, item: byId.get(entry.catalogId) }))
     .filter((x): x is { entry: EquippedItem; item: CatalogItem } => Boolean(x.item));
+}
+
+export function resolveInventory(
+  inventory: InventoryEntry[],
+  byId: Map<string, CatalogItem>,
+): Array<{ entry: InventoryEntry; item: CatalogItem }> {
+  return inventory
+    .map((entry) => ({ entry, item: byId.get(entry.catalogId) }))
+    .filter((x): x is { entry: InventoryEntry; item: CatalogItem } => Boolean(x.item));
 }
 
 export interface ArmorSummary {

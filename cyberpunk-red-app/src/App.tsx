@@ -440,7 +440,7 @@ export default function App() {
     setCharacter((current) => (current ? addItem(current, item, catalog.byId) : current));
 
   const remove = (
-    kind: "weapon" | "armor" | "cyberware" | "gear" | "criticalInjury",
+    kind: "weapon" | "armor" | "cyberware" | "inventory" | "criticalInjury",
     id: string,
   ) =>
     setCharacter((current) =>
@@ -458,7 +458,11 @@ export default function App() {
           </span>
         </div>
         <div className="topbar-actions">
-          <span className={`save-dot ${savedFlash ? "on" : ""}`} title="Autosaves locally">
+          <span
+            className={`save-dot ${savedFlash ? "on" : ""}`}
+            title="Autosaves locally"
+            aria-live="polite"
+          >
             {savedFlash ? "saved" : "autosave"}
           </span>
           <CharacterMenu
@@ -475,11 +479,15 @@ export default function App() {
 
       <CharacterHeader character={character} roles={catalog.roles} onChange={update} />
 
-      <nav className="tabs">
+      <nav className="tabs" role="tablist" aria-label="Character sections">
         {TABS.map((t) => (
           <button
             type="button"
             key={t.id}
+            id={`tab-${t.id}`}
+            role="tab"
+            aria-selected={tab === t.id}
+            aria-controls={`panel-${t.id}`}
             className={tab === t.id ? "active" : ""}
             onClick={() => setTab(t.id)}
           >
@@ -489,7 +497,12 @@ export default function App() {
       </nav>
 
       <div className="layout">
-        <main className="content">
+        <main
+          className="content"
+          id={`panel-${tab}`}
+          role="tabpanel"
+          aria-labelledby={`tab-${tab}`}
+        >
           {tab === "sheet" && (
             <>
               <div className="sheet-grid">
@@ -516,6 +529,7 @@ export default function App() {
                   rows={6}
                   value={character.notes}
                   placeholder="Lifepath, contacts, jobs, wounds…"
+                  aria-label="Character notes"
                   onChange={(e) => update({ notes: e.target.value })}
                 />
               </section>

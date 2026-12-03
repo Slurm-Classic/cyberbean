@@ -24,6 +24,10 @@ server, no tracking — your sheet lives in your browser's `localStorage`.
 - **Per-Role themes**: switching Role repaints the whole interface with that
   Role's accent pair. Solo keeps the original yellow/cyan scheme.
 - Catalog browser with type tabs, search and **filter by source book**.
+- **Typed, counted inventory** for gear, clothing, ammo, upgrades, vehicles,
+  drugs, cyberdecks and programs; older `gear[]` saves migrate on load.
+- Delete confirmation, labelled controls, tab semantics, visible focus rings,
+  reduced-motion support.
 - Weapons panel with attack bonus derived from the matching weapon skill, plus
   damage rolls.
 - **Combat resolver**: apply damage to head or body through the highest armor
@@ -129,7 +133,7 @@ src/
    ├─ RolePanel.tsx        role ability + rank
    ├─ SkillsPanel.tsx      searchable, grouped skill list
    ├─ GearBrowser.tsx      catalog with source filter
-   ├─ EquippedLists.tsx    owned weapons/armor/cyberware/gear
+   ├─ EquippedLists.tsx    owned weapons/armor/cyberware + typed inventory
    ├─ CombatPanel.tsx      attacks, autofire, suppressive, ammo, damage + armor
    ├─ DiceLog.tsx          roll history
    └─ SourceBadge.tsx      3-letter book chips

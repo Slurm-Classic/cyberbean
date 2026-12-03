@@ -5,6 +5,9 @@ character manager for use with **Cyberpunk RED**.
 
 This is a two-part project:
 
+> **Paused 2 December 2026.** See [`HANDOFF.md`](HANDOFF.md) for the exact
+> resume point, verification checklist, and remaining roadmap.
+
 | Folder | What it is |
 |---|---|
 | [`cyberpunk-red-app/`](cyberpunk-red-app/) | Vite + React + TypeScript character sheet. Static, no backend; saves to `localStorage`. |
@@ -22,6 +25,8 @@ This is a two-part project:
   dice log, critical injuries and death saves.
 - Combat: damage resolves through armor with ablation and shields, plus ROF
   2/3, autofire, suppressive fire, magazines, reloads, and ammo overrides.
+- Typed, counted inventory for gear, clothing, ammo, vehicles, drugs, decks,
+  programs, and upgrades; legacy `gear[]` saves migrate automatically.
 - Multiple characters, autosave, JSON import/export, per-Role accent themes.
 - Data pipeline produces valid, compact UTF-8 JSON; prose and structural gates
   pass (unique IDs, resolved install links, clean roll tables, 44 book codes).
@@ -32,8 +37,8 @@ This is a two-part project:
   range-band lookup from the DV roll tables is not wired.
 - Weapon/cyberware upgrade installation is not modeled; only ammo and
   magazine state are tracked.
-- Inventory is collapsed into `gear[]`; vehicles, drugs, decks, programs,
-  clothing, ammo, and upgrades have no mechanics or quantities.
+- Inventory is typed and counted, but equip/install toggles and
+  vehicle/deck/netrunning mechanics are not implemented.
 - Six of ten roles have no structured ability data.
 
 See the README inside each folder for details.

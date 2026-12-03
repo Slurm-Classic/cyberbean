@@ -42,7 +42,10 @@ export function normalizeCharacter(input: Partial<Character>): Character {
           }))
       : [],
     armor: Array.isArray(input.armor) ? input.armor.filter(Boolean) : [],
-    gear: Array.isArray(input.gear) ? input.gear.filter(Boolean) : [],
+    inventory: normalizeInventory(
+      input.inventory,
+      (input as Partial<Character> & { gear?: unknown }).gear,
+    ),
     // Leave undefined for legacy sheets: derivedStats will compute the loss
     // from installed cyberware and the first inventory change freezes it.
     humanityLoss: Number.isFinite(input.humanityLoss)
@@ -80,6 +83,31 @@ function normalizeStringMap(value: unknown): Record<string, string> {
     if (key && typeof raw === "string" && raw) out[key] = raw;
   }
   return out;
+}
+
+/** Migrates the old `gear: string[]` shape into counted inventory entries. */
+function normalizeInventory(value: unknown, legacyGear: unknown): Character["inventory"] {
+  const counts = new Map<string, number>();
+
+  if (Array.isArray(value)) {
+    for (const raw of value) {
+      if (!raw || typeof raw !== "object") continue;
+      const entry = raw as { catalogId?: unknown; qty?: unknown };
+      const id = entry.catalogId;
+      const qty = Number(entry.qty);
+      if (typeof id !== "string" || !id) continue;
+      counts.set(id, (counts.get(id) ?? 0) + (Number.isFinite(qty) && qty > 0 ? Math.floor(qty) : 1));
+    }
+  }
+
+  if (counts.size === 0 && Array.isArray(legacyGear)) {
+    for (const raw of legacyGear) {
+      if (typeof raw !== "string" || !raw) continue;
+      counts.set(raw, (counts.get(raw) ?? 0) + 1);
+    }
+  }
+
+  return [...counts.entries()].map(([catalogId, qty]) => ({ catalogId, qty }));
 }
 
 function readAll(): Character[] {

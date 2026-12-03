@@ -45,7 +45,12 @@ export function CharacterMenu({
                 type="button"
                 className="ghost danger"
                 title="Delete"
-                onClick={() => onDelete(character.id)}
+                aria-label={`Delete ${character.name || "Unnamed"}`}
+                onClick={() => {
+                  if (window.confirm(`Delete ${character.name || "this character"}?`)) {
+                    onDelete(character.id);
+                  }
+                }}
               >
                 ×
               </button>

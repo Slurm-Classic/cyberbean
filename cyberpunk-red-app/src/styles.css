@@ -69,6 +69,7 @@ code {
   justify-content: space-between;
   align-items: center;
   gap: 16px;
+  flex-wrap: wrap;
   border-bottom: 1px solid var(--line);
   padding-bottom: 14px;
 }
@@ -148,6 +149,7 @@ code {
   right: 0;
   top: calc(100% + 8px);
   width: 330px;
+  max-width: calc(100vw - 24px);
   background: var(--panel);
   border: 1px solid var(--line);
   padding: 12px;
@@ -172,7 +174,7 @@ code {
 }
 
 .menu-row.current {
-  background: rgba(252, 238, 10, 0.08);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
 }
 
 .menu-actions {
@@ -400,8 +402,8 @@ textarea:focus,
 }
 
 .stepper.small button {
-  width: 22px;
-  height: 22px;
+  width: 26px;
+  height: 26px;
   font-size: 12px;
 }
 
@@ -538,7 +540,7 @@ button.add {
 }
 
 button.add:hover {
-  background: rgba(0, 229, 255, 0.12);
+  background: color-mix(in srgb, var(--accent-2) 14%, transparent);
   color: var(--accent-2);
 }
 
@@ -661,14 +663,15 @@ button.add:hover {
 }
 
 .type-tabs button {
-  padding: 6px 9px;
-  font-size: 9px;
+  padding: 8px 10px;
+  font-size: 10px;
+  min-height: 28px;
 }
 
 .type-tabs button.active {
   border-color: var(--accent);
   color: var(--accent);
-  background: rgba(252, 238, 10, 0.08);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
 }
 
 .catalog-list {
@@ -1075,14 +1078,27 @@ textarea {
   }
 
   .skill-row {
-    grid-template-columns: minmax(0, 1fr) 44px 88px 40px;
-  }
-
-  .skill-row .roll {
-    display: none;
+    grid-template-columns: minmax(0, 1fr) 34px 76px 32px 50px;
+    gap: 4px;
   }
 
   .tabs button {
     padding: 10px 12px;
+  }
+}
+
+/* ---------- focus / motion ---------- */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

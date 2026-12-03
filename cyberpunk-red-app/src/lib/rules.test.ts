@@ -1,6 +1,14 @@
 import { describe, expect, it, vi } from "vitest";
 import type { CatalogItem, Character } from "../types";
-import { addItem, applyDamage, consumeRounds, newCharacter, reloadWeapon, removeItem } from "./character";
+import {
+  addItem,
+  applyDamage,
+  consumeRounds,
+  inventoryQty,
+  newCharacter,
+  reloadWeapon,
+  removeItem,
+} from "./character";
 import {
   armorLocationSP,
   armorSummary,
@@ -48,6 +56,13 @@ const crushedWindpipe = item({
   name: "Crushed Windpipe",
   type: "criticalInjury",
   system: { deathSaveIncrease: true, location: "head" },
+});
+
+const rope = item({
+  id: "rope",
+  name: "Rope (60m/yd)",
+  type: "gear",
+  system: { amount: 1, price: { market: 20 } },
 });
 
 const conversation = item({
@@ -122,6 +137,7 @@ const byId = new Map<string, CatalogItem>(
     armorjack,
     shield,
     apAmmo,
+    rope,
   ].map((i) => [i.id, i]),
 );
 
@@ -243,10 +259,10 @@ describe("death saves", () => {
 });
 
 describe("critical injuries", () => {
-  it("stores injuries on the character instead of gear", () => {
+  it("stores injuries on the character instead of inventory", () => {
     const c = addItem(sheet(), crushedWindpipe, byId);
     expect(c.criticalInjuries).toEqual(["crushed-windpipe"]);
-    expect(c.gear).toEqual([]);
+    expect(c.inventory).toEqual([]);
 
     const removed = removeItem(c, "criticalInjury", "crushed-windpipe", byId);
     expect(removed.criticalInjuries).toEqual([]);
@@ -338,5 +354,17 @@ describe("weapons and ammo", () => {
     expect(ammo?.name).toContain("Armor-Piercing");
     expect(weaponDamageFormula(pistol, ammo)).toBe("3d6");
     expect(weaponDamageFormula(pistol)).toBe("2d6");
+  });
+});
+
+describe("typed inventory", () => {
+  it("counts duplicate gear instead of silently ignoring it", () => {
+    const once = addItem(sheet(), rope, byId);
+    const twice = addItem(once, rope, byId);
+    expect(inventoryQty(twice, "rope")).toBe(2);
+    expect(twice.inventory).toEqual([{ catalogId: "rope", qty: 2 }]);
+
+    const removed = removeItem(twice, "inventory", "rope", byId);
+    expect(inventoryQty(removed, "rope")).toBe(1);
   });
 });

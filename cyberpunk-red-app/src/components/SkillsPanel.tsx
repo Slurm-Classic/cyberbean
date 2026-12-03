@@ -60,10 +60,15 @@ export function SkillsPanel({
         <input
           type="search"
           placeholder="Search skills…"
+          aria-label="Search skills"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
         />
-        <select value={category} onChange={(e) => setCategory(e.target.value)}>
+        <select
+          value={category}
+          aria-label="Filter skills by category"
+          onChange={(e) => setCategory(e.target.value)}
+        >
           <option value="all">All categories</option>
           {SKILL_CATEGORIES.map((c) => (
             <option key={c.key} value={c.key}>
@@ -103,6 +108,7 @@ export function SkillsPanel({
                   <div className="stepper small">
                     <button
                       type="button"
+                      aria-label={`Decrease ${skill.name}`}
                       onClick={() => onSetSkill(skill.id, Math.max(0, level - 1))}
                     >
                       −
@@ -110,6 +116,7 @@ export function SkillsPanel({
                     <span>{level}</span>
                     <button
                       type="button"
+                      aria-label={`Increase ${skill.name}`}
                       onClick={() => onSetSkill(skill.id, Math.min(10, level + 1))}
                     >
                       +
@@ -119,6 +126,7 @@ export function SkillsPanel({
                   <button
                     type="button"
                     className="roll"
+                    aria-label={`Roll ${skill.name}`}
                     onClick={() => onRoll(skill.name, total)}
                   >
                     Roll

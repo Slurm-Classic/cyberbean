@@ -1,4 +1,4 @@
-import type { CatalogItem, Character, StatKey } from "../types";
+import type { CatalogItem, Character, InventoryEntry, StatKey } from "../types";
 import { STAT_KEYS } from "../types";
 import {
   armorLocationSP,
@@ -50,7 +50,7 @@ export function newCharacter(catalog?: Catalog): Character {
     cyberware: [],
     weapons: [],
     armor: [],
-    gear: [],
+    inventory: [],
     humanityLoss: 0,
     criticalInjuries: [],
     dead: false,
@@ -114,16 +114,39 @@ export function addItem(
         ? character
         : { ...character, criticalInjuries: [...injuries, item.id] };
     }
-    default:
-      return character.gear.includes(item.id)
-        ? character
-        : { ...character, gear: [...character.gear, item.id] };
+    default: {
+      const inventory = character.inventory ?? [];
+      const existing = inventory.find((entry) => entry.catalogId === item.id);
+      return {
+        ...character,
+        inventory: existing
+          ? inventory.map((entry) =>
+              entry.catalogId === item.id ? { ...entry, qty: entry.qty + 1 } : entry,
+            )
+          : [...inventory, { catalogId: item.id, qty: 1 }],
+      };
+    }
   }
+}
+
+export function inventoryQty(character: Character, id: string): number {
+  return (character.inventory ?? [])
+    .filter((entry) => entry.catalogId === id)
+    .reduce((sum, entry) => sum + entry.qty, 0);
+}
+
+export function removeInventory(character: Character, id: string, qty = 1): Character {
+  const next = (character.inventory ?? [])
+    .map((entry) =>
+      entry.catalogId === id ? { ...entry, qty: entry.qty - qty } : entry,
+    )
+    .filter((entry) => entry.qty > 0);
+  return { ...character, inventory: next };
 }
 
 export function removeItem(
   character: Character,
-  kind: "weapon" | "armor" | "cyberware" | "gear" | "criticalInjury",
+  kind: "weapon" | "armor" | "cyberware" | "inventory" | "criticalInjury",
   id: string,
   byId?: Map<string, CatalogItem>,
 ): Character {
@@ -165,7 +188,7 @@ export function removeItem(
         criticalInjuries: (character.criticalInjuries ?? []).filter((x) => x !== id),
       };
     default:
-      return { ...character, gear: character.gear.filter((x) => x !== id) };
+      return removeInventory(character, id);
   }
 }
 

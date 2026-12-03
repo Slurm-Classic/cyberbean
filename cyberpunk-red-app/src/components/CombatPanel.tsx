@@ -13,6 +13,7 @@ import {
   attackBonus,
   formatMod,
   resolveEquipped,
+  resolveInventory,
   resolveItems,
   selectedAmmo,
   shieldHitPoints,
@@ -74,7 +75,9 @@ export function CombatPanel({
   const ablation = character.armorAblation ?? {};
   const shieldDamage = character.shieldDamage ?? {};
   const sp = armorSummary(armor, ablation);
-  const ownedAmmo = resolveItems(character.gear, byId).filter((item) => item.type === "ammo");
+  const ownedAmmo = resolveInventory(character.inventory, byId)
+    .map(({ item }) => item)
+    .filter((item) => item.type === "ammo");
 
   const [dv, setDv] = useState(15);
   const [location, setLocation] = useState<"head" | "body">("body");

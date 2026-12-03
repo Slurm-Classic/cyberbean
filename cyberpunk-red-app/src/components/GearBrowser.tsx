@@ -3,6 +3,7 @@ import type { CatalogItem, Character } from "../types";
 import { ITEM_TYPE_LABELS } from "../types";
 import type { Catalog } from "../data/catalog";
 import { filterItems } from "../data/catalog";
+import { inventoryQty } from "../lib/character";
 import { SourceBadge } from "./SourceBadge";
 
 interface Props {
@@ -13,23 +14,52 @@ interface Props {
 
 function metaLine(item: CatalogItem): string {
   const s = item.system ?? {};
+  const price = s.price?.market != null ? `${s.price.market} eb` : "— eb";
   switch (item.type) {
     case "weapon":
-      return `${s.damage ?? "?"} dmg · ROF ${s.rof ?? "?"} · ${s.price?.market ?? "?"} eb`;
-    case "armor":
-      return `SP ${s.headLocation?.sp ?? 0}/${s.bodyLocation?.sp ?? 0} · ${
-        s.price?.market ?? "?"
-      } eb`;
-    case "cyberware":
-      return `HL ${s.humanityLoss?.static ?? 0} · ${s.price?.market ?? "?"} eb`;
+      return `${s.damage ?? "?"} dmg · ROF ${s.rof ?? "?"} · ${price}`;
+    case "armor": {
+      if (s.isShield) {
+        const hp = s.shieldHitPoints?.max ?? "?";
+        const sp = Math.max(Number(s.headLocation?.sp ?? 0), Number(s.bodyLocation?.sp ?? 0));
+        return `Shield ${hp} HP · SP ${sp} · ${price}`;
+      }
+      const penalty = Number(s.penalty ?? 0);
+      return `SP ${s.headLocation?.sp ?? 0}/${s.bodyLocation?.sp ?? 0}${
+        penalty ? ` · −${penalty} penalty` : ""
+      } · ${price}`;
+    }
+    case "cyberware": {
+      const hl = s.humanityLoss?.static ?? 0;
+      const where = s.installLocation ? ` · ${s.installLocation}` : "";
+      return `HL ${hl}${where} · ${price}`;
+    }
+    case "ammo":
+      return `${s.damage ?? "—"} ${s.ammoType ?? ""} · amount ${s.amount ?? 1} · ${price}`.trim();
+    case "vehicle":
+      return `SDP ${s.sdp ?? "?"} · ${s.seats ?? "?"} seats · ${s.speedCombat ?? "?"} · ${price}`;
+    case "drug":
+      return `${s.usage ?? "drug"} · amount ${s.amount ?? 1} · ${price}`;
+    case "cyberdeck":
+      return `${s.quality ?? "deck"} · ${s.installedItems?.slots ?? "?"} slots · ${price}`;
+    case "program":
+      return `ATK ${s.atk ?? "?"} · DEF ${s.def ?? "?"} · SPD ${s.spd ?? "?"} · PER ${s.per ?? "?"} · ${price}`;
+    case "clothing":
+      return `${s.style ?? ""} ${s.type ?? ""}`.trim() + ` · ${price}`;
+    case "itemUpgrade": {
+      const slots = s.installedItems?.slots;
+      return `${s.installLocation ?? "upgrade"}${slots ? ` · ${slots} slots` : ""} · ${price}`;
+    }
     case "criticalInjury":
       return `${s.location ?? "injury"}${s.deathSaveIncrease ? " · +1 Death Save" : ""}`;
-    case "ammo":
-      return `${s.damage ?? ""} ${s.ammoType ?? ""} · ${s.price?.market ?? "?"} eb`.trim();
-    case "vehicle":
-      return `${s.price?.market ?? "?"} eb`;
     default:
-      return s.price?.market != null ? `${s.price.market} eb` : "";
+      return [
+        s.amount ? `amount ${s.amount}` : "",
+        s.usage ?? "",
+        price,
+      ]
+        .filter(Boolean)
+        .join(" · ");
   }
 }
 
@@ -46,7 +76,7 @@ function ownedCount(character: Character, item: CatalogItem): number {
     case "criticalInjury":
       return (character.criticalInjuries ?? []).includes(item.id) ? 1 : 0;
     default:
-      return character.gear.includes(item.id) ? 1 : 0;
+      return inventoryQty(character, item.id);
   }
 }
 
@@ -94,10 +124,15 @@ export function GearBrowser({ catalog, character, onAdd }: Props) {
         <input
           type="search"
           placeholder="Search catalog…"
+          aria-label="Search catalog"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
         />
-        <select value={code} onChange={(e) => setCode(e.target.value)}>
+        <select
+          value={code}
+          aria-label="Filter by source book"
+          onChange={(e) => setCode(e.target.value)}
+        >
           <option value="">All sources</option>
           {[...catalog.legend]
             .sort((a, b) => a.code.localeCompare(b.code))
@@ -121,7 +156,12 @@ export function GearBrowser({ catalog, character, onAdd }: Props) {
                 </div>
                 <div className="muted small">{metaLine(item)}</div>
               </div>
-              <button type="button" className="add" onClick={() => onAdd(item)}>
+              <button
+                type="button"
+                className="add"
+                aria-label={`Add ${item.name}`}
+                onClick={() => onAdd(item)}
+              >
                 {owned > 0 ? `Add (${owned})` : "Add"}
               </button>
             </div>

@@ -21,7 +21,7 @@ export function DiceLog({ entries, onClear, compact = false }: Props) {
       {entries.length === 0 ? (
         <p className="muted small">No rolls yet. Hit Roll on a skill or weapon.</p>
       ) : (
-        <ul className="log">
+        <ul className="log" aria-live="polite">
           {entries.map((entry) => (
             <li key={entry.id} className={`log-entry ${entry.crit ?? ""}`}>
               <div className="log-top">
