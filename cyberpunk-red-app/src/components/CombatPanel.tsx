@@ -1,4 +1,4 @@
-import type { CatalogItem, Character } from "../types";
+import type { CatalogItem, Character, DerivedStats } from "../types";
 import {
   armorSummary,
   attackBonus,
@@ -12,11 +12,19 @@ interface Props {
   character: Character;
   byId: Map<string, CatalogItem>;
   skills: CatalogItem[];
+  derived: DerivedStats;
   onRoll: (label: string, modifier: number) => void;
   onDamage: (label: string, formula: string) => void;
 }
 
-export function CombatPanel({ character, byId, skills, onRoll, onDamage }: Props) {
+export function CombatPanel({
+  character,
+  byId,
+  skills,
+  derived,
+  onRoll,
+  onDamage,
+}: Props) {
   const weapons = resolveEquipped(character.weapons, byId);
   const armor = resolveItems(character.armor, byId);
   const sp = armorSummary(armor);
@@ -37,7 +45,7 @@ export function CombatPanel({ character, byId, skills, onRoll, onDamage }: Props
 
         <div className="combat-list">
           {weapons.map(({ entry, item }) => {
-            const attack = attackBonus(character, item, skills);
+            const attack = attackBonus(character, item, skills, derived);
             const damage = String(item.system?.damage ?? "1d6");
             const rof = item.system?.rof ?? 1;
 

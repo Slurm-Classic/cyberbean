@@ -74,6 +74,17 @@ export interface Character {
   armor: string[];
   gear: string[];
 
+  /**
+   * Permanent Humanity lost to cyberware. Optional on legacy sheets: when it
+   * is absent the loss is derived from installed cyberware once and frozen on
+   * the next inventory change. Removing cyberware must never restore Humanity.
+   */
+  humanityLoss?: number;
+  /** Catalog IDs of current Critical Injuries. */
+  criticalInjuries?: string[];
+  /** Set when a Death Save is failed. */
+  dead?: boolean;
+
   eurobucks: number;
   notes: string;
 
@@ -81,15 +92,24 @@ export interface Character {
   updatedAt: string;
 }
 
+export type WoundState = "unharmed" | "seriously" | "mortally";
+
 export interface DerivedStats {
   maxHP: number;
+  currentHP: number;
   seriouslyWounded: number;
   deathSave: number;
+  /** BODY minus the penalty from Critical Injuries. */
+  deathSaveTarget: number;
+  woundState: WoundState;
+  /** Penalty applied to all Actions: 0, -2 (Seriously Wounded), -4 (Mortally Wounded). */
+  actionPenalty: number;
   humanityMax: number;
   humanityLoss: number;
   humanityCurrent: number;
   empCurrent: number;
   cyberwarePsychosis: boolean;
+  criticalInjuries: number;
 }
 
 export interface RollEntry {
@@ -99,6 +119,10 @@ export interface RollEntry {
   total: number;
   crit: "success" | "failure" | null;
   at: number;
+  kind?: "check" | "damage" | "deathSave";
+  die?: number;
+  extra?: number | null;
+  penalty?: number;
 }
 
 export const ITEM_TYPE_LABELS: Record<string, string> = {

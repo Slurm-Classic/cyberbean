@@ -1,16 +1,24 @@
 import { useMemo, useState } from "react";
-import type { CatalogItem, Character, StatKey } from "../types";
+import type { CatalogItem, Character, DerivedStats, StatKey } from "../types";
 import { SKILL_CATEGORIES, STAT_LABELS } from "../types";
+import { effectiveStatValue } from "../lib/rules";
 import { SourceBadge } from "./SourceBadge";
 
 interface Props {
   skills: CatalogItem[];
   character: Character;
+  derived: DerivedStats;
   onSetSkill: (id: string, level: number) => void;
   onRoll: (label: string, modifier: number) => void;
 }
 
-export function SkillsPanel({ skills, character, onSetSkill, onRoll }: Props) {
+export function SkillsPanel({
+  skills,
+  character,
+  derived,
+  onSetSkill,
+  onRoll,
+}: Props) {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("all");
   const [trainedOnly, setTrainedOnly] = useState(false);
@@ -81,7 +89,7 @@ export function SkillsPanel({ skills, character, onSetSkill, onRoll }: Props) {
           <div className="skill-list">
             {list.map((skill) => {
               const statKey = (skill.system?.stat ?? "int") as StatKey;
-              const stat = character.stats[statKey] ?? 0;
+              const stat = effectiveStatValue(character, statKey, derived);
               const level = character.skills[skill.id] ?? 0;
               const total = stat + level;
 

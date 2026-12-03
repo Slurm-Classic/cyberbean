@@ -916,6 +916,67 @@ textarea {
   color: var(--danger);
 }
 
+/* ---------- wounds / critical injuries ---------- */
+.stat-base {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.wound-state {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--success);
+}
+
+.wound-state.seriously {
+  color: #ffb020;
+}
+
+.wound-state.mortally {
+  color: var(--danger);
+}
+
+.badge-danger {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--danger);
+  border: 1px solid currentColor;
+  padding: 1px 5px;
+  white-space: nowrap;
+}
+
+.dead-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 8px 10px;
+  margin-bottom: 14px;
+  border: 1px solid var(--danger);
+  background: color-mix(in srgb, var(--danger) 12%, transparent);
+  color: var(--danger);
+}
+
+.dead-banner strong {
+  font-family: ui-monospace, Consolas, monospace;
+  letter-spacing: 0.18em;
+}
+
+.dead-banner span {
+  color: var(--text);
+  font-size: 12px;
+}
+
+.dead-banner button {
+  margin-left: auto;
+}
+
 /* ---------- responsive ---------- */
 @media (max-width: 1100px) {
   .layout {

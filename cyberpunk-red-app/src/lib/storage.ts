@@ -43,6 +43,15 @@ export function normalizeCharacter(input: Partial<Character>): Character {
       : [],
     armor: Array.isArray(input.armor) ? input.armor.filter(Boolean) : [],
     gear: Array.isArray(input.gear) ? input.gear.filter(Boolean) : [],
+    // Leave undefined for legacy sheets: derivedStats will compute the loss
+    // from installed cyberware and the first inventory change freezes it.
+    humanityLoss: Number.isFinite(input.humanityLoss)
+      ? Math.max(0, Number(input.humanityLoss))
+      : undefined,
+    criticalInjuries: Array.isArray(input.criticalInjuries)
+      ? input.criticalInjuries.filter(Boolean)
+      : [],
+    dead: input.dead === true,
     eurobucks: Number.isFinite(input.eurobucks) ? Math.max(0, Number(input.eurobucks)) : 0,
     notes: input.notes ?? "",
     createdAt: input.createdAt || now,

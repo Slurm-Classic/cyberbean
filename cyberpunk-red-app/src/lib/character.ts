@@ -1,6 +1,6 @@
 import type { CatalogItem, Character, StatKey } from "../types";
 import { STAT_KEYS } from "../types";
-import { uid } from "./rules";
+import { cyberwareLoss, humanityLossValue, uid } from "./rules";
 import type { Catalog } from "../data/catalog";
 
 export function defaultStats(value = 6): Record<StatKey, number> {
@@ -41,6 +41,9 @@ export function newCharacter(catalog?: Catalog): Character {
     weapons: [],
     armor: [],
     gear: [],
+    humanityLoss: 0,
+    criticalInjuries: [],
+    dead: false,
     eurobucks: 500,
     notes: "",
     createdAt: now,
@@ -61,7 +64,11 @@ export function withTimestamp(character: Character): Character {
   return { ...character, updatedAt: new Date().toISOString() };
 }
 
-export function addItem(character: Character, item: CatalogItem): Character {
+export function addItem(
+  character: Character,
+  item: CatalogItem,
+  byId?: Map<string, CatalogItem>,
+): Character {
   switch (item.type) {
     case "weapon": {
       const existing = character.weapons.find((w) => w.catalogId === item.id);
@@ -76,10 +83,23 @@ export function addItem(character: Character, item: CatalogItem): Character {
       return character.armor.includes(item.id)
         ? character
         : { ...character, armor: [...character.armor, item.id] };
-    case "cyberware":
-      return character.cyberware.includes(item.id)
+    case "cyberware": {
+      if (character.cyberware.includes(item.id)) return character;
+      // Freeze legacy sheets at their current loss before adding more chrome.
+      const base =
+        character.humanityLoss ?? (byId ? cyberwareLoss(character.cyberware, byId) : 0);
+      return {
+        ...character,
+        cyberware: [...character.cyberware, item.id],
+        humanityLoss: base + humanityLossValue(item),
+      };
+    }
+    case "criticalInjury": {
+      const injuries = character.criticalInjuries ?? [];
+      return injuries.includes(item.id)
         ? character
-        : { ...character, cyberware: [...character.cyberware, item.id] };
+        : { ...character, criticalInjuries: [...injuries, item.id] };
+    }
     default:
       return character.gear.includes(item.id)
         ? character
@@ -89,8 +109,9 @@ export function addItem(character: Character, item: CatalogItem): Character {
 
 export function removeItem(
   character: Character,
-  kind: "weapon" | "armor" | "cyberware" | "gear",
+  kind: "weapon" | "armor" | "cyberware" | "gear" | "criticalInjury",
   id: string,
+  byId?: Map<string, CatalogItem>,
 ): Character {
   switch (kind) {
     case "weapon":
@@ -102,8 +123,22 @@ export function removeItem(
       };
     case "armor":
       return { ...character, armor: character.armor.filter((x) => x !== id) };
-    case "cyberware":
-      return { ...character, cyberware: character.cyberware.filter((x) => x !== id) };
+    case "cyberware": {
+      // Humanity loss is permanent: removing chrome freezes the loss, it does
+      // not refund it.
+      const base =
+        character.humanityLoss ?? (byId ? cyberwareLoss(character.cyberware, byId) : 0);
+      return {
+        ...character,
+        humanityLoss: base,
+        cyberware: character.cyberware.filter((x) => x !== id),
+      };
+    }
+    case "criticalInjury":
+      return {
+        ...character,
+        criticalInjuries: (character.criticalInjuries ?? []).filter((x) => x !== id),
+      };
     default:
       return { ...character, gear: character.gear.filter((x) => x !== id) };
   }

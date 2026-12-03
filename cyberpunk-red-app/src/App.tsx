@@ -8,6 +8,7 @@ import {
   formatMod,
   resolveItems,
   rollDamage,
+  rollDeathSave,
   skillCheck,
   uid,
 } from "./lib/rules";
@@ -93,6 +94,14 @@ export default function App() {
     [catalog, character],
   );
 
+  const criticalInjuries = useMemo(
+    () =>
+      catalog && character
+        ? resolveItems(character.criticalInjuries ?? [], catalog.byId)
+        : [],
+    [catalog, character],
+  );
+
   // Paint the app with the current Role's palette. Solo keeps the original
   // yellow/cyan scheme; every other Role gets its own accent pair.
   const roleName = character?.roleId ? catalog?.byId.get(character.roleId)?.name : undefined;
@@ -107,8 +116,9 @@ export default function App() {
   }, [roleName]);
 
   const derived = useMemo(
-    () => (character ? derivedStats(character, cyberware) : null),
-    [character, cyberware],
+    () =>
+      character ? derivedStats(character, cyberware, criticalInjuries) : null,
+    [character, cyberware, criticalInjuries],
   );
 
   if (error) {
@@ -129,6 +139,8 @@ export default function App() {
   }
 
   const role = character.roleId ? catalog.byId.get(character.roleId) : undefined;
+  // EMP skills use current EMP after Humanity loss.
+  const effectiveStats = { ...character.stats, emp: derived.empCurrent };
 
   const update = (patch: Partial<Character>) =>
     setCharacter((current) => (current ? { ...current, ...patch } : current));
@@ -142,7 +154,8 @@ export default function App() {
     setLog((entries) => [{ ...entry, id: uid(), at: Date.now() }, ...entries].slice(0, 60));
 
   const roll = (label: string, modifier: number) => {
-    const result = skillCheck(modifier);
+    const penalty = derived.actionPenalty;
+    const result = skillCheck(modifier + penalty);
     const crit = result.crit;
     const extra =
       result.extra === null
@@ -150,10 +163,38 @@ export default function App() {
         : ` ${crit === "success" ? "+" : "−"} ${result.extra}`;
     pushRoll({
       label,
-      detail: `1d10 ${formatMod(modifier)}${extra}`,
+      detail: `1d10 [${result.die}] ${formatMod(modifier)}${
+        penalty ? ` ${formatMod(penalty)} wound` : ""
+      }${extra}`,
       total: result.total,
       crit,
+      kind: "check",
+      die: result.die,
+      extra: result.extra,
+      penalty,
     });
+  };
+
+  const deathSave = () => {
+    const result = rollDeathSave(derived.deathSaveTarget);
+    const injuryNote =
+      derived.criticalInjuries > 0
+        ? ` − ${derived.criticalInjuries} critical injur${derived.criticalInjuries === 1 ? "y" : "ies"}`
+        : "";
+    const verdict = result.success
+      ? "SURVIVE"
+      : result.autoFail
+        ? "NATURAL 10 — FAIL"
+        : "FAIL";
+    pushRoll({
+      label: "Death Save",
+      detail: `1d10 [${result.die}] vs BODY ${derived.deathSave}${injuryNote} → target ${result.target} · ${verdict}`,
+      total: result.die,
+      crit: result.success ? "success" : "failure",
+      kind: "deathSave",
+      die: result.die,
+    });
+    if (!result.success) update({ dead: true });
   };
 
   const damage = (label: string, formula: string) => {
@@ -165,17 +206,20 @@ export default function App() {
       }`,
       total: result.total,
       crit: null,
+      kind: "damage",
     });
   };
 
   const onNew = () => {
     flushPending();
+    setLog([]);
     setCharacter(newCharacter(catalog));
     setTab("sheet");
   };
 
   const onLoad = (next: Character) => {
     flushPending();
+    setLog([]);
     setCharacter(next);
     setLastId(next.id);
     setTab("sheet");
@@ -186,13 +230,17 @@ export default function App() {
     else flushPending();
     deleteCharacter(id);
     setSaved(listCharacters());
-    if (character.id === id) setCharacter(newCharacter(catalog));
+    if (character.id === id) {
+      setLog([]);
+      setCharacter(newCharacter(catalog));
+    }
   };
 
   const onImport = async (file: File) => {
     try {
       const imported = await readCharacterFile(file);
       flushPending();
+      setLog([]);
       setCharacter(imported);
       setTab("sheet");
     } catch {
@@ -201,10 +249,15 @@ export default function App() {
   };
 
   const add = (item: CatalogItem) =>
-    setCharacter((current) => (current ? addItem(current, item) : current));
+    setCharacter((current) => (current ? addItem(current, item, catalog.byId) : current));
 
-  const remove = (kind: "weapon" | "armor" | "cyberware" | "gear", id: string) =>
-    setCharacter((current) => (current ? removeItem(current, kind, id) : current));
+  const remove = (
+    kind: "weapon" | "armor" | "cyberware" | "gear" | "criticalInjury",
+    id: string,
+  ) =>
+    setCharacter((current) =>
+      current ? removeItem(current, kind, id, catalog.byId) : current,
+    );
 
   return (
     <div className="app">
@@ -252,11 +305,18 @@ export default function App() {
           {tab === "sheet" && (
             <>
               <div className="sheet-grid">
-                <StatsPanel character={character} derived={derived} onChange={update} />
+                <StatsPanel
+                  character={character}
+                  derived={derived}
+                  onChange={update}
+                  onDeathSave={deathSave}
+                  criticalInjuries={criticalInjuries}
+                  onRemoveCriticalInjury={(id) => remove("criticalInjury", id)}
+                />
                 <RolePanel
                   role={role}
                   rank={character.roleRank}
-                  stats={character.stats}
+                  stats={effectiveStats}
                   onRankChange={(roleRank) => update({ roleRank })}
                   onRoll={roll}
                 />
@@ -278,6 +338,7 @@ export default function App() {
             <SkillsPanel
               skills={catalog.skills}
               character={character}
+              derived={derived}
               onSetSkill={setSkill}
               onRoll={roll}
             />
@@ -295,6 +356,7 @@ export default function App() {
               character={character}
               byId={catalog.byId}
               skills={catalog.skills}
+              derived={derived}
               onRoll={roll}
               onDamage={damage}
             />

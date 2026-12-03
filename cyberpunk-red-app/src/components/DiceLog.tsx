@@ -30,8 +30,8 @@ export function DiceLog({ entries, onClear, compact = false }: Props) {
               </div>
               <div className="muted small">
                 {entry.detail}
-                {entry.crit === "success" && " · CRIT 10"}
-                {entry.crit === "failure" && " · CRIT 1"}
+                {entry.kind !== "deathSave" && entry.crit === "success" && " · CRIT 10"}
+                {entry.kind !== "deathSave" && entry.crit === "failure" && " · CRIT 1"}
               </div>
             </li>
           ))}

@@ -22,6 +22,8 @@ function metaLine(item: CatalogItem): string {
       } eb`;
     case "cyberware":
       return `HL ${s.humanityLoss?.static ?? 0} · ${s.price?.market ?? "?"} eb`;
+    case "criticalInjury":
+      return `${s.location ?? "injury"}${s.deathSaveIncrease ? " · +1 Death Save" : ""}`;
     case "ammo":
       return `${s.damage ?? ""} ${s.ammoType ?? ""} · ${s.price?.market ?? "?"} eb`.trim();
     case "vehicle":
@@ -41,6 +43,8 @@ function ownedCount(character: Character, item: CatalogItem): number {
       return character.armor.includes(item.id) ? 1 : 0;
     case "cyberware":
       return character.cyberware.includes(item.id) ? 1 : 0;
+    case "criticalInjury":
+      return (character.criticalInjuries ?? []).includes(item.id) ? 1 : 0;
     default:
       return character.gear.includes(item.id) ? 1 : 0;
   }
