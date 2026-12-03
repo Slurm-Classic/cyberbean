@@ -85,6 +85,15 @@ export interface Character {
   /** Set when a Death Save is failed. */
   dead?: boolean;
 
+  /** Per-armor catalog ID -> points of SP lost to ablation. */
+  armorAblation?: Record<string, number>;
+  /** Per-shield catalog ID -> damage taken by the shield's HP pool. */
+  shieldDamage?: Record<string, number>;
+  /** Per-weapon catalog ID -> selected ammo catalog ID. */
+  weaponAmmo?: Record<string, string>;
+  /** Per-weapon catalog ID -> rounds currently loaded. */
+  weaponLoaded?: Record<string, number>;
+
   eurobucks: number;
   notes: string;
 
@@ -119,10 +128,19 @@ export interface RollEntry {
   total: number;
   crit: "success" | "failure" | null;
   at: number;
-  kind?: "check" | "damage" | "deathSave";
+  kind?: "check" | "damage" | "deathSave" | "combat";
   die?: number;
   extra?: number | null;
   penalty?: number;
+}
+
+export interface PendingDamage {
+  label: string;
+  total: number;
+  formula: string;
+  isMelee: boolean;
+  armorPiercing: boolean;
+  ablationValue: number;
 }
 
 export const ITEM_TYPE_LABELS: Record<string, string> = {

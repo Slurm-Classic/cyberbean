@@ -20,17 +20,20 @@ This is a two-part project:
   permanent Humanity, current EMP, 147 skills with rolls, role rank + themes,
   gear browser with source-book badges, weapons/armor/cyberware/gear lists,
   dice log, critical injuries and death saves.
+- Combat: damage resolves through armor with ablation and shields, plus ROF
+  2/3, autofire, suppressive fire, magazines, reloads, and ammo overrides.
 - Multiple characters, autosave, JSON import/export, per-Role accent themes.
 - Data pipeline produces valid, compact UTF-8 JSON; prose and structural gates
   pass (unique IDs, resolved install links, clean roll tables, 44 book codes).
 
 **Known gaps / where it stopped**
 
-- Combat rolls dice but does not resolve damage through armor.
-- ROF 2/3, autofire, suppressive fire, magazines, ammo, and weapon upgrades
-  are not wired.
+- Range DVs are entered manually (combat uses a target-DV field); automated
+  range-band lookup from the DV roll tables is not wired.
+- Weapon/cyberware upgrade installation is not modeled; only ammo and
+  magazine state are tracked.
 - Inventory is collapsed into `gear[]`; vehicles, drugs, decks, programs,
-  clothing, ammo, and upgrades have no mechanics.
+  clothing, ammo, and upgrades have no mechanics or quantities.
 - Six of ten roles have no structured ability data.
 
 See the README inside each folder for details.

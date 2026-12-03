@@ -274,17 +274,129 @@ export function resolveEquipped(
 export interface ArmorSummary {
   head: number;
   body: number;
+  shield: number;
+  shieldMax: number;
 }
 
-export function armorSummary(armor: CatalogItem[]): ArmorSummary {
+type LocationKey = "headLocation" | "bodyLocation";
+
+export function armorLocationSP(
+  item: CatalogItem,
+  location: "head" | "body",
+  ablation: Record<string, number> = {},
+): number {
+  const key: LocationKey = location === "head" ? "headLocation" : "bodyLocation";
+  const base = Number(item.system?.[key]?.sp ?? 0) || 0;
+  const lost = Number(ablation[item.id] ?? 0) || 0;
+  return Math.max(0, base - lost);
+}
+
+export function shieldHitPoints(
+  item: CatalogItem,
+  damage: Record<string, number> = {},
+): { current: number; max: number } {
+  const max = Number(item.system?.shieldHitPoints?.max ?? 0) || 0;
+  const taken = Number(damage[item.id] ?? 0) || 0;
+  return { current: Math.max(0, max - taken), max };
+}
+
+/** Current SP per location, after ablation. Shields are tracked separately. */
+export function armorSummary(
+  armor: CatalogItem[],
+  ablation: Record<string, number> = {},
+): ArmorSummary {
   let head = 0;
   let body = 0;
+  let shield = 0;
+  let shieldMax = 0;
+
   for (const piece of armor) {
     const sys = piece.system ?? {};
-    if (sys.isHeadLocation) head = Math.max(head, Number(sys.headLocation?.sp ?? 0));
-    if (sys.isBodyLocation) body = Math.max(body, Number(sys.bodyLocation?.sp ?? 0));
+    if (sys.isShield) {
+      const hp = shieldHitPoints(piece, {});
+      shieldMax = Math.max(shieldMax, hp.max);
+      continue;
+    }
+    if (sys.isHeadLocation) head = Math.max(head, armorLocationSP(piece, "head", ablation));
+    if (sys.isBodyLocation) body = Math.max(body, armorLocationSP(piece, "body", ablation));
   }
-  return { head, body };
+
+  return { head, body, shield, shieldMax };
+}
+
+export interface DamageOptions {
+  isMelee?: boolean;
+  armorPiercing?: boolean;
+  ablationValue?: number;
+}
+
+export interface DamageResolution {
+  incoming: number;
+  sp: number;
+  hpLoss: number;
+  ablated: number;
+  isMelee: boolean;
+  armorPiercing: boolean;
+}
+
+/**
+ * Armor: ranged attacks use full SP; melee and armor-piercing attacks use half
+ * SP (rounded up). Armor only ablates when it is penetrated and HP is lost.
+ */
+export function resolveDamage(
+  incoming: number,
+  sp: number,
+  options: DamageOptions = {},
+): DamageResolution {
+  const isMelee = options.isMelee === true;
+  const armorPiercing = options.armorPiercing === true;
+  const effectiveSP = isMelee || armorPiercing ? Math.ceil(sp / 2) : sp;
+  const amount = Math.max(0, Math.floor(incoming));
+  const hpLoss = Math.max(0, amount - effectiveSP);
+  const ablated = hpLoss > 0 ? Math.max(1, options.ablationValue ?? 1) : 0;
+
+  return { incoming: amount, sp: effectiveSP, hpLoss, ablated, isMelee, armorPiercing };
+}
+
+export function weaponMagazine(item: CatalogItem): number {
+  return Math.max(0, Number(item.system?.magazine?.max ?? 0) || 0);
+}
+
+export function weaponLoaded(character: Character, item: CatalogItem): number {
+  const max = weaponMagazine(item);
+  const stored = character.weaponLoaded?.[item.id];
+  return Number.isFinite(stored) ? Math.max(0, Math.min(max, Number(stored))) : max;
+}
+
+export function weaponRof(item: CatalogItem): number {
+  return Math.max(1, Math.min(3, Number(item.system?.rof ?? 1) || 1));
+}
+
+export function selectedAmmo(
+  character: Character,
+  weapon: CatalogItem,
+  byId: Map<string, CatalogItem>,
+): CatalogItem | undefined {
+  const id = character.weaponAmmo?.[weapon.id];
+  if (!id) return undefined;
+  const ammo = byId.get(id);
+  return ammo?.type === "ammo" ? ammo : undefined;
+}
+
+export function weaponDamageFormula(weapon: CatalogItem, ammo?: CatalogItem): string {
+  const override = ammo?.system?.damage;
+  if (override && typeof override === "string") return override;
+  return String(weapon.system?.damage ?? "1d6");
+}
+
+export function ammoIsArmorPiercing(ammo?: CatalogItem): boolean {
+  if (!ammo) return false;
+  return String(ammo.system?.type ?? "").toLowerCase() === "armorPiercing".toLowerCase();
+}
+
+export function ammoAblation(ammo?: CatalogItem): number {
+  const value = Number(ammo?.system?.ablationValue ?? 1) || 1;
+  return Math.max(1, Math.min(5, value));
 }
 
 export function uid(): string {

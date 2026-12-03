@@ -1,8 +1,18 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import type { CatalogItem, Character, RollEntry } from "./types";
+import type { CatalogItem, Character, PendingDamage, RollEntry } from "./types";
 import { loadCatalog, type Catalog } from "./data/catalog";
 import { themeForRole } from "./data/roleThemes";
-import { addItem, newCharacter, removeItem } from "./lib/character";
+import {
+  addItem,
+  applyDamage,
+  consumeRounds,
+  newCharacter,
+  reloadWeapon,
+  removeItem,
+  repairArmor,
+  setWeaponAmmo,
+  setWeaponLoaded,
+} from "./lib/character";
 import {
   derivedStats,
   formatMod,
@@ -11,6 +21,8 @@ import {
   rollDeathSave,
   skillCheck,
   uid,
+  weaponLoaded,
+  weaponMagazine,
 } from "./lib/rules";
 import {
   deleteCharacter,
@@ -48,6 +60,7 @@ export default function App() {
   const [error, setError] = useState<string | null>(null);
   const [tab, setTab] = useState<Tab>("sheet");
   const [log, setLog] = useState<RollEntry[]>([]);
+  const [pendingDamage, setPendingDamage] = useState<PendingDamage | null>(null);
   const [savedFlash, setSavedFlash] = useState(false);
   const booted = useRef(false);
 
@@ -99,6 +112,11 @@ export default function App() {
       catalog && character
         ? resolveItems(character.criticalInjuries ?? [], catalog.byId)
         : [],
+    [catalog, character],
+  );
+
+  const armorItems = useMemo(
+    () => (catalog && character ? resolveItems(character.armor, catalog.byId) : []),
     [catalog, character],
   );
 
@@ -197,7 +215,11 @@ export default function App() {
     if (!result.success) update({ dead: true });
   };
 
-  const damage = (label: string, formula: string) => {
+  const damage = (
+    label: string,
+    formula: string,
+    meta?: { isMelee?: boolean; armorPiercing?: boolean; ablationValue?: number },
+  ) => {
     const result = rollDamage(formula);
     pushRoll({
       label,
@@ -208,11 +230,174 @@ export default function App() {
       crit: null,
       kind: "damage",
     });
+    setPendingDamage({
+      label,
+      total: result.total,
+      formula,
+      isMelee: meta?.isMelee === true,
+      armorPiercing: meta?.armorPiercing === true,
+      ablationValue: meta?.ablationValue ?? 1,
+    });
+  };
+
+  const logCombat = (label: string, detail: string, total = 0) =>
+    pushRoll({ label, detail, total, crit: null, kind: "combat" });
+
+  const fire = (item: CatalogItem, modifier: number, shots: number) => {
+    const max = weaponMagazine(item);
+    const loaded = weaponLoaded(character, item);
+    const available = max > 0 ? Math.min(shots, loaded) : Math.max(1, shots);
+
+    if (available <= 0) {
+      logCombat(`${item.name}: EMPTY`, `Reload before firing (0/${max}).`);
+      return;
+    }
+
+    for (let i = 0; i < available; i += 1) {
+      roll(
+        available > 1 ? `${item.name} attack ${i + 1}/${available}` : `${item.name} attack`,
+        modifier,
+      );
+    }
+    if (max > 0) {
+      setCharacter((current) => (current ? consumeRounds(current, item, available) : current));
+    }
+  };
+
+  const autofire = (item: CatalogItem, modifier: number, dv: number) => {
+    const max = weaponMagazine(item);
+    const loaded = weaponLoaded(character, item);
+    if (max > 0 && loaded < 10) {
+      logCombat(`${item.name}: NOT ENOUGH AMMO`, `Autofire needs 10 rounds (${loaded}/${max}).`);
+      return;
+    }
+
+    const penalty = derived.actionPenalty;
+    const result = skillCheck(modifier + penalty);
+    const margin = result.total - dv;
+    const cap = Math.max(1, Number(item.system?.fireModes?.autoFire ?? 1) || 1);
+    const hits = margin > 0 ? Math.min(cap, margin) : 0;
+
+    pushRoll({
+      label: `${item.name} autofire`,
+      detail: `1d10 [${result.die}] ${formatMod(modifier)}${
+        penalty ? ` ${formatMod(penalty)} wound` : ""
+      } = ${result.total} vs DV ${dv} · ${hits} hit${hits === 1 ? "" : "s"} (cap ${cap})`,
+      total: result.total,
+      crit: result.crit,
+      kind: "combat",
+      die: result.die,
+      penalty,
+    });
+
+    if (max > 0) {
+      setCharacter((current) => (current ? consumeRounds(current, item, 10) : current));
+    }
+
+    if (hits > 0) {
+      const dmg = rollDamage("2d6");
+      const total = dmg.total * hits;
+      pushRoll({
+        label: `${item.name} autofire damage`,
+        detail: `2d6 [${dmg.rolls.join(", ")}] × ${hits} = ${total}`,
+        total,
+        crit: null,
+        kind: "damage",
+      });
+      setPendingDamage({
+        label: `${item.name} autofire`,
+        total,
+        formula: "2d6",
+        isMelee: false,
+        armorPiercing: false,
+        ablationValue: 1,
+      });
+    }
+  };
+
+  const suppress = (item: CatalogItem, modifier: number) => {
+    const max = weaponMagazine(item);
+    const loaded = weaponLoaded(character, item);
+    if (max > 0 && loaded < 10) {
+      logCombat(`${item.name}: NOT ENOUGH AMMO`, `Suppressive fire needs 10 rounds (${loaded}/${max}).`);
+      return;
+    }
+
+    const penalty = derived.actionPenalty;
+    const result = skillCheck(modifier + penalty);
+    pushRoll({
+      label: `${item.name} suppressive fire`,
+      detail: `1d10 [${result.die}] ${formatMod(modifier)}${
+        penalty ? ` ${formatMod(penalty)} wound` : ""
+      } = ${result.total} · targets roll WILL + Concentration vs ${result.total}`,
+      total: result.total,
+      crit: result.crit,
+      kind: "combat",
+      die: result.die,
+      penalty,
+    });
+
+    if (max > 0) {
+      setCharacter((current) => (current ? consumeRounds(current, item, 10) : current));
+    }
+  };
+
+  const applyPendingDamage = (
+    location: "head" | "body",
+    isMelee: boolean,
+    armorPiercing: boolean,
+    ablationValue: number,
+  ) => {
+    if (!pendingDamage) return;
+
+    const applied = applyDamage(character, armorItems, pendingDamage.total, location, {
+      isMelee,
+      armorPiercing,
+      ablationValue,
+    });
+    let next = applied.character;
+    let injuryName: string | null = null;
+
+    // Taking damage while already Mortally Wounded causes a Critical Injury.
+    if (derived.woundState === "mortally" && applied.hpLoss > 0) {
+      const pool = catalog.byType.criticalInjury ?? [];
+      if (pool.length > 0) {
+        const injury = pool[Math.floor(Math.random() * pool.length)];
+        next = addItem(next, injury, catalog.byId);
+        injuryName = injury.name;
+      }
+    }
+
+    setCharacter(next);
+    pushRoll({
+      label: `Damage taken: ${pendingDamage.label}`,
+      detail: `${pendingDamage.total} dmg · ${
+        applied.shieldAbsorbed > 0 ? `shield absorbed ${applied.shieldAbsorbed} · ` : ""
+      }SP ${applied.sp} → ${applied.hpLoss} HP${
+        applied.ablated > 0 ? ` · armor ablated ${applied.ablated}` : " · armor held"
+      }`,
+      total: applied.hpLoss,
+      crit: null,
+      kind: "combat",
+    });
+
+    if (injuryName) {
+      pushRoll({
+        label: `Critical Injury: ${injuryName}`,
+        detail: "Suffered while Mortally Wounded. Add its Death Save penalty.",
+        total: 0,
+        crit: "failure",
+        kind: "combat",
+      });
+    }
+
+    setPendingDamage(null);
   };
 
   const onNew = () => {
     flushPending();
     setLog([]);
+    setPendingDamage(null);
     setCharacter(newCharacter(catalog));
     setTab("sheet");
   };
@@ -220,6 +405,7 @@ export default function App() {
   const onLoad = (next: Character) => {
     flushPending();
     setLog([]);
+    setPendingDamage(null);
     setCharacter(next);
     setLastId(next.id);
     setTab("sheet");
@@ -232,6 +418,7 @@ export default function App() {
     setSaved(listCharacters());
     if (character.id === id) {
       setLog([]);
+      setPendingDamage(null);
       setCharacter(newCharacter(catalog));
     }
   };
@@ -241,6 +428,7 @@ export default function App() {
       const imported = await readCharacterFile(file);
       flushPending();
       setLog([]);
+      setPendingDamage(null);
       setCharacter(imported);
       setTab("sheet");
     } catch {
@@ -357,8 +545,30 @@ export default function App() {
               byId={catalog.byId}
               skills={catalog.skills}
               derived={derived}
+              pending={pendingDamage}
               onRoll={roll}
               onDamage={damage}
+              onFire={fire}
+              onAutofire={autofire}
+              onSuppress={suppress}
+              onReload={(item) =>
+                setCharacter((current) => (current ? reloadWeapon(current, item) : current))
+              }
+              onSetAmmo={(weaponId, ammoId) =>
+                setCharacter((current) =>
+                  current ? setWeaponAmmo(current, weaponId, ammoId) : current,
+                )
+              }
+              onSetLoaded={(item, loaded) =>
+                setCharacter((current) =>
+                  current ? setWeaponLoaded(current, item, loaded) : current,
+                )
+              }
+              onApplyDamage={applyPendingDamage}
+              onCancelDamage={() => setPendingDamage(null)}
+              onRepairArmor={(id) =>
+                setCharacter((current) => (current ? repairArmor(current, id) : current))
+              }
             />
           )}
 

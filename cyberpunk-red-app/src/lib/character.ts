@@ -1,6 +1,16 @@
 import type { CatalogItem, Character, StatKey } from "../types";
 import { STAT_KEYS } from "../types";
-import { cyberwareLoss, humanityLossValue, uid } from "./rules";
+import {
+  armorLocationSP,
+  cyberwareLoss,
+  humanityLossValue,
+  resolveDamage,
+  shieldHitPoints,
+  uid,
+  weaponLoaded,
+  weaponMagazine,
+  type DamageOptions,
+} from "./rules";
 import type { Catalog } from "../data/catalog";
 
 export function defaultStats(value = 6): Record<StatKey, number> {
@@ -44,6 +54,10 @@ export function newCharacter(catalog?: Catalog): Character {
     humanityLoss: 0,
     criticalInjuries: [],
     dead: false,
+    armorAblation: {},
+    shieldDamage: {},
+    weaponAmmo: {},
+    weaponLoaded: {},
     eurobucks: 500,
     notes: "",
     createdAt: now,
@@ -114,15 +128,26 @@ export function removeItem(
   byId?: Map<string, CatalogItem>,
 ): Character {
   switch (kind) {
-    case "weapon":
-      return {
-        ...character,
-        weapons: character.weapons
-          .map((w) => (w.catalogId === id ? { ...w, qty: w.qty - 1 } : w))
-          .filter((w) => w.qty > 0),
-      };
-    case "armor":
-      return { ...character, armor: character.armor.filter((x) => x !== id) };
+    case "weapon": {
+      const weapons = character.weapons
+        .map((w) => (w.catalogId === id ? { ...w, qty: w.qty - 1 } : w))
+        .filter((w) => w.qty > 0);
+      const weaponAmmo = { ...(character.weaponAmmo ?? {}) };
+      const weaponLoaded = { ...(character.weaponLoaded ?? {}) };
+      if (!weapons.some((w) => w.catalogId === id)) {
+        delete weaponAmmo[id];
+        delete weaponLoaded[id];
+      }
+      return { ...character, weapons, weaponAmmo, weaponLoaded };
+    }
+    case "armor": {
+      const armor = character.armor.filter((x) => x !== id);
+      const armorAblation = { ...(character.armorAblation ?? {}) };
+      const shieldDamage = { ...(character.shieldDamage ?? {}) };
+      delete armorAblation[id];
+      delete shieldDamage[id];
+      return { ...character, armor, armorAblation, shieldDamage };
+    }
     case "cyberware": {
       // Humanity loss is permanent: removing chrome freezes the loss, it does
       // not refund it.
@@ -142,4 +167,158 @@ export function removeItem(
     default:
       return { ...character, gear: character.gear.filter((x) => x !== id) };
   }
+}
+
+export interface AppliedDamageResult {
+  character: Character;
+  incoming: number;
+  remaining: number;
+  sp: number;
+  hpLoss: number;
+  ablated: number;
+  shieldAbsorbed: number;
+  shieldId?: string;
+  location: "head" | "body";
+}
+
+/**
+ * Apply damage to this character: shield first, then the highest SP for the
+ * location, then HP. Ablation is applied to every worn piece in that location
+ * when damage penetrates.
+ */
+export function applyDamage(
+  character: Character,
+  armor: CatalogItem[],
+  amount: number,
+  location: "head" | "body",
+  options: DamageOptions = {},
+): AppliedDamageResult {
+  let next = character;
+  let remaining = Math.max(0, Math.floor(amount));
+  let shieldAbsorbed = 0;
+  let shieldId: string | undefined;
+
+  if (location === "body") {
+    const shield = armor.find((item) => {
+      if (!item.system?.isShield) return false;
+      return shieldHitPoints(item, character.shieldDamage ?? {}).current > 0;
+    });
+
+    if (shield) {
+      const hp = shieldHitPoints(shield, character.shieldDamage ?? {});
+      const baseSP = Math.max(
+        Number(shield.system?.headLocation?.sp ?? 0) || 0,
+        Number(shield.system?.bodyLocation?.sp ?? 0) || 0,
+      );
+      const effectiveSP =
+        options.isMelee || options.armorPiercing ? Math.ceil(baseSP / 2) : baseSP;
+      const afterSP = Math.max(0, remaining - effectiveSP);
+      const absorbed = Math.min(afterSP, hp.current);
+      if (absorbed > 0) {
+        shieldId = shield.id;
+        shieldAbsorbed = absorbed;
+        next = {
+          ...next,
+          shieldDamage: {
+            ...(next.shieldDamage ?? {}),
+            [shield.id]: (next.shieldDamage?.[shield.id] ?? 0) + absorbed,
+          },
+        };
+      }
+      remaining = afterSP - absorbed;
+    }
+  }
+
+  const covers =
+    location === "head"
+      ? (item: CatalogItem) => !item.system?.isShield && item.system?.isHeadLocation === true
+      : (item: CatalogItem) => !item.system?.isShield && item.system?.isBodyLocation === true;
+  const pieces = armor.filter(covers);
+  const sp = pieces.reduce(
+    (max, item) => Math.max(max, armorLocationSP(item, location, next.armorAblation)),
+    0,
+  );
+  const resolution = resolveDamage(remaining, sp, options);
+
+  if (resolution.hpLoss > 0) {
+    const ablation = { ...(next.armorAblation ?? {}) };
+    for (const piece of pieces) {
+      ablation[piece.id] = (ablation[piece.id] ?? 0) + resolution.ablated;
+    }
+    next = {
+      ...next,
+      armorAblation: ablation,
+      damage: Math.max(0, next.damage ?? 0) + resolution.hpLoss,
+    };
+  }
+
+  return {
+    character: next,
+    incoming: Math.max(0, Math.floor(amount)),
+    remaining,
+    sp,
+    hpLoss: resolution.hpLoss,
+    ablated: resolution.ablated,
+    shieldAbsorbed,
+    shieldId,
+    location,
+  };
+}
+
+export function repairArmor(character: Character, id?: string): Character {
+  if (id) {
+    return {
+      ...character,
+      armorAblation: { ...(character.armorAblation ?? {}), [id]: 0 },
+      shieldDamage: { ...(character.shieldDamage ?? {}), [id]: 0 },
+    };
+  }
+  return { ...character, armorAblation: {}, shieldDamage: {} };
+}
+
+export function setWeaponAmmo(
+  character: Character,
+  weaponId: string,
+  ammoId: string | null,
+): Character {
+  const weaponAmmo = { ...(character.weaponAmmo ?? {}) };
+  if (ammoId) weaponAmmo[weaponId] = ammoId;
+  else delete weaponAmmo[weaponId];
+  return { ...character, weaponAmmo };
+}
+
+export function setWeaponLoaded(
+  character: Character,
+  item: CatalogItem,
+  loaded: number,
+): Character {
+  const max = weaponMagazine(item);
+  return {
+    ...character,
+    weaponLoaded: {
+      ...(character.weaponLoaded ?? {}),
+      [item.id]: Math.max(0, Math.min(max, Math.floor(loaded))),
+    },
+  };
+}
+
+export function reloadWeapon(character: Character, item: CatalogItem): Character {
+  const max = weaponMagazine(item);
+  return {
+    ...character,
+    weaponLoaded: { ...(character.weaponLoaded ?? {}), [item.id]: max },
+  };
+}
+
+export function consumeRounds(character: Character, item: CatalogItem, count: number): Character {
+  const max = weaponMagazine(item);
+  if (max <= 0) return character;
+  const loaded = weaponLoaded(character, item);
+  return {
+    ...character,
+    weaponLoaded: {
+      ...(character.weaponLoaded ?? {}),
+      [item.id]: Math.max(0, loaded - Math.max(0, Math.floor(count))),
+    },
+  };
 }

@@ -26,6 +26,12 @@ server, no tracking — your sheet lives in your browser's `localStorage`.
 - Catalog browser with type tabs, search and **filter by source book**.
 - Weapons panel with attack bonus derived from the matching weapon skill, plus
   damage rolls.
+- **Combat resolver**: apply damage to head or body through the highest armor
+  SP, ablate every worn piece in that location, track shield HP, and suffer a
+  Critical Injury when damaged while Mortally Wounded.
+- **Weapon modes**: ROF 2/3 attacks, autofire (DV + margin, capped by the
+  weapon), suppressive fire, magazines/reloads, and ammo selection with damage
+  overrides and armor-piercing SP.
 - Autosave, multiple characters, JSON import/export.
 
 ## Role themes
@@ -124,7 +130,7 @@ src/
    ├─ SkillsPanel.tsx      searchable, grouped skill list
    ├─ GearBrowser.tsx      catalog with source filter
    ├─ EquippedLists.tsx    owned weapons/armor/cyberware/gear
-   ├─ CombatPanel.tsx      attacks, damage, armor SP
+   ├─ CombatPanel.tsx      attacks, autofire, suppressive, ammo, damage + armor
    ├─ DiceLog.tsx          roll history
    └─ SourceBadge.tsx      3-letter book chips
 ```
@@ -142,6 +148,11 @@ src/
 | Humanity | `EMP × 10 − permanent cyberware loss` |
 | Current EMP | `floor(humanity / 10)`; used for EMP skill rolls |
 | Death Save | roll `1d10` under `BODY − Critical Injuries`; natural 10 fails |
+| Armor | full SP vs ranged; half SP (rounded up) vs melee and armor-piercing |
+| Ablation | penetrated armor loses 1 SP (2 for AP); all pieces in that location |
+| ROF | one attack per point of ROF; each consumes one round |
+| Autofire | 10 rounds; 2d6 × margin over DV, capped by the weapon's autofire |
+| Suppressive fire | 10 rounds; targets roll WILL + Concentration vs the check |
 
 ## Licensing
 

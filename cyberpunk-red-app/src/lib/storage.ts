@@ -52,11 +52,34 @@ export function normalizeCharacter(input: Partial<Character>): Character {
       ? input.criticalInjuries.filter(Boolean)
       : [],
     dead: input.dead === true,
+    armorAblation: normalizeNumberMap(input.armorAblation),
+    shieldDamage: normalizeNumberMap(input.shieldDamage),
+    weaponAmmo: normalizeStringMap(input.weaponAmmo),
+    weaponLoaded: normalizeNumberMap(input.weaponLoaded),
     eurobucks: Number.isFinite(input.eurobucks) ? Math.max(0, Number(input.eurobucks)) : 0,
     notes: input.notes ?? "",
     createdAt: input.createdAt || now,
     updatedAt: input.updatedAt || now,
   };
+}
+
+function normalizeNumberMap(value: unknown): Record<string, number> {
+  const out: Record<string, number> = {};
+  if (!value || typeof value !== "object" || Array.isArray(value)) return out;
+  for (const [key, raw] of Object.entries(value as Record<string, unknown>)) {
+    const n = Number(raw);
+    if (key && Number.isFinite(n)) out[key] = Math.max(0, n);
+  }
+  return out;
+}
+
+function normalizeStringMap(value: unknown): Record<string, string> {
+  const out: Record<string, string> = {};
+  if (!value || typeof value !== "object" || Array.isArray(value)) return out;
+  for (const [key, raw] of Object.entries(value as Record<string, unknown>)) {
+    if (key && typeof raw === "string" && raw) out[key] = raw;
+  }
+  return out;
 }
 
 function readAll(): Character[] {

@@ -1,14 +1,21 @@
 import { describe, expect, it, vi } from "vitest";
 import type { CatalogItem, Character } from "../types";
-import { addItem, newCharacter, removeItem } from "./character";
+import { addItem, applyDamage, consumeRounds, newCharacter, reloadWeapon, removeItem } from "./character";
 import {
+  armorLocationSP,
+  armorSummary,
   attackBonus,
   cyberwareLoss,
   derivedStats,
   effectiveStatValue,
   humanityLossValue,
+  resolveDamage,
   rollDeathSave,
+  selectedAmmo,
   skillTotal,
+  weaponDamageFormula,
+  weaponLoaded,
+  weaponMagazine,
 } from "./rules";
 
 function item(partial: Partial<CatalogItem> & Pick<CatalogItem, "id" | "name" | "type">): CatalogItem {
@@ -61,14 +68,61 @@ const pistol = item({
   id: "pistol",
   name: "Pistol",
   type: "weapon",
-  system: { weaponSkill: "Handgun", attackmod: 1, damage: "2d6", rof: 1 },
+  system: {
+    weaponSkill: "Handgun",
+    attackmod: 1,
+    damage: "2d6",
+    rof: 2,
+    isRanged: true,
+    magazine: { max: 12, value: 0 },
+  },
+});
+
+const armorjack = item({
+  id: "armorjack",
+  name: "Armorjack",
+  type: "armor",
+  system: {
+    isHeadLocation: true,
+    isBodyLocation: true,
+    headLocation: { sp: 11 },
+    bodyLocation: { sp: 11 },
+    isShield: false,
+  },
+});
+
+const shield = item({
+  id: "shield",
+  name: "Bullet Proof Shield",
+  type: "armor",
+  system: {
+    isShield: true,
+    headLocation: { sp: 10 },
+    bodyLocation: { sp: 10 },
+    shieldHitPoints: { max: 10, value: 10 },
+  },
+});
+
+const apAmmo = item({
+  id: "ap-ammo",
+  name: "Medium Pistol (Armor-Piercing)",
+  type: "ammo",
+  system: { type: "armorPiercing", damage: "3d6", ablationValue: 2 },
 });
 
 const byId = new Map<string, CatalogItem>(
-  [cyberarm, biosculpt, brokenArm, crushedWindpipe, conversation, handgun, pistol].map((i) => [
-    i.id,
-    i,
-  ]),
+  [
+    cyberarm,
+    biosculpt,
+    brokenArm,
+    crushedWindpipe,
+    conversation,
+    handgun,
+    pistol,
+    armorjack,
+    shield,
+    apAmmo,
+  ].map((i) => [i.id, i]),
 );
 
 function sheet(overrides: Partial<Character> = {}): Character {
@@ -206,5 +260,83 @@ describe("attacks", () => {
     const attack = attackBonus(c, pistol, [handgun], d);
     expect(attack.found).toBe(true);
     expect(attack.total).toBe(11); // REF 6 + Handgun 4 + weapon 1
+  });
+});
+
+describe("damage and armor", () => {
+  it("subtracts full SP for ranged attacks and ablates when penetrated", () => {
+    const result = resolveDamage(14, 11);
+    expect(result.sp).toBe(11);
+    expect(result.hpLoss).toBe(3);
+    expect(result.ablated).toBe(1);
+
+    const held = resolveDamage(10, 11);
+    expect(held.hpLoss).toBe(0);
+    expect(held.ablated).toBe(0);
+  });
+
+  it("halves SP for melee and armor-piercing attacks, rounded up", () => {
+    expect(resolveDamage(14, 11, { isMelee: true })).toMatchObject({
+      sp: 6,
+      hpLoss: 8,
+      ablated: 1,
+    });
+    expect(resolveDamage(14, 11, { armorPiercing: true })).toMatchObject({
+      sp: 6,
+      hpLoss: 8,
+      ablated: 1,
+    });
+    expect(resolveDamage(14, 11, { armorPiercing: true, ablationValue: 2 }).ablated).toBe(2);
+  });
+
+  it("tracks SP after per-piece ablation", () => {
+    expect(armorLocationSP(armorjack, "body", { armorjack: 3 })).toBe(8);
+    expect(armorSummary([armorjack], { armorjack: 3 })).toMatchObject({ head: 8, body: 8 });
+    expect(armorSummary([armorjack])).toMatchObject({ head: 11, body: 11 });
+  });
+
+  it("applies damage to the character and ablates every piece in the location", () => {
+    const c = sheet();
+    const hit = applyDamage(c, [armorjack], 14, "body");
+    expect(hit.hpLoss).toBe(3);
+    expect(hit.character.damage).toBe(3);
+    expect(hit.character.armorAblation).toEqual({ armorjack: 1 });
+  });
+
+  it("applies melee damage through half SP", () => {
+    const c = sheet();
+    const hit = applyDamage(c, [armorjack], 14, "body", { isMelee: true });
+    expect(hit.hpLoss).toBe(8);
+    expect(hit.character.damage).toBe(8);
+  });
+
+  it("uses a shield's HP before body armor", () => {
+    const c = sheet({ shieldDamage: {} });
+    const hit = applyDamage(c, [shield, armorjack], 14, "body");
+    expect(hit.shieldAbsorbed).toBe(4);
+    expect(hit.hpLoss).toBe(0);
+    expect(hit.character.damage).toBe(0);
+    expect(hit.character.shieldDamage).toEqual({ shield: 4 });
+  });
+});
+
+describe("weapons and ammo", () => {
+  it("tracks magazine, ROF, and reloads", () => {
+    expect(weaponMagazine(pistol)).toBe(12);
+    const c = sheet();
+    expect(weaponLoaded(c, pistol)).toBe(12);
+
+    const after = consumeRounds(c, pistol, 2);
+    expect(weaponLoaded(after, pistol)).toBe(10);
+    expect(weaponLoaded(reloadWeapon(after, pistol), pistol)).toBe(12);
+    expect(weaponLoaded(consumeRounds(c, pistol, 99), pistol)).toBe(0);
+  });
+
+  it("uses selected ammo for damage and armor piercing", () => {
+    const c = sheet({ weaponAmmo: { pistol: "ap-ammo" } });
+    const ammo = selectedAmmo(c, pistol, byId);
+    expect(ammo?.name).toContain("Armor-Piercing");
+    expect(weaponDamageFormula(pistol, ammo)).toBe("3d6");
+    expect(weaponDamageFormula(pistol)).toBe("2d6");
   });
 });

@@ -1,10 +1,25 @@
-import type { CatalogItem, Character, DerivedStats } from "../types";
+import { useEffect, useState } from "react";
+import type {
+  CatalogItem,
+  Character,
+  DerivedStats,
+  PendingDamage,
+} from "../types";
 import {
+  ammoAblation,
+  ammoIsArmorPiercing,
+  armorLocationSP,
   armorSummary,
   attackBonus,
   formatMod,
   resolveEquipped,
   resolveItems,
+  selectedAmmo,
+  shieldHitPoints,
+  weaponDamageFormula,
+  weaponLoaded,
+  weaponMagazine,
+  weaponRof,
 } from "../lib/rules";
 import { SourceBadge } from "./SourceBadge";
 
@@ -13,8 +28,27 @@ interface Props {
   byId: Map<string, CatalogItem>;
   skills: CatalogItem[];
   derived: DerivedStats;
+  pending: PendingDamage | null;
   onRoll: (label: string, modifier: number) => void;
-  onDamage: (label: string, formula: string) => void;
+  onDamage: (
+    label: string,
+    formula: string,
+    meta?: { isMelee?: boolean; armorPiercing?: boolean; ablationValue?: number },
+  ) => void;
+  onFire: (item: CatalogItem, modifier: number, shots: number) => void;
+  onAutofire: (item: CatalogItem, modifier: number, dv: number) => void;
+  onSuppress: (item: CatalogItem, modifier: number) => void;
+  onReload: (item: CatalogItem) => void;
+  onSetAmmo: (weaponId: string, ammoId: string | null) => void;
+  onSetLoaded: (item: CatalogItem, loaded: number) => void;
+  onApplyDamage: (
+    location: "head" | "body",
+    isMelee: boolean,
+    armorPiercing: boolean,
+    ablationValue: number,
+  ) => void;
+  onCancelDamage: () => void;
+  onRepairArmor: (id?: string) => void;
 }
 
 export function CombatPanel({
@@ -22,15 +56,106 @@ export function CombatPanel({
   byId,
   skills,
   derived,
+  pending,
   onRoll,
   onDamage,
+  onFire,
+  onAutofire,
+  onSuppress,
+  onReload,
+  onSetAmmo,
+  onSetLoaded,
+  onApplyDamage,
+  onCancelDamage,
+  onRepairArmor,
 }: Props) {
   const weapons = resolveEquipped(character.weapons, byId);
   const armor = resolveItems(character.armor, byId);
-  const sp = armorSummary(armor);
+  const ablation = character.armorAblation ?? {};
+  const shieldDamage = character.shieldDamage ?? {};
+  const sp = armorSummary(armor, ablation);
+  const ownedAmmo = resolveItems(character.gear, byId).filter((item) => item.type === "ammo");
+
+  const [dv, setDv] = useState(15);
+  const [location, setLocation] = useState<"head" | "body">("body");
+  const [melee, setMelee] = useState(false);
+  const [armorPiercing, setArmorPiercing] = useState(false);
+  const [ablationValue, setAblationValue] = useState(1);
+
+  useEffect(() => {
+    if (!pending) return;
+    setMelee(pending.isMelee);
+    setArmorPiercing(pending.armorPiercing);
+    setAblationValue(pending.ablationValue);
+  }, [pending]);
 
   return (
     <>
+      {pending && (
+        <section className="panel pending-damage">
+          <div className="panel-head">
+            <h2>Apply Damage</h2>
+            <span className="pending-total">{pending.total}</span>
+          </div>
+          <p className="muted small">
+            {pending.label} · {pending.formula} = <strong>{pending.total}</strong>
+          </p>
+
+          <div className="toolbar damage-options">
+            <label className="inline-field">
+              Location
+              <select
+                value={location}
+                onChange={(e) => setLocation(e.target.value as "head" | "body")}
+              >
+                <option value="body">Body</option>
+                <option value="head">Head</option>
+              </select>
+            </label>
+            <label className="check">
+              <input
+                type="checkbox"
+                checked={melee}
+                onChange={(e) => setMelee(e.target.checked)}
+              />
+              Melee (half SP)
+            </label>
+            <label className="check">
+              <input
+                type="checkbox"
+                checked={armorPiercing}
+                onChange={(e) => setArmorPiercing(e.target.checked)}
+              />
+              Armor-piercing (half SP)
+            </label>
+            <label className="inline-field">
+              Ablation
+              <input
+                type="number"
+                min={1}
+                max={5}
+                value={ablationValue}
+                onChange={(e) =>
+                  setAblationValue(Math.max(1, Math.min(5, Number(e.target.value) || 1)))
+                }
+              />
+            </label>
+          </div>
+
+          <div className="row-buttons">
+            <button
+              type="button"
+              onClick={() => onApplyDamage(location, melee, armorPiercing, ablationValue)}
+            >
+              Apply {pending.total} damage
+            </button>
+            <button type="button" className="ghost" onClick={onCancelDamage}>
+              Cancel
+            </button>
+          </div>
+        </section>
+      )}
+
       <section className="panel">
         <div className="panel-head">
           <h2>Weapons</h2>
@@ -39,15 +164,42 @@ export function CombatPanel({
           </span>
         </div>
 
+        <div className="combat-toolbar">
+          <label className="inline-field">
+            Target DV
+            <input
+              type="number"
+              min={1}
+              max={40}
+              value={dv}
+              onChange={(e) => setDv(Math.max(1, Math.min(40, Number(e.target.value) || 1)))}
+            />
+          </label>
+          <span className="muted small">
+            Used by autofire and suppressive fire.
+          </span>
+        </div>
+
         {weapons.length === 0 && (
-          <p className="muted">Add weapons from the Catalog tab.</p>
+          <p className="muted">Add weapons from the Gear tab.</p>
         )}
 
         <div className="combat-list">
           {weapons.map(({ entry, item }) => {
             const attack = attackBonus(character, item, skills, derived);
-            const damage = String(item.system?.damage ?? "1d6");
-            const rof = item.system?.rof ?? 1;
+            const ammo = selectedAmmo(character, item, byId);
+            const damage = weaponDamageFormula(item, ammo);
+            const mag = weaponMagazine(item);
+            const loaded = weaponLoaded(character, item);
+            const rof = weaponRof(item);
+            const autoFire = Number(item.system?.fireModes?.autoFire ?? 0) || 0;
+            const suppressive = item.system?.fireModes?.suppressiveFire === true;
+            const isMelee = item.system?.isRanged !== true;
+            const damageMeta = {
+              isMelee,
+              armorPiercing: ammoIsArmorPiercing(ammo),
+              ablationValue: ammoAblation(ammo),
+            };
 
             return (
               <div className="combat-row" key={item.id}>
@@ -66,19 +218,91 @@ export function CombatPanel({
                         } = ${formatMod(attack.total)}`
                       : "skill not found"}
                   </div>
+
+                  {mag > 0 && (
+                    <div className="weapon-controls">
+                      <span className="mag-readout">
+                        {loaded}/{mag}
+                      </span>
+                      <input
+                        className="tiny-input"
+                        type="number"
+                        min={0}
+                        max={mag}
+                        value={loaded}
+                        aria-label={`Rounds loaded in ${item.name}`}
+                        onChange={(e) => onSetLoaded(item, Number(e.target.value))}
+                      />
+                      <button type="button" className="ghost" onClick={() => onReload(item)}>
+                        Reload
+                      </button>
+                    </div>
+                  )}
+
+                  <div className="weapon-controls">
+                    <select
+                      className="ammo-select"
+                      value={character.weaponAmmo?.[item.id] ?? ""}
+                      aria-label={`Ammo for ${item.name}`}
+                      onChange={(e) => onSetAmmo(item.id, e.target.value || null)}
+                    >
+                      <option value="">Basic ammo</option>
+                      {ownedAmmo.map((a) => (
+                        <option key={a.id} value={a.id}>
+                          {a.name}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
                 </div>
-                <div className="row-buttons">
+
+                <div className="row-buttons weapon-actions">
                   <button
                     type="button"
-                    onClick={() => onRoll(`${item.name} attack`, attack.total)}
+                    disabled={!attack.found}
+                    onClick={() => onFire(item, attack.total, 1)}
                   >
                     Attack
                   </button>
+                  {rof > 1 && (
+                    <button
+                      type="button"
+                      disabled={!attack.found}
+                      onClick={() => onFire(item, attack.total, rof)}
+                    >
+                      Fire ROF {rof}
+                    </button>
+                  )}
+                  {autoFire > 0 && (
+                    <button
+                      type="button"
+                      disabled={!attack.found}
+                      onClick={() => onAutofire(item, attack.total, dv)}
+                    >
+                      Autofire
+                    </button>
+                  )}
+                  {suppressive && (
+                    <button
+                      type="button"
+                      disabled={!attack.found}
+                      onClick={() => onSuppress(item, attack.total)}
+                    >
+                      Suppress
+                    </button>
+                  )}
                   <button
                     type="button"
-                    onClick={() => onDamage(`${item.name} damage`, damage)}
+                    onClick={() => onDamage(`${item.name} damage`, damage, damageMeta)}
                   >
                     Damage
+                  </button>
+                  <button
+                    type="button"
+                    className="ghost"
+                    onClick={() => onRoll(`${item.name} attack`, attack.total)}
+                  >
+                    Skill check
                   </button>
                 </div>
               </div>
@@ -88,19 +312,56 @@ export function CombatPanel({
       </section>
 
       <section className="panel">
-        <h2>Armor</h2>
+        <div className="panel-head">
+          <h2>Armor</h2>
+          <span className="muted">
+            SP {sp.head} head / {sp.body} body
+          </span>
+        </div>
         {armor.length === 0 && <p className="muted">No armor equipped.</p>}
+
         <ul className="equip-list">
-          {armor.map((item) => (
-            <li key={item.id}>
-              <span>{item.name}</span>
-              <SourceBadge item={item} />
-              <span className="muted small">
-                SP {item.system?.headLocation?.sp ?? 0}/{item.system?.bodyLocation?.sp ?? 0}
-              </span>
-            </li>
-          ))}
+          {armor.map((item) => {
+            const shield = shieldHitPoints(item, shieldDamage);
+            const isShield = item.system?.isShield === true;
+            const head = armorLocationSP(item, "head", ablation);
+            const body = armorLocationSP(item, "body", ablation);
+            const ablationCount = Math.max(
+              Number(ablation[item.id] ?? 0) || 0,
+              Number(shieldDamage[item.id] ?? 0) || 0,
+            );
+
+            return (
+              <li key={item.id}>
+                <span>
+                  {item.name}
+                  <SourceBadge item={item} />
+                </span>
+                <span className="muted small">
+                  {isShield
+                    ? `Shield HP ${shield.current}/${shield.max} · SP ${Math.max(head, body)}`
+                    : `SP ${head} head / ${body} body`}
+                  {ablationCount > 0 && !isShield ? ` · ablated ${ablationCount}` : ""}
+                </span>
+                <button
+                  type="button"
+                  className="ghost"
+                  onClick={() => onRepairArmor(item.id)}
+                >
+                  repair
+                </button>
+              </li>
+            );
+          })}
         </ul>
+
+        {armor.length > 0 && (
+          <div className="row-buttons">
+            <button type="button" className="ghost" onClick={() => onRepairArmor()}>
+              Repair all armor
+            </button>
+          </div>
+        )}
       </section>
     </>
   );
