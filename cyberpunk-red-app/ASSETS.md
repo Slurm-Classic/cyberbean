@@ -16,6 +16,12 @@ Extraction tool: WolvenKit CLI 9.1.1 (not committed; downloaded to a temp folder
 | `src/assets/cp2077/tab-combat.png` | same atlas | 64×64 crop at (256, 64) |
 | `src/assets/cp2077/tab-dice.png` | same atlas | 64×64 crop at (384, 0) |
 | `src/assets/cp2077/shape-triangle.png` | `base/gameplay/gui/common/shapes/atlas_shapes_sync_1080p.png` | 64×40 crop at (448, 704) |
+| `src/assets/cp2077/roles/*.png` | `base/gameplay/gui/common/icons/quickhacks_icons.png` | 64×64 role icons (see `roleIcons.ts` for the 10 crops) |
+| `src/assets/cp2077/night-city-backdrop.jpg` | `base/gameplay/gui/fullscreen/main_menu/menu_background_pl_1080p.png` | top 1000px resized to 900×1400, JPEG q80 |
+
+Role-icon crops (64×64): Solo (256,64), Rockerboy (64,256), Netrunner
+(256,192), Tech (128,64), Medtech (256,128), Media (64,0), Lawman (320,0),
+Exec (384,64), Fixer (448,64), Nomad (256,256).
 
 The game's own UI font families were inspected in
 `base/gameplay/gui/fonts/{raj,blender,orbitron,industry}/*.inkfontfamily`.

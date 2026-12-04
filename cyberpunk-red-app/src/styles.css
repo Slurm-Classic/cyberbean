@@ -87,6 +87,7 @@ body {
       transparent 1px,
       transparent 80px
     ),
+    url("./assets/cp2077/night-city-backdrop.jpg") center / cover fixed no-repeat,
     var(--bg);
   color: var(--text);
   font-family: var(--font-ui);
@@ -1066,6 +1067,40 @@ button.add:hover {
   gap: 3px;
   margin-left: 8px;
   vertical-align: middle;
+}
+
+.role-icon {
+  display: inline-block;
+  flex: 0 0 auto;
+  background: var(--accent);
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  -webkit-mask-size: contain;
+  filter: drop-shadow(0 0 7px color-mix(in srgb, var(--accent) 45%, transparent));
+  vertical-align: middle;
+}
+
+.panel-head h2 .role-icon {
+  margin-right: 8px;
+  vertical-align: -4px;
+}
+
+.panel h2:has(.role-icon)::before {
+  display: none;
+}
+
+.role-select-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.role-select-row select {
+  flex: 1;
+  min-width: 0;
 }
 
 .role-swatches i {

@@ -2,6 +2,7 @@ import type { CatalogItem, StatKey } from "../types";
 import { STAT_LABELS } from "../types";
 import { ROLE_RANK_NOTES } from "../data/roleNotes";
 import { themeForRole } from "../data/roleThemes";
+import { RoleIcon } from "./RoleIcon";
 import { SourceBadge } from "./SourceBadge";
 
 interface Props {
@@ -33,6 +34,7 @@ export function RolePanel({ role, rank, stats, onRankChange, onRoll }: Props) {
     <section className="panel">
       <div className="panel-head">
         <h2>
+          <RoleIcon role={role.name} size={26} />
           {role.name}
           <span className="role-swatches" aria-hidden="true">
             <i style={{ background: theme.accent }} />

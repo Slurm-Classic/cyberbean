@@ -23,6 +23,7 @@ We planned four work items and completed them in order:
 | 6 | Cyberpunk 2077 visual theme | **Done, browser-tested 3 Dec** |
 | 7 | Expansion source taxonomy + labels (Phase 1A) | **Done, browser-tested 3 Dec** |
 | 8 | Expansion content pack (Phase 1B–1E) | **Merged and browser-tested 3 Dec** — 192 curated records; IR4/EVI partial, IR5 medium-confidence |
+| 9 | Role icons + HUD backdrop | **Done, browser-tested 3 Dec** |
 
 Current verification:
 
@@ -73,6 +74,8 @@ are separate and not mixed into the 2045 default.
 - **2077 visual theme**: extracted tab icons and shape glyphs from the local
   game install, Rajdhani/Orbitron fonts, clipped panels, caution stripes,
   scanlines, HUD-style headings.
+- **Role icons + backdrop**: 10 role icons mapped from the game icon atlas and
+  a cropped game HUD texture as a subtle page backdrop.
   See `cyberpunk-red-app/ASSETS.md`; the game art is **private-build only**
   and must be replaced before public distribution.
 - Typed, counted inventory for gear/clothing/ammo/upgrades/vehicles/drugs/

@@ -31,7 +31,8 @@ This is a two-part project:
 - Typed, counted inventory for gear, clothing, ammo, vehicles, drugs, decks,
   programs, and upgrades; legacy `gear[]` saves migrate automatically.
 - **2077-inspired visual theme**: Rajdhani/Orbitron UI faces, game-extracted
-  tab icons, angular HUD panels, caution stripes, and scanlines.
+  tab and Role icons, a subtle HUD backdrop, angular panels, caution stripes,
+  and scanlines.
 - Multiple characters, autosave, JSON import/export, per-Role accent themes.
 - Data pipeline produces valid, compact UTF-8 JSON; prose and structural gates
   pass (unique IDs, resolved install links, clean roll tables, 44 book codes).

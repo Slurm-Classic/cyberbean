@@ -24,8 +24,9 @@ server, no tracking — your sheet lives in your browser's `localStorage`.
 - **Per-Role themes**: switching Role repaints the whole interface with that
   Role's accent pair. Solo keeps the original yellow/cyan scheme.
 - **Cyberpunk 2077 visual language**: Rajdhani/Orbitron UI faces, game-extracted
-  tab icons, clipped HUD panels, caution stripes, and scanlines. See
-  [`ASSETS.md`](ASSETS.md) for provenance and the private-build licensing note.
+  tab and Role icons, a game-derived HUD backdrop, clipped panels, caution
+  stripes, and scanlines. See [`ASSETS.md`](ASSETS.md) for provenance and the
+  private-build licensing note.
 - Catalog browser with type tabs, search and **filter by source book**.
 - **Expansion-aware catalog**: 58 tracked sources, grouped filters, and
   `EXPANSION` / `COMPILATION` / `BONUS` / `FREE DLC` labels; 2077-era items are

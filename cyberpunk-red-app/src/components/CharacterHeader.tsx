@@ -1,4 +1,5 @@
 import type { CatalogItem, Character } from "../types";
+import { RoleIcon } from "./RoleIcon";
 
 interface Props {
   character: Character;
@@ -7,6 +8,7 @@ interface Props {
 }
 
 export function CharacterHeader({ character, roles, onChange }: Props) {
+  const roleName = roles.find((role) => role.id === character.roleId)?.name;
   return (
     <div className="char-header">
       <label className="field">
@@ -29,17 +31,20 @@ export function CharacterHeader({ character, roles, onChange }: Props) {
 
       <label className="field">
         <span>Role</span>
-        <select
-          value={character.roleId ?? ""}
-          onChange={(e) => onChange({ roleId: e.target.value || null })}
-        >
-          <option value="">— none —</option>
-          {roles.map((role) => (
-            <option key={role.id} value={role.id}>
-              {role.name}
-            </option>
-          ))}
-        </select>
+        <div className="role-select-row">
+          <RoleIcon role={roleName} size={24} />
+          <select
+            value={character.roleId ?? ""}
+            onChange={(e) => onChange({ roleId: e.target.value || null })}
+          >
+            <option value="">— none —</option>
+            {roles.map((role) => (
+              <option key={role.id} value={role.id}>
+                {role.name}
+              </option>
+            ))}
+          </select>
+        </div>
       </label>
 
       <label className="field narrow">
