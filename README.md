@@ -28,6 +28,8 @@ This is a two-part project:
   ROF 2/3, autofire, suppressive fire, magazines, reloads, and ammo overrides.
 - Typed, counted inventory for gear, clothing, ammo, vehicles, drugs, decks,
   programs, and upgrades; legacy `gear[]` saves migrate automatically.
+- **2077-inspired visual theme**: Rajdhani/Orbitron UI faces, game-extracted
+  tab icons, angular HUD panels, caution stripes, and scanlines.
 - Multiple characters, autosave, JSON import/export, per-Role accent themes.
 - Data pipeline produces valid, compact UTF-8 JSON; prose and structural gates
   pass (unique IDs, resolved install links, clean roll tables, 44 book codes).
@@ -88,3 +90,9 @@ Do not use RTG logos, art, or trade dress.
 
 Rules data is derived from the Cyberpunk RED Core and DLC systems for Foundry
 VTT, whose code is GPL-3.0.
+
+The current UI theme uses tab icons and shape glyphs extracted from a local
+Cyberpunk 2077 installation (© CD Projekt Red) for this **private fan build**.
+Replace them with original art before public distribution. The bundled
+Rajdhani and Orbitron fonts are SIL Open Font License. See
+[`cyberpunk-red-app/ASSETS.md`](cyberpunk-red-app/ASSETS.md).

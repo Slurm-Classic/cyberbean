@@ -514,6 +514,7 @@ export default function App() {
             className={tab === t.id ? "active" : ""}
             onClick={() => setTab(t.id)}
           >
+            <span className={`tab-icon tab-icon-${t.id}`} aria-hidden="true" />
             {t.label}
           </button>
         ))}

@@ -1,6 +1,6 @@
 # Handoff — resume here
 
-Last updated: **3 December 2026, ~19:25**
+Last updated: **3 December 2026, ~19:45**
 
 Repository: <https://github.com/Slurm-Classic/cyberbean> (private, branch `main`)
 
@@ -20,6 +20,7 @@ We planned four work items and completed them in order:
 | 3 | Combat engine | **Done, committed, browser-tested** |
 | 4 | Typed inventory + UX polish | **Done, browser-tested 3 Dec** |
 | 5 | Automated range DVs | **Done, browser-tested 3 Dec** |
+| 6 | Cyberpunk 2077 visual theme | **Done, browser-tested 3 Dec** |
 
 Current verification:
 
@@ -61,6 +62,11 @@ DV`; suppressive fire logs its DV and target check.
   weapon's selection. Legacy `gear[]` and `inventory[]` merge on load.
 - Humanized install-location/style/usage labels; per-item remove/repair
   accessible names; arrow-key tab navigation.
+- **2077 visual theme**: extracted tab icons and shape glyphs from the local
+  game install, Rajdhani/Orbitron fonts, clipped panels, caution stripes,
+  scanlines, HUD-style headings.
+  See `cyberpunk-red-app/ASSETS.md`; the game art is **private-build only**
+  and must be replaced before public distribution.
 - Typed, counted inventory for gear/clothing/ammo/upgrades/vehicles/drugs/
   cyberdecks/programs; legacy `gear: string[]` is migrated on load.
 - Gear metadata for every catalog type.
