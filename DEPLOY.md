@@ -42,6 +42,30 @@ Copy-Item ..\cyberpunk-red-data\data\cpr\book-codes.json .\public\data\book-code
 - Publish `dist/` (or use an Actions workflow).
 - If publishing, finish the asset/licensing step below first.
 
+### Custom domain: `cyber.b3-4n.xyz`
+
+**Status: pending (paused 4 Dec 2026).** The DNS zone is on Cloudflare
+(`treasure`/`felipe.ns.cloudflare.com`) and the intended host is the
+`roberto` machine, which already runs a Cloudflare Tunnel. Neither path is
+currently authorized from the dev machine:
+
+| Path | Blocker |
+|---|---|
+| `roberto` SSH | Windows sshd rejects the `cyberbean_roberto` key for `roberto`, `roberto1`, and `christopher` |
+| `roberto` SMB | `roberto1` / `Stabbing` returns `1326` (bad credentials) |
+| Cloudflare dashboard | Logged out; no API token configured |
+
+To finish later, do **one** of:
+
+1. Fix SMB auth, then `net use \\roberto\C$ /user:<admin>` and add a
+   `cyber.b3-4n.xyz` ingress rule to the existing tunnel config plus a DNS
+   route; or
+2. Sign in to Cloudflare and use **Pages → custom domain**, which auto-creates
+   the `cyber` CNAME.
+
+The site build is already public-safe, so either route can be switched on
+without code changes.
+
 ## Before any public deploy
 
 1. All UI artwork is original SVG (see `cyberpunk-red-app/ASSETS.md`); no
