@@ -39,6 +39,7 @@ repeatable.
 | `data-gates` | Robot 1X (local) | `verify-data.ps1`, `verify-no-prose.ps1`, app/data hash sync | read-only |
 | `lib-reviewer` | Robot 1X Deep | review named `.ts`/`.tsx` files or a diff | read-only |
 | `css-doctor` | Robot 1X Deep | duplicate selectors / cascade merge plan for `styles.css` | read-only |
+| `digest` | qwen-worker:9b (local) | compress a big file, log, or transcript before it reaches main context | read-only |
 | `explore` | hosted | "where is X", "how does Y work" repo questions | read-only |
 | `general` | hosted | multi-step research that cannot be split | read-only-ish |
 | `Robot 1X` / `Robot 1X Deep` | local | one-off work not covered above | — |
@@ -102,6 +103,18 @@ with SAFE TO DELETE / KEEP per selector.
 Cheap mechanical work (renames, exact-string edits, one-file changes) can go to
 the global **Robot 1X** directly; it is the fastest option and keeps the main
 context clean.
+
+### Context hygiene
+
+- Route any source larger than ~500 lines through `digest` first, then work from
+  the digest. This is cheaper than reading it into the main context.
+- `digest` runs on `qwen-worker:9b` (6.6 GB), which **cannot coexist** with
+  Robot 1X (10.9 GB) on the 16 GB card. Use it between local subagent runs, not
+  during one.
+- Compaction is deliberately left on the free hosted session model
+  (`deepseek-v4.1-flash-free`); a 1–3 B sidecar cannot ingest a full session
+  without truncating it. `compaction.background` is `false` to avoid speculative
+  summaries that are never used.
 
 ---
 

@@ -14,6 +14,7 @@ Use the project subagents in `.opencode/agents/`:
 | Data gates + app/data sync | `data-gates` | Robot 1X (local) |
 | Review named source files | `lib-reviewer` | Robot 1X Deep |
 | CSS duplicate/cascade audit | `css-doctor` | Robot 1X Deep |
+| Compress a file/log/transcript | `digest` | qwen-worker:9b (local) |
 
 Also available: `explore` for repo questions, `general` for multi-step research, and the global `Robot 1X` / `Robot 1X Deep` agents for one-off work.
 
