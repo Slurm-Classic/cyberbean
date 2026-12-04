@@ -1491,6 +1491,32 @@ textarea {
   margin-left: auto;
 }
 
+.storage-warning {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 8px 12px;
+  margin-bottom: 12px;
+  border: 1px solid var(--danger);
+  background: color-mix(in srgb, var(--danger) 12%, transparent);
+  color: var(--text);
+  font-size: 13px;
+}
+
+.storage-warning span {
+  flex: 1;
+  min-width: 200px;
+}
+
+.error-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+
 /* ---------- CP2077 visual language ---------- */
 .stat-value,
 .derived-value,

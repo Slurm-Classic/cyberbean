@@ -139,6 +139,13 @@ function normalizeInventory(value: unknown, legacyGear: unknown): Character["inv
   }));
 }
 
+export class StorageError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "StorageError";
+  }
+}
+
 function readAll(): Character[] {
   try {
     const raw = localStorage.getItem(INDEX_KEY);
@@ -152,7 +159,14 @@ function readAll(): Character[] {
 }
 
 function writeAll(list: Character[]): void {
-  localStorage.setItem(INDEX_KEY, JSON.stringify(list));
+  try {
+    localStorage.setItem(INDEX_KEY, JSON.stringify(list));
+  } catch (error) {
+    const detail = error instanceof Error ? error.message : String(error);
+    throw new StorageError(
+      `Could not save to localStorage (${detail}). Export a backup and free some browser storage.`,
+    );
+  }
 }
 
 export function listCharacters(): Character[] {
@@ -190,12 +204,40 @@ export function downloadCharacter(character: Character): void {
   const blob = new Blob([JSON.stringify(character, null, 2)], {
     type: "application/json",
   });
+  downloadBlob(blob, `${slug(character.name || "character")}.json`);
+}
+
+export function downloadAllCharacters(characters?: Character[]): void {
+  const list = characters ?? listCharacters();
+  const bundle = {
+    schemaVersion: 1,
+    exportedAt: new Date().toISOString(),
+    characters: list,
+  };
+  const blob = new Blob([JSON.stringify(bundle, null, 2)], {
+    type: "application/json",
+  });
+  downloadBlob(blob, `night-city-sheets-backup-${new Date().toISOString().slice(0, 10)}.json`);
+}
+
+function downloadBlob(blob: Blob, filename: string): void {
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
-  a.download = `${slug(character.name || "character")}.json`;
+  a.download = filename;
   a.click();
   URL.revokeObjectURL(url);
+}
+
+function looksLikeCharacter(value: unknown): value is Partial<Character> {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return false;
+  const candidate = value as Record<string, unknown>;
+  return (
+    typeof candidate.name === "string" ||
+    typeof candidate.roleId === "string" ||
+    (candidate.stats !== null && typeof candidate.stats === "object") ||
+    (candidate.skills !== null && typeof candidate.skills === "object")
+  );
 }
 
 export function readCharacterFile(file: File): Promise<Character> {
@@ -203,8 +245,8 @@ export function readCharacterFile(file: File): Promise<Character> {
     const reader = new FileReader();
     reader.onload = () => {
       try {
-        const parsed = JSON.parse(String(reader.result)) as Partial<Character>;
-        if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+        const parsed: unknown = JSON.parse(String(reader.result));
+        if (!looksLikeCharacter(parsed)) {
           throw new Error("Not a character file");
         }
         // Normalize so older/partial files can't crash the first render.

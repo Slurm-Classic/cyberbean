@@ -1,0 +1,61 @@
+# Deploying Night City Sheets
+
+Current status: **not deployed**. The GitHub repo is private.
+
+## Build
+
+```powershell
+cd cyberpunk-red-app
+npm ci
+npm test
+npm run build
+```
+
+The static site is emitted to `cyberpunk-red-app/dist/`. `vite.config.ts` uses
+`base: "./"`, so the build works from a subpath or a plain file host.
+
+The app expects the generated catalog in `public/data/`:
+
+```powershell
+Copy-Item ..\cyberpunk-red-data\data\cpr\items.json .\public\data\items.json -Force
+Copy-Item ..\cyberpunk-red-data\data\cpr\book-codes.json .\public\data\book-codes.json -Force
+```
+
+## Host options
+
+### Netlify / Cloudflare Pages
+
+- Build command: `npm run build`
+- Publish directory: `cyberpunk-red-app/dist`
+- Root directory: `cyberpunk-red-app`
+- No environment variables required.
+- Both can deploy a private repo; the site itself can stay private or public.
+
+### GitHub Pages
+
+- Requires a **public** repo on the free plan.
+- Build command: `npm run build`
+- Publish `dist/` (or use an Actions workflow).
+- If publishing, finish the asset/licensing step below first.
+
+## Before any public deploy
+
+1. **Replace the private Cyberpunk 2077 art.** The tab icons, role icons, shape
+   glyph, and HUD backdrop are extracted game assets (© CD Projekt Red) and are
+   documented as private-build only in `cyberpunk-red-app/ASSETS.md`. Swap in
+   original SVG/PNG art.
+2. Keep the RTG Homebrew Content Policy disclaimer visible in the footer.
+3. Do not charge money, add paywalls, or sell access.
+4. Re-run `verify-no-prose.ps1` and `verify-data.ps1` before copying data.
+5. Confirm the catalog version in `manifest.json` is the one you built.
+
+## Deploy checklist
+
+- [ ] `npm test` passes (currently 53 tests)
+- [ ] `npm run build` passes
+- [ ] `verify-data.ps1` PASS
+- [ ] `verify-no-prose.ps1` PASS
+- [ ] CP2077 art replaced or build kept private
+- [ ] RTG disclaimer visible
+- [ ] Spot-check local storage save/load and JSON export/import
+- [ ] Publish `dist/`, not the repo root

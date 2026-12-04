@@ -29,6 +29,7 @@ import {
 import { effectiveItem, installUpgrade, uninstallUpgrade } from "./lib/upgrades";
 import {
   deleteCharacter,
+  downloadAllCharacters,
   downloadCharacter,
   listCharacters,
   loadLastCharacter,
@@ -64,6 +65,7 @@ export default function App() {
   const [tab, setTab] = useState<Tab>("sheet");
   const [log, setLog] = useState<RollEntry[]>([]);
   const [pendingDamage, setPendingDamage] = useState<PendingDamage | null>(null);
+  const [storageError, setStorageError] = useState<string | null>(null);
   const [savedFlash, setSavedFlash] = useState(false);
   const booted = useRef(false);
 
@@ -89,7 +91,12 @@ export default function App() {
     if (!character) return;
     pending.current = character;
     const timer = window.setTimeout(() => {
-      saveCharacter(character);
+      try {
+        saveCharacter(character);
+        setStorageError(null);
+      } catch (error) {
+        setStorageError(error instanceof Error ? error.message : String(error));
+      }
       pending.current = null;
       setSaved(listCharacters());
       setSavedFlash(true);
@@ -98,9 +105,40 @@ export default function App() {
     return () => window.clearTimeout(timer);
   }, [character]);
 
+  // Flush the debounced save on unload/backgrounding. localStorage is
+  // synchronous, so this is safe in both beforeunload and pagehide.
+  useEffect(() => {
+    const flush = () => {
+      const current = pending.current;
+      if (!current) return;
+      try {
+        saveCharacter(current);
+        pending.current = null;
+      } catch {
+        // Cannot show UI during unload; the autosave banner covers the next load.
+      }
+    };
+    const onVisibility = () => {
+      if (document.visibilityState === "hidden") flush();
+    };
+    window.addEventListener("beforeunload", flush);
+    window.addEventListener("pagehide", flush);
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => {
+      window.removeEventListener("beforeunload", flush);
+      window.removeEventListener("pagehide", flush);
+      document.removeEventListener("visibilitychange", onVisibility);
+    };
+  }, []);
+
   const flushPending = () => {
     if (!pending.current) return;
-    saveCharacter(pending.current);
+    try {
+      saveCharacter(pending.current);
+      setStorageError(null);
+    } catch (error) {
+      setStorageError(error instanceof Error ? error.message : String(error));
+    }
     pending.current = null;
     setSaved(listCharacters());
   };
@@ -474,8 +512,13 @@ export default function App() {
   const onDelete = (id: string) => {
     if (character.id === id) pending.current = null;
     else flushPending();
-    deleteCharacter(id);
-    setSaved(listCharacters());
+    try {
+      deleteCharacter(id);
+      setSaved(listCharacters());
+    } catch (error) {
+      setStorageError(error instanceof Error ? error.message : String(error));
+      return;
+    }
     if (character.id === id) {
       setLog([]);
       setPendingDamage(null);
@@ -489,7 +532,9 @@ export default function App() {
       flushPending();
       setLog([]);
       setPendingDamage(null);
-      setCharacter(imported);
+      // Do not silently overwrite an existing character with the same id.
+      const duplicate = saved.some((entry) => entry.id === imported.id);
+      setCharacter(duplicate ? { ...imported, id: uid() } : imported);
       setTab("sheet");
     } catch {
       window.alert("That file does not look like a Night City Sheets character.");
@@ -509,6 +554,17 @@ export default function App() {
 
   return (
     <div className="app">
+      {storageError && (
+        <div className="storage-warning" role="alert">
+          <span>{storageError}</span>
+          <button type="button" onClick={() => downloadAllCharacters(saved)}>
+            Download backup
+          </button>
+          <button type="button" className="ghost" onClick={() => setStorageError(null)}>
+            dismiss
+          </button>
+        </div>
+      )}
       <header className="topbar">
         <div className="brand">
           <span className="brand-mark">NCS</span>
@@ -532,6 +588,10 @@ export default function App() {
             onLoad={onLoad}
             onDelete={onDelete}
             onExport={() => downloadCharacter(character)}
+            onExportAll={() => {
+              flushPending();
+              downloadAllCharacters(saved);
+            }}
             onImport={onImport}
           />
         </div>

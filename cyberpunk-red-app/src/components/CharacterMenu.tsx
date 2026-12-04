@@ -8,6 +8,7 @@ interface Props {
   onLoad: (character: Character) => void;
   onDelete: (id: string) => void;
   onExport: () => void;
+  onExportAll: () => void;
   onImport: (file: File) => void;
 }
 
@@ -18,6 +19,7 @@ export function CharacterMenu({
   onLoad,
   onDelete,
   onExport,
+  onExportAll,
   onImport,
 }: Props) {
   const fileInput = useRef<HTMLInputElement>(null);
@@ -61,6 +63,9 @@ export function CharacterMenu({
         <div className="menu-actions">
           <button type="button" className="ghost" onClick={onExport}>
             Export JSON
+          </button>
+          <button type="button" className="ghost" onClick={onExportAll}>
+            Export all
           </button>
           <button type="button" className="ghost" onClick={() => fileInput.current?.click()}>
             Import JSON

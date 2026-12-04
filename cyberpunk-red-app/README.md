@@ -50,6 +50,9 @@ server, no tracking — your sheet lives in your browser's `localStorage`.
   with loose-round carry-over and out-of-ammo feedback.
 - **Role abilities**: all 10 roles have rank data; the six formerly empty roles
   get summaries, rank bands, and rank/threshold roll buttons.
+- **Robustness**: error boundary, unload-safe autosave, quota warning,
+  export-all backup, import validation and duplicate-ID remap.
+- Deploy runbook: [`../DEPLOY.md`](../DEPLOY.md).
 - **Range DVs**: enter a range once; each weapon reads its own DV table and
   autofire uses the `(Autofire)` table when present. Attacks log HIT/MISS.
 - Ammo is filtered to varieties the weapon accepts; removing the last box clears

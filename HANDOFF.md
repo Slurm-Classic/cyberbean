@@ -27,10 +27,11 @@ We planned four work items and completed them in order:
 | 10 | Weapon/cyberware upgrades | **Done, browser-tested 3 Dec** — magazine/attack/SP/SDP/seat/speed modifiers |
 | 11 | Inventory equip toggles + counted ammo | **Done, browser-tested 3 Dec** |
 | 12 | Full role ability data (six empty roles) | **Done, browser-tested 3 Dec** — rank bands + rank/threshold rolls |
+| 13 | Robustness + deploy readiness | **Done 3 Dec** — error boundary, unload save, quota banner, export-all, import guard; no public deploy |
 
 Current verification:
 
-- `npm test` → **51/51 passing**
+- `npm test` → **53/53 passing**
 - `npm run build` → **passes** (TypeScript + Vite)
 - `verify-data.ps1` → **PASS** (1,801 items, 117 tables, 198 install refs)
 - `verify-no-prose.ps1` → **PASS**
@@ -180,15 +181,12 @@ Moto as passive. Rank-band rows highlight the current rank.
 
 ## Recommended next work
 
-1. **Robustness** — error boundary, beforeunload autosave flush, storage quota
-   errors, "export all characters", better import validation.
-2. **Deploy** — `npm run build` then publish `dist/` to GitHub Pages/Netlify/
-   Cloudflare Pages. The repo is currently **private**; make it public first if
-   using GitHub Pages. Keep the RTG disclaimer visible and swap the private
-   CP2077 art first.
-3. **Polish** — vehicle/deck/netrunning mechanics, basic ammo counting option,
+1. **Deploy** — use [`DEPLOY.md`](DEPLOY.md). The repo is private; choose
+   Netlify/Cloudflare for a private deploy, or make it public for GitHub Pages.
+   Replace the private CP2077 art before publishing.
+2. **Polish** — vehicle/deck/netrunning mechanics, basic ammo counting option,
    situational upgrade toggles, and ACPA/spell/cyberpet mechanics.
-4. **Rules follow-up** — decide whether Solo uses the official 1 point/rank or
+3. **Rules follow-up** — decide whether Solo uses the official 1 point/rank or
    the current 2-point house rule; add stat+skill to Fixer/Medtech rolls.
 
 ---

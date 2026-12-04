@@ -38,6 +38,10 @@ This is a two-part project:
 - **Role abilities**: all 10 roles now have structured rank data; Exec, Lawman,
   Media, Netrunner, Nomad, and Rockerboy use curated policy-safe rank bands and
   rank-roll modes.
+- **Robustness**: error boundary, unload/visibility autosave flush, storage
+  quota banner, export-all backup, stricter imports, duplicate-ID remapping.
+- Deployment runbook exists in [`DEPLOY.md`](DEPLOY.md); nothing is published
+  yet and the repo is private.
 - Typed, counted inventory for gear, clothing, ammo, vehicles, drugs, decks,
   programs, and upgrades; legacy `gear[]` saves migrate automatically.
 - **2077-inspired visual theme**: Rajdhani/Orbitron UI faces, game-extracted
