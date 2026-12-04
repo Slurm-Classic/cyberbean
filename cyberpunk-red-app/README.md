@@ -23,10 +23,10 @@ server, no tracking — your sheet lives in your browser's `localStorage`.
   page reference for the rank table.
 - **Per-Role themes**: switching Role repaints the whole interface with that
   Role's accent pair. Solo keeps the original yellow/cyan scheme.
-- **Cyberpunk 2077 visual language**: Rajdhani/Orbitron UI faces, game-extracted
-  tab and Role icons, a game-derived HUD backdrop, clipped panels, caution
-  stripes, and scanlines. See [`ASSETS.md`](ASSETS.md) for provenance and the
-  private-build licensing note.
+- **Cyberpunk 2077 visual language**: Rajdhani/Orbitron UI faces, original
+  game-inspired tab and Role icons, an original neon skyline backdrop, clipped
+  panels, caution stripes, and scanlines. See [`ASSETS.md`](ASSETS.md) for
+  provenance.
 - Catalog browser with type tabs, search and **filter by source book**.
 - **Expansion-aware catalog**: 58 tracked sources, grouped filters, and
   `EXPANSION` / `COMPILATION` / `BONUS` / `FREE DLC` labels; 2077-era items are
@@ -138,7 +138,7 @@ charts, critical injuries) are the exception the policy allows.
 ```
 src/
 ├─ assets/
-│  ├─ cp2077/               tab icons + shape glyphs from the local game install
+│  ├─ ui/                   original tab/role icons + neon backdrop
 │  └─ fonts/                Rajdhani + Orbitron (SIL OFL)
 ├─ App.tsx                 tab shell, state, roll dispatch
 ├─ types.ts                Character, CatalogItem, derived types

@@ -78,10 +78,9 @@ are separate and not mixed into the 2045 default.
 - **2077 visual theme**: extracted tab icons and shape glyphs from the local
   game install, Rajdhani/Orbitron fonts, clipped panels, caution stripes,
   scanlines, HUD-style headings.
-- **Role icons + backdrop**: 10 role icons mapped from the game icon atlas and
-  a cropped game HUD texture as a subtle page backdrop.
-  See `cyberpunk-red-app/ASSETS.md`; the game art is **private-build only**
-  and must be replaced before public distribution.
+- **Role icons + backdrop**: 10 original Role glyphs and an original neon
+  skyline SVG backdrop. No game art is bundled.
+  See `cyberpunk-red-app/ASSETS.md`.
 - Typed, counted inventory for gear/clothing/ammo/upgrades/vehicles/drugs/
   cyberdecks/programs; legacy `gear: string[]` is migrated on load.
 - Gear metadata for every catalog type.
@@ -183,7 +182,7 @@ Moto as passive. Rank-band rows highlight the current rank.
 
 1. **Deploy** — use [`DEPLOY.md`](DEPLOY.md). The repo is private; choose
    Netlify/Cloudflare for a private deploy, or make it public for GitHub Pages.
-   Replace the private CP2077 art before publishing.
+   The artwork is now original SVG, so it is safe to publish.
 2. **Polish** — vehicle/deck/netrunning mechanics, basic ammo counting option,
    situational upgrade toggles, and ACPA/spell/cyberpet mechanics.
 3. **Rules follow-up** — decide whether Solo uses the official 1 point/rank or

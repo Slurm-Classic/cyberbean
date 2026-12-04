@@ -41,7 +41,7 @@
   --panel-2: #121722;
   --line: #263040;
   --text: #eaf4f2;
-  --muted: #8b9aa3;
+  --muted: #aab8c0;
 
   /* Semantic colors. These never change with the Role. */
   --success: #00ff9c;
@@ -87,7 +87,7 @@ body {
       transparent 1px,
       transparent 80px
     ),
-    url("./assets/cp2077/night-city-backdrop.jpg") center / cover fixed no-repeat,
+    url("./assets/ui/night-city-backdrop.svg") center / cover fixed no-repeat,
     var(--bg);
   color: var(--text);
   font-family: var(--font-ui);
@@ -405,28 +405,28 @@ textarea:focus,
 }
 
 .tab-icon-sheet {
-  mask-image: url("./assets/cp2077/tab-sheet.png");
-  -webkit-mask-image: url("./assets/cp2077/tab-sheet.png");
+  mask-image: url("./assets/ui/tab-sheet.svg");
+  -webkit-mask-image: url("./assets/ui/tab-sheet.svg");
 }
 
 .tab-icon-skills {
-  mask-image: url("./assets/cp2077/tab-skills.png");
-  -webkit-mask-image: url("./assets/cp2077/tab-skills.png");
+  mask-image: url("./assets/ui/tab-skills.svg");
+  -webkit-mask-image: url("./assets/ui/tab-skills.svg");
 }
 
 .tab-icon-gear {
-  mask-image: url("./assets/cp2077/tab-gear.png");
-  -webkit-mask-image: url("./assets/cp2077/tab-gear.png");
+  mask-image: url("./assets/ui/tab-gear.svg");
+  -webkit-mask-image: url("./assets/ui/tab-gear.svg");
 }
 
 .tab-icon-combat {
-  mask-image: url("./assets/cp2077/tab-combat.png");
-  -webkit-mask-image: url("./assets/cp2077/tab-combat.png");
+  mask-image: url("./assets/ui/tab-combat.svg");
+  -webkit-mask-image: url("./assets/ui/tab-combat.svg");
 }
 
 .tab-icon-dice {
-  mask-image: url("./assets/cp2077/tab-dice.png");
-  -webkit-mask-image: url("./assets/cp2077/tab-dice.png");
+  mask-image: url("./assets/ui/tab-dice.svg");
+  -webkit-mask-image: url("./assets/ui/tab-dice.svg");
 }
 
 /* ---------- layout ---------- */
@@ -1089,7 +1089,7 @@ button.add:hover {
   flex: 0 0 6px;
   width: 6px;
   height: 9px;
-  background: url("./assets/cp2077/shape-triangle.png") center / contain no-repeat;
+  background: var(--accent-2); clip-path: polygon(0 0, 100% 50%, 0 100%);
   opacity: 0.6;
 }
 
@@ -1517,7 +1517,7 @@ textarea {
   margin-top: 16px;
 }
 
-/* ---------- CP2077 visual language ---------- */
+/* ---------- neon HUD visual language ---------- */
 .stat-value,
 .derived-value,
 .skill-total,
@@ -1657,6 +1657,73 @@ button:focus-visible::after {
 .save-dot {
   font-family: var(--font-mono);
   letter-spacing: 0.1em;
+}
+
+/* ---------- readability ---------- */
+.small {
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.stat-label {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: #b9c7cd;
+}
+
+.derived-label {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: #c9d6db;
+}
+
+.derived-value {
+  font-size: 22px;
+}
+
+.stat-value {
+  font-size: 20px;
+}
+
+.wound-state {
+  font-size: 12px;
+}
+
+.field {
+  font-size: 11px;
+}
+
+.panel h3 {
+  font-size: 12px;
+}
+
+.equip-list li {
+  font-size: 14px;
+}
+
+.rank-bands li {
+  font-size: 13px;
+}
+
+.src {
+  font-size: 10px;
+}
+
+.source-category,
+.source-era {
+  font-size: 9px;
+}
+
+.tabs button {
+  font-size: 13px;
+}
+
+.brand-sub {
+  font-size: 10px;
+}
+
+.footer {
+  font-size: 12px;
 }
 
 /* ---------- responsive ---------- */

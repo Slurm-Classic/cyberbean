@@ -40,10 +40,8 @@ Copy-Item ..\cyberpunk-red-data\data\cpr\book-codes.json .\public\data\book-code
 
 ## Before any public deploy
 
-1. **Replace the private Cyberpunk 2077 art.** The tab icons, role icons, shape
-   glyph, and HUD backdrop are extracted game assets (© CD Projekt Red) and are
-   documented as private-build only in `cyberpunk-red-app/ASSETS.md`. Swap in
-   original SVG/PNG art.
+1. All UI artwork is original SVG (see `cyberpunk-red-app/ASSETS.md`); no
+   Cyberpunk 2077/CDPR assets are bundled.
 2. Keep the RTG Homebrew Content Policy disclaimer visible in the footer.
 3. Do not charge money, add paywalls, or sell access.
 4. Re-run `verify-no-prose.ps1` and `verify-data.ps1` before copying data.
@@ -55,7 +53,7 @@ Copy-Item ..\cyberpunk-red-data\data\cpr\book-codes.json .\public\data\book-code
 - [ ] `npm run build` passes
 - [ ] `verify-data.ps1` PASS
 - [ ] `verify-no-prose.ps1` PASS
-- [ ] CP2077 art replaced or build kept private
+- [ ] Original SVG art confirmed; no extracted game assets
 - [ ] RTG disclaimer visible
 - [ ] Spot-check local storage save/load and JSON export/import
 - [ ] Publish `dist/`, not the repo root
