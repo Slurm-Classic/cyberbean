@@ -885,6 +885,51 @@ button.add:hover {
   border: 1px dashed var(--line);
 }
 
+.source-category {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 2px 5px;
+  line-height: 1.2;
+  border: 1px solid currentColor;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.source-category.expansion {
+  color: var(--accent-3);
+}
+
+.source-category.compilation {
+  color: #b388ff;
+}
+
+.source-category.bonus {
+  color: var(--success);
+}
+
+.source-category.dlc {
+  color: var(--accent-2);
+}
+
+.source-category.accessory {
+  color: var(--muted);
+}
+
+.source-era {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 2px 5px;
+  border: 1px solid var(--danger);
+  color: var(--danger);
+}
+
 /* ---------- catalog ---------- */
 .type-tabs {
   display: flex;

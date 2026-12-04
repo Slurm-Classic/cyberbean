@@ -18,7 +18,9 @@ This is a two-part project:
 **Working**
 
 - Production build passes (`npm run build`), TypeScript clean, 32 rules tests pass.
-- 1,609 catalog entries from the core book and 30+ expansions / DLC.
+- 1,801 catalog entries from the core book and 30+ expansions / DLC.
+- 58 tracked sources with expansion / compilation / bonus / free DLC labels,
+  grouped filters, and a 2077-era flag; 1,685 items are source-tagged.
 - Character sheet: stats, derived HP / Seriously Wounded / Death Save,
   permanent Humanity, current EMP, 147 skills with rolls, role rank + themes,
   gear browser with source-book badges, weapons/armor/cyberware/gear lists,

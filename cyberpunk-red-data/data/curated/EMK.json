@@ -1,0 +1,31 @@
+{
+  "pack": "EMK",
+  "title": "Cyberpunk: Edgerunners Mission Kit",
+  "kind": "curated-candidate",
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-03",
+  "source": {
+    "code": "EMK",
+    "title": "Cyberpunk: Edgerunners Mission Kit",
+    "sourceType": "boxed-set",
+    "era": "2077",
+    "publisher": "R. Talsorian Games",
+    "official": true,
+    "urls": [
+      "https://rtalsoriangames.com/cyberpunk-edgerunners-mission-kit/"
+    ]
+  },
+  "coverage": {
+    "expected": null,
+    "included": 0,
+    "fullStats": 0,
+    "partial": 0,
+    "missing": [
+      "all core EMK item stat blocks",
+      "2077-era weapons/cyberware not covered by CWE"
+    ],
+    "notes": "The core kit is paid and its item data is not publicly cataloged. Only the free Cyberware Enhancements DLC is included (see CWE.json)."
+  },
+  "items": [],
+  "notes": "Metadata-only source record. Kept separate from 2045 content. Do not merge into 2045 catalogs."
+}

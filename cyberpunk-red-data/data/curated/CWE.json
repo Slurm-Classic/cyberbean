@@ -1,0 +1,227 @@
+{
+  "pack": "CWE",
+  "title": "Cyberpunk: Edgerunners - Cyberware Enhancements",
+  "kind": "curated-candidate",
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-03",
+  "source": {
+    "code": "CWE",
+    "title": "Cyberpunk: Edgerunners - Cyberware Enhancements",
+    "sourceType": "bonus",
+    "era": "2077",
+    "publisher": "R. Talsorian Games",
+    "official": true,
+    "urls": [
+      "https://rtalsoriangames.com/wp-content/uploads/2024/08/RTG-CX-CyberwareEnhancements.pdf",
+      "https://rtalsoriangames.com/cyberpunk-edgerunners-mission-kit/"
+    ]
+  },
+  "coverage": {
+    "expected": 9,
+    "included": 9,
+    "fullStats": 9,
+    "partial": 0,
+    "missing": []
+  },
+  "items": [
+    {
+      "name": "Hydraulic Ram",
+      "type": "cyberwareEnhancement",
+      "subtype": "Gorilla Arms",
+      "sourceCode": "CWE",
+      "page": 2,
+      "price": {
+        "amount": 1000,
+        "currency": "eb",
+        "unit": "each",
+        "category": "Very Expensive"
+      },
+      "stats": {
+        "hostCyberware": "Gorilla Arms",
+        "effect": "Gorilla Arm damage against cover gains +3d6.",
+        "installTime": "1 hour",
+        "skillCheck": false
+      },
+      "confidence": "high",
+      "sourceUrl": "https://rtalsoriangames.com/wp-content/uploads/2024/08/RTG-CX-CyberwareEnhancements.pdf",
+      "notes": "2077 era. One Enhancement per piece of cyberware; installed/uninstalled by a Tech, no Skill Check."
+    },
+    {
+      "name": "Pneumatic Actuation",
+      "type": "cyberwareEnhancement",
+      "subtype": "Gorilla Arms",
+      "sourceCode": "CWE",
+      "page": 2,
+      "price": {
+        "amount": 1000,
+        "currency": "eb",
+        "unit": "each",
+        "category": "Very Expensive"
+      },
+      "stats": {
+        "hostCyberware": "Gorilla Arms",
+        "effect": "When the Gorilla Arm causes a Critical Injury, its Bonus Damage is increased by 5.",
+        "installTime": "1 hour",
+        "skillCheck": false
+      },
+      "confidence": "high",
+      "sourceUrl": "https://rtalsoriangames.com/wp-content/uploads/2024/08/RTG-CX-CyberwareEnhancements.pdf",
+      "notes": "2077 era. One Enhancement per piece of cyberware; installed/uninstalled by a Tech, no Skill Check."
+    },
+    {
+      "name": "Tungsten Reinforcement",
+      "type": "cyberwareEnhancement",
+      "subtype": "Gorilla Arms",
+      "sourceCode": "CWE",
+      "page": 2,
+      "price": {
+        "amount": 500,
+        "currency": "eb",
+        "unit": "each",
+        "category": "Expensive"
+      },
+      "stats": {
+        "hostCyberware": "Gorilla Arms",
+        "effect": "Gorilla Arm gains two modes: Excellent Quality Heavy Melee (ROF2, 3d6) or Excellent Quality Very Heavy Melee (ROF1, 4d6).",
+        "installTime": "1 hour",
+        "skillCheck": false
+      },
+      "confidence": "high",
+      "sourceUrl": "https://rtalsoriangames.com/wp-content/uploads/2024/08/RTG-CX-CyberwareEnhancements.pdf",
+      "notes": "2077 era. One Enhancement per piece of cyberware; installed/uninstalled by a Tech, no Skill Check."
+    },
+    {
+      "name": "Double-Edged",
+      "type": "cyberwareEnhancement",
+      "subtype": "Mantis Blades",
+      "sourceCode": "CWE",
+      "page": 3,
+      "price": {
+        "amount": 1000,
+        "currency": "eb",
+        "unit": "each",
+        "category": "Very Expensive"
+      },
+      "stats": {
+        "hostCyberware": "Mantis Blades",
+        "effect": "On a Critical Injury, roll twice on the table and choose the result.",
+        "installTime": "1 hour",
+        "skillCheck": false
+      },
+      "confidence": "high",
+      "sourceUrl": "https://rtalsoriangames.com/wp-content/uploads/2024/08/RTG-CX-CyberwareEnhancements.pdf",
+      "notes": "2077 era. One Enhancement per piece of cyberware; installed/uninstalled by a Tech, no Skill Check."
+    },
+    {
+      "name": "Monomolecular Edge",
+      "type": "cyberwareEnhancement",
+      "subtype": "Mantis Blades",
+      "sourceCode": "CWE",
+      "page": 3,
+      "price": {
+        "amount": 1000,
+        "currency": "eb",
+        "unit": "each",
+        "category": "Very Expensive"
+      },
+      "stats": {
+        "hostCyberware": "Mantis Blades",
+        "effect": "Damage ignores armor entirely if SP is lower than 7 before halving; SP7+ interacts normally.",
+        "installTime": "1 hour",
+        "skillCheck": false
+      },
+      "confidence": "high",
+      "sourceUrl": "https://rtalsoriangames.com/wp-content/uploads/2024/08/RTG-CX-CyberwareEnhancements.pdf",
+      "notes": "2077 era. One Enhancement per piece of cyberware; installed/uninstalled by a Tech, no Skill Check."
+    },
+    {
+      "name": "Streamlined",
+      "type": "cyberwareEnhancement",
+      "subtype": "Mantis Blades",
+      "sourceCode": "CWE",
+      "page": 3,
+      "price": {
+        "amount": 1000,
+        "currency": "eb",
+        "unit": "each",
+        "category": "Very Expensive"
+      },
+      "stats": {
+        "hostCyberware": "Mantis Blades",
+        "effect": "While using Speedware and spending at least 1 Luck on an attack, +1 to the Check.",
+        "installTime": "1 hour",
+        "skillCheck": false
+      },
+      "confidence": "high",
+      "sourceUrl": "https://rtalsoriangames.com/wp-content/uploads/2024/08/RTG-CX-CyberwareEnhancements.pdf",
+      "notes": "2077 era. One Enhancement per piece of cyberware; installed/uninstalled by a Tech, no Skill Check."
+    },
+    {
+      "name": "Barbed Line",
+      "type": "cyberwareEnhancement",
+      "subtype": "Monowire",
+      "sourceCode": "CWE",
+      "page": 3,
+      "price": {
+        "amount": 1000,
+        "currency": "eb",
+        "unit": "each",
+        "category": "Very Expensive"
+      },
+      "stats": {
+        "hostCyberware": "Monowire",
+        "effect": "On a Critical Injury, roll three times on the table and choose the result.",
+        "installTime": "1 hour",
+        "skillCheck": false
+      },
+      "confidence": "high",
+      "sourceUrl": "https://rtalsoriangames.com/wp-content/uploads/2024/08/RTG-CX-CyberwareEnhancements.pdf",
+      "notes": "2077 era. One Enhancement per piece of cyberware; installed/uninstalled by a Tech, no Skill Check."
+    },
+    {
+      "name": "Electroshock",
+      "type": "cyberwareEnhancement",
+      "subtype": "Monowire",
+      "sourceCode": "CWE",
+      "page": 3,
+      "price": {
+        "amount": 500,
+        "currency": "eb",
+        "unit": "each",
+        "category": "Expensive"
+      },
+      "stats": {
+        "hostCyberware": "Monowire",
+        "effect": "If damage would reduce a target below 1 HP, leave them Unconscious at 1 HP instead.",
+        "installTime": "1 hour",
+        "skillCheck": false
+      },
+      "confidence": "high",
+      "sourceUrl": "https://rtalsoriangames.com/wp-content/uploads/2024/08/RTG-CX-CyberwareEnhancements.pdf",
+      "notes": "2077 era. One Enhancement per piece of cyberware; installed/uninstalled by a Tech, no Skill Check."
+    },
+    {
+      "name": "Thermal-Bladed",
+      "type": "cyberwareEnhancement",
+      "subtype": "Monowire",
+      "sourceCode": "CWE",
+      "page": 3,
+      "price": {
+        "amount": 1000,
+        "currency": "eb",
+        "unit": "each",
+        "category": "Very Expensive"
+      },
+      "stats": {
+        "hostCyberware": "Monowire",
+        "effect": "When the weapon ablates armor, it ablates 1 additional SP.",
+        "installTime": "1 hour",
+        "skillCheck": false
+      },
+      "confidence": "high",
+      "sourceUrl": "https://rtalsoriangames.com/wp-content/uploads/2024/08/RTG-CX-CyberwareEnhancements.pdf",
+      "notes": "2077 era. One Enhancement per piece of cyberware; installed/uninstalled by a Tech, no Skill Check."
+    }
+  ],
+  "notes": "2077-era pack. Deliberately separate from the 2045 packs. Host cyberware must already be installed or scheduled for installation."
+}

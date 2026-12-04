@@ -1,0 +1,617 @@
+{
+  "pack": "YNB",
+  "title": "Your New Best Friend",
+  "kind": "curated-candidate",
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-03",
+  "source": {
+    "code": "YNB",
+    "title": "Your New Best Friend",
+    "sourceType": "dlc",
+    "era": "2045",
+    "publisher": "R. Talsorian Games",
+    "official": true,
+    "urls": [
+      "https://rtalsoriangames.com/wp-content/uploads/2024/10/RTG-CPR-DLC-YourNewBestFriendv1.1.pdf",
+      "https://rtalsoriangames.com/2024/10/10/cyberpunk-red-alert-halloween-2024-dlc-your-new-best-friend/"
+    ]
+  },
+  "coverage": {
+    "expected": 8,
+    "included": 8,
+    "fullStats": 8,
+    "partial": 0,
+    "missing": []
+  },
+  "items": [
+    {
+      "name": "Datarabbit",
+      "type": "cyberpet",
+      "subtype": "Biotechnica Cyberpet",
+      "sourceCode": "YNB",
+      "page": 4,
+      "price": {
+        "amount": 1000,
+        "currency": "eb",
+        "unit": "each",
+        "category": "Very Expensive",
+        "note": "Required Lifestyle: Generic Prepak"
+      },
+      "stats": {
+        "level": "Mook",
+        "hp": 10,
+        "seriouslyWounded": 5,
+        "deathSave": 5,
+        "armor": {
+          "head": 11,
+          "body": 11
+        },
+        "attributes": {
+          "INT": 2,
+          "REF": 8,
+          "DEX": 8,
+          "TECH": 2,
+          "COOL": 2,
+          "WILL": 2,
+          "MOVE": 10,
+          "BODY": 3,
+          "EMP": 2
+        },
+        "cyberwareSlots": 2,
+        "attacks": [
+          {
+            "name": "Teeth",
+            "combatNumber": 8,
+            "rof": 2,
+            "damage": "2d6"
+          },
+          {
+            "name": "Brawling Attack",
+            "combatNumber": 8,
+            "rof": 2,
+            "damage": "1d6"
+          }
+        ],
+        "skills": {
+          "Athletics": 10,
+          "Endurance": 8,
+          "Evasion": 12,
+          "Human Perception": 8,
+          "Perception": 10,
+          "Stealth": 10,
+          "Wilderness Survival": 10
+        },
+        "abilities": [
+          "EMP-protected eye storage locker for memory chips; can be released to hide data and tracked later."
+        ],
+        "cyberware": [
+          "TUp (Independent Mounting) Homing Tracer Cyberfinger",
+          "TUp (+1 Option Slot) Cybereye w/ Chipware Compartment & Hardened Cybereye Casing",
+          "Subdermal Armor"
+        ]
+      },
+      "confidence": "high",
+      "sourceUrl": "https://rtalsoriangames.com/wp-content/uploads/2024/10/RTG-CPR-DLC-YourNewBestFriendv1.1.pdf",
+      "notes": "Required Lifestyle: Generic Prepak. Cyberware Slots: 2."
+    },
+    {
+      "name": "Forever Turtle",
+      "type": "cyberpet",
+      "subtype": "Biotechnica Cyberpet",
+      "sourceCode": "YNB",
+      "page": 5,
+      "price": {
+        "amount": 2000,
+        "currency": "eb",
+        "unit": "each",
+        "category": "Very Expensive",
+        "note": "Required Lifestyle: Good Prepak"
+      },
+      "stats": {
+        "level": "Hardened Mook",
+        "hp": 15,
+        "seriouslyWounded": 7,
+        "deathSave": 2,
+        "armor": {
+          "head": "11 (Hardened Shell)",
+          "body": "11 (Hardened Shell)"
+        },
+        "attributes": {
+          "INT": 2,
+          "REF": 2,
+          "DEX": 3,
+          "TECH": 2,
+          "COOL": 3,
+          "WILL": 4,
+          "MOVE": 3,
+          "BODY": 2,
+          "EMP": 2
+        },
+        "cyberwareSlots": 2,
+        "attacks": [
+          {
+            "name": "Combat Jaw",
+            "combatNumber": 8,
+            "rof": 1,
+            "damage": "4d6"
+          },
+          {
+            "name": "Brawling Attack",
+            "combatNumber": 5,
+            "rof": 2,
+            "damage": "1d6"
+          }
+        ],
+        "skills": {
+          "Athletics": 5,
+          "Brawling": 5,
+          "Evasion": 12,
+          "Human Perception": 8,
+          "Melee Weapon": 8,
+          "Perception": 10,
+          "Stealth": 10,
+          "Wilderness Survival": 10
+        },
+        "abilities": [
+          "Protection: can retract head/limbs; Hardened Shell then covers the head and prevents Aimed Shots."
+        ],
+        "cyberware": [
+          "Combat Jaw",
+          "Hardened Shell (Subdermal Armor)",
+          "Trauma Response Nanomatrix"
+        ]
+      },
+      "confidence": "high",
+      "sourceUrl": "https://rtalsoriangames.com/wp-content/uploads/2024/10/RTG-CPR-DLC-YourNewBestFriendv1.1.pdf",
+      "notes": "Required Lifestyle: Good Prepak. Cyberware Slots: 2."
+    },
+    {
+      "name": "Neon Newt",
+      "type": "cyberpet",
+      "subtype": "Biotechnica Cyberpet",
+      "sourceCode": "YNB",
+      "page": 6,
+      "price": {
+        "amount": 2000,
+        "currency": "eb",
+        "unit": "each",
+        "category": "Very Expensive",
+        "note": "Required Lifestyle: Good Prepak"
+      },
+      "stats": {
+        "level": "Hardened Mook",
+        "hp": 20,
+        "seriouslyWounded": 10,
+        "deathSave": 3,
+        "armor": {
+          "head": null,
+          "body": null
+        },
+        "attributes": {
+          "INT": 1,
+          "REF": 4,
+          "DEX": 5,
+          "TECH": 2,
+          "COOL": 3,
+          "WILL": 2,
+          "MOVE": 5,
+          "BODY": 2,
+          "EMP": 2
+        },
+        "cyberwareSlots": 1,
+        "attacks": [
+          {
+            "name": "Flamebreath",
+            "combatNumber": 8,
+            "rof": 2,
+            "damage": "1d6"
+          },
+          {
+            "name": "Acid Secretion",
+            "combatNumber": 5,
+            "rof": 2,
+            "damage": "0 (armor ablation)"
+          }
+        ],
+        "skills": {
+          "Athletics": 5,
+          "Brawling": 5,
+          "Contortionist": 12,
+          "Evasion": 12,
+          "Human Perception": 4,
+          "Heavy Weapons": 8,
+          "Melee Weapon": 7,
+          "Perception": 12,
+          "Stealth": 10,
+          "Wilderness Survival": 10
+        },
+        "abilities": [
+          "Acid Secretion: successful Brawling attack lowers all worn armor SP by 1; no HP damage.",
+          "Flamebreath: acts as a flamethrower; cannot be used on consecutive Turns."
+        ],
+        "cyberware": []
+      },
+      "confidence": "high",
+      "sourceUrl": "https://rtalsoriangames.com/wp-content/uploads/2024/10/RTG-CPR-DLC-YourNewBestFriendv1.1.pdf",
+      "notes": "Required Lifestyle: Good Prepak. Cyberware Slots: 1."
+    },
+    {
+      "name": "Obsidian Ocelot",
+      "type": "cyberpet",
+      "subtype": "Biotechnica Cyberpet",
+      "sourceCode": "YNB",
+      "page": 7,
+      "price": {
+        "amount": 4000,
+        "currency": "eb",
+        "unit": "each",
+        "category": "Luxury",
+        "note": "Required Lifestyle: Fresh Food"
+      },
+      "stats": {
+        "level": "Hardened Lieutenant",
+        "hp": 40,
+        "seriouslyWounded": 20,
+        "deathSave": 5,
+        "armor": {
+          "head": 12,
+          "body": 12
+        },
+        "attributes": {
+          "INT": 3,
+          "REF": 9,
+          "DEX": 8,
+          "TECH": 2,
+          "COOL": 2,
+          "WILL": 4,
+          "MOVE": 8,
+          "BODY": 5,
+          "EMP": 2
+        },
+        "cyberwareSlots": 3,
+        "attacks": [
+          {
+            "name": "Combat Jaw",
+            "combatNumber": 15,
+            "rof": 1,
+            "damage": "4d6"
+          },
+          {
+            "name": "Cat Claws",
+            "combatNumber": 15,
+            "rof": 2,
+            "damage": "3d6"
+          }
+        ],
+        "skills": {
+          "Athletics": 16,
+          "Brawling": 13,
+          "Endurance": 8,
+          "Evasion": 15,
+          "Human Perception": 8,
+          "Melee Weapon": 15,
+          "Perception": 12,
+          "Stealth": 15,
+          "Tactics": 12,
+          "Tracking": 13,
+          "Wilderness Survival": 10
+        },
+        "abilities": [
+          "Combat Awareness at Rank 5 (despite not being a Solo)."
+        ],
+        "cyberware": [
+          "Combat Jaw",
+          "TUp (Animal Compatibility) FBC Chameleon Coating",
+          "TUp (+1 SP) Subdermal Armor"
+        ]
+      },
+      "confidence": "high",
+      "sourceUrl": "https://rtalsoriangames.com/wp-content/uploads/2024/10/RTG-CPR-DLC-YourNewBestFriendv1.1.pdf",
+      "notes": "Required Lifestyle: Fresh Food. Cyberware Slots: 3."
+    },
+    {
+      "name": "Cyberbear",
+      "type": "cyberpet",
+      "subtype": "Biotechnica Cyberpet",
+      "sourceCode": "YNB",
+      "page": 8,
+      "price": {
+        "amount": 20000,
+        "currency": "eb",
+        "unit": "each",
+        "category": "Super Luxury",
+        "note": "Required Lifestyle: Fresh Food x2"
+      },
+      "stats": {
+        "level": "Mini-Boss",
+        "hp": 55,
+        "seriouslyWounded": 28,
+        "deathSave": 10,
+        "armor": {
+          "head": 13,
+          "body": 13
+        },
+        "attributes": {
+          "INT": 3,
+          "REF": 8,
+          "DEX": 8,
+          "TECH": 6,
+          "COOL": 5,
+          "WILL": 8,
+          "MOVE": 6,
+          "BODY": 10,
+          "EMP": 5
+        },
+        "cyberwareSlots": 3,
+        "attacks": [
+          {
+            "name": "Bear Claw",
+            "combatNumber": 16,
+            "rof": 2,
+            "damage": "3d6"
+          },
+          {
+            "name": "Combat Jaw",
+            "combatNumber": 16,
+            "rof": 1,
+            "damage": "4d6"
+          }
+        ],
+        "skills": {
+          "Athletics": 14,
+          "Brawling": 16,
+          "Concentration": 10,
+          "Evasion": 10,
+          "Human Perception": 7,
+          "Martial Arts (Cyberbear)": 10,
+          "Melee Weapon": 16,
+          "Perception": 11,
+          "Persuasion": 7,
+          "Resist Torture/Drugs": 15,
+          "Stealth": 10,
+          "Wilderness Survival": 14
+        },
+        "abilities": [
+          "Innate Cyberbear martial art: Recovery (DV13; Get Up without an Action) and Cyberbear Three-Arm Strike (DV15; grapple/end grapple, extra attack, random Body Critical Injury, or -4 armor SP; failure deals 5 direct HP damage)."
+        ],
+        "cyberware": [
+          "Combat Jaw",
+          "Grafted Muscle & Bone Lace",
+          "Neural Link w/ Chipware Socket & Pain Editor",
+          "TUp (+2 SP, Requires BODY 10) Subdermal Armor"
+        ]
+      },
+      "confidence": "high",
+      "sourceUrl": "https://rtalsoriangames.com/wp-content/uploads/2024/10/RTG-CPR-DLC-YourNewBestFriendv1.1.pdf",
+      "notes": "Required Lifestyle: Fresh Food x2. Cyberware Slots: 3."
+    },
+    {
+      "name": "Cyberboa",
+      "type": "cyberpet",
+      "subtype": "Biotechnica Cyberpet",
+      "sourceCode": "YNB",
+      "page": 9,
+      "price": {
+        "amount": 4000,
+        "currency": "eb",
+        "unit": "each",
+        "category": "Luxury",
+        "note": "Required Lifestyle: Fresh Food"
+      },
+      "stats": {
+        "level": "Hardened Lieutenant",
+        "hp": 40,
+        "seriouslyWounded": 20,
+        "deathSave": 7,
+        "armor": {
+          "head": 12,
+          "body": 12
+        },
+        "attributes": {
+          "INT": 3,
+          "REF": 5,
+          "DEX": 9,
+          "TECH": 3,
+          "COOL": 4,
+          "WILL": 4,
+          "MOVE": 4,
+          "BODY": 7,
+          "EMP": 1
+        },
+        "cyberwareSlots": 3,
+        "attacks": [
+          {
+            "name": "TUp (Airhypo) Vampyres",
+            "combatNumber": 15,
+            "rof": 2,
+            "damage": "1d6"
+          },
+          {
+            "name": "Brawling Attack",
+            "combatNumber": 16,
+            "rof": 2,
+            "damage": "3d6"
+          }
+        ],
+        "skills": {
+          "Athletics": 11,
+          "Brawling": 16,
+          "Contortionist": 11,
+          "Endurance": 8,
+          "Evasion": 14,
+          "Human Perception": 4,
+          "Melee Weapon": 15,
+          "Perception": 10,
+          "Stealth": 13,
+          "Tracking": 10,
+          "Wilderness Survival": 12
+        },
+        "abilities": [
+          "Airhypo Vampyres: on a successful Vampyres attack (even with no damage) inject one dose; mouth compartment holds up to 5 doses of one Biotoxin, Poison, or Streetdrug."
+        ],
+        "cyberware": [
+          "TUp (Third Eye Mounted) Flashbulb",
+          "Neural Link w/ Chipware Socket & Pain Editor",
+          "TUp (+1 SP) Subdermal Armor",
+          "TUp (Airhypo) Vampyres"
+        ]
+      },
+      "confidence": "high",
+      "sourceUrl": "https://rtalsoriangames.com/wp-content/uploads/2024/10/RTG-CPR-DLC-YourNewBestFriendv1.1.pdf",
+      "notes": "Required Lifestyle: Fresh Food. Cyberware Slots: 3."
+    },
+    {
+      "name": "Cyberrat",
+      "type": "cyberpet",
+      "subtype": "Biotechnica Cyberpet",
+      "sourceCode": "YNB",
+      "page": 10,
+      "price": {
+        "amount": 1000,
+        "currency": "eb",
+        "unit": "each",
+        "category": "Very Expensive",
+        "note": "Required Lifestyle: Generic Prepak"
+      },
+      "stats": {
+        "level": "Mook",
+        "hp": 10,
+        "seriouslyWounded": 5,
+        "deathSave": 5,
+        "armor": {
+          "head": 7,
+          "body": 7
+        },
+        "attributes": {
+          "INT": 3,
+          "REF": 6,
+          "DEX": 8,
+          "TECH": 3,
+          "COOL": 2,
+          "WILL": 4,
+          "MOVE": 9,
+          "BODY": 3,
+          "EMP": 2
+        },
+        "cyberwareSlots": 2,
+        "attacks": [
+          {
+            "name": "Venom Fangs/Claws",
+            "combatNumber": 12,
+            "rof": 2,
+            "damage": "1d6"
+          },
+          {
+            "name": "Brawling Attack",
+            "combatNumber": 5,
+            "rof": 2,
+            "damage": "1d6"
+          }
+        ],
+        "skills": {
+          "Athletics": 10,
+          "Brawling": 5,
+          "Concentration": 8,
+          "Endurance": 6,
+          "Evasion": 12,
+          "Human Perception": 8,
+          "Melee Weapon": 12,
+          "Perception": 10,
+          "Stealth": 15,
+          "Wilderness Survival": 10
+        },
+        "abilities": [
+          "Venom Fangs/Claws: on a successful attack (even with no damage), target must beat DV13 Resist Torture/Drugs or take 1d6 direct HP damage."
+        ],
+        "cyberware": [
+          "Cyberaudio w/ Audio Recorder",
+          "Cybereye w/ MicroVideo",
+          "Neural Link w/ Chipware Socket & Memory Chip",
+          "Skinweave"
+        ]
+      },
+      "confidence": "high",
+      "sourceUrl": "https://rtalsoriangames.com/wp-content/uploads/2024/10/RTG-CPR-DLC-YourNewBestFriendv1.1.pdf",
+      "notes": "Required Lifestyle: Generic Prepak. Cyberware Slots: 2."
+    },
+    {
+      "name": "Cyberwolf",
+      "type": "cyberpet",
+      "subtype": "Biotechnica Cyberpet",
+      "sourceCode": "YNB",
+      "page": 11,
+      "price": {
+        "amount": 4000,
+        "currency": "eb",
+        "unit": "each",
+        "category": "Luxury",
+        "note": "Required Lifestyle: Good Prepak"
+      },
+      "stats": {
+        "level": "Hardened Lieutenant",
+        "hp": 40,
+        "seriouslyWounded": 20,
+        "deathSave": 5,
+        "armor": {
+          "head": 11,
+          "body": 11,
+          "note": "Includes free custom-fitted Light Armorjack."
+        },
+        "attributes": {
+          "INT": 3,
+          "REF": 7,
+          "DEX": 8,
+          "TECH": 2,
+          "COOL": 2,
+          "WILL": 4,
+          "MOVE": 7,
+          "BODY": 5,
+          "EMP": 2
+        },
+        "cyberwareSlots": 3,
+        "attacks": [
+          {
+            "name": "TUp (Grapple Damage Bonus) Combat Jaw",
+            "combatNumber": 12,
+            "rof": 1,
+            "damage": "4d6"
+          },
+          {
+            "name": "Claws",
+            "combatNumber": 12,
+            "rof": 2,
+            "damage": "2d6"
+          }
+        ],
+        "skills": {
+          "Athletics": 13,
+          "Brawling": 14,
+          "Concentration": 6,
+          "Endurance": 8,
+          "Evasion": 13,
+          "Human Perception": 8,
+          "Melee Weapon": 12,
+          "Perception": 10,
+          "Stealth": 10,
+          "Tactics": 14,
+          "Tracking": 16,
+          "Wilderness Survival": 12
+        },
+        "abilities": [
+          "Combat Awareness at Rank 3 while within 20 m/yds of another Cyberwolf in its pack.",
+          "Combat Jaw deals +1d6 damage vs a target the Cyberwolf is grappling."
+        ],
+        "cyberware": [
+          "TUp (+1d6 damage vs grappled target) Combat Jaw",
+          "Cyberaudio Suite w/ Internal Agent",
+          "Cybereye w/ Chyron & Targeting Scope",
+          "Light Armorjack"
+        ]
+      },
+      "confidence": "high",
+      "sourceUrl": "https://rtalsoriangames.com/wp-content/uploads/2024/10/RTG-CPR-DLC-YourNewBestFriendv1.1.pdf",
+      "notes": "Required Lifestyle: Good Prepak. Cyberware Slots: 3."
+    }
+  ],
+  "notes": "Extracted from the official free v1.1 PDF. Includes the 8 cyberpets only; the 7 reprinted cyberware items on p.12 are not duplicated here."
+}

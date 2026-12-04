@@ -1,0 +1,1482 @@
+{
+  "pack": "ELM",
+  "title": "Elflines Online: Magic Returns",
+  "kind": "curated-candidate",
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-03",
+  "source": {
+    "code": "ELM",
+    "title": "Elflines Online: Magic Returns",
+    "sourceType": "dlc",
+    "era": "2045",
+    "publisher": "R. Talsorian Games",
+    "official": true,
+    "urls": [
+      "https://rtalsoriangames.com/wp-content/uploads/2025/05/RTG-CPR-DLC-ELOMagicReturns.pdf",
+      "https://cyberpunk.fandom.com/wiki/Elflines_Online:_Magic_Returns"
+    ]
+  },
+  "coverage": {
+    "expected": 40,
+    "included": 40,
+    "fullStats": 40,
+    "partial": 0,
+    "missing": [],
+    "notes": "40 spells; each record carries both Standard and Enhanced stat blocks. Miasmelf/Breach rules are not itemized."
+  },
+  "items": [
+    {
+      "name": "Blessing of Arvish",
+      "type": "spell",
+      "subtype": "Elflines Online spell",
+      "sourceCode": "ELM",
+      "page": 10,
+      "price": {
+        "amount": 10,
+        "currency": "eb",
+        "unit": "spellstone",
+        "note": "Spellstone: 10eb each or 80eb for 10; untradable."
+      },
+      "stats": {
+        "skill": "Magic (INT)",
+        "effectTags": [
+          "buff",
+          "hp-cost"
+        ],
+        "standard": {
+          "range": "Touch",
+          "hpCost": "2",
+          "damage": "None",
+          "elementality": "None"
+        },
+        "enhanced": {
+          "range": "Word",
+          "hpCost": "3",
+          "damage": "None",
+          "elementality": "None"
+        },
+        "enhancedPage": 10,
+        "note": "Casting costs HP directly and uses INT + Magic + 1d10 vs the spell's range DV. An elf knows at most 3 spells from a Spellstone."
+      },
+      "confidence": "high",
+      "sourceUrl": "https://rtalsoriangames.com/wp-content/uploads/2025/05/RTG-CPR-DLC-ELOMagicReturns.pdf"
+    },
+    {
+      "name": "Blessing of Enthenox",
+      "type": "spell",
+      "subtype": "Elflines Online spell",
+      "sourceCode": "ELM",
+      "page": 10,
+      "price": {
+        "amount": 10,
+        "currency": "eb",
+        "unit": "spellstone",
+        "note": "Spellstone: 10eb each or 80eb for 10; untradable."
+      },
+      "stats": {
+        "skill": "Magic (INT)",
+        "effectTags": [
+          "buff",
+          "attack"
+        ],
+        "standard": {
+          "range": "Touch",
+          "hpCost": "2",
+          "damage": "None",
+          "elementality": "None"
+        },
+        "enhanced": {
+          "range": "Word",
+          "hpCost": "3",
+          "damage": "None",
+          "elementality": "None"
+        },
+        "enhancedPage": 10,
+        "note": "Casting costs HP directly and uses INT + Magic + 1d10 vs the spell's range DV. An elf knows at most 3 spells from a Spellstone."
+      },
+      "confidence": "high",
+      "sourceUrl": "https://rtalsoriangames.com/wp-content/uploads/2025/05/RTG-CPR-DLC-ELOMagicReturns.pdf"
+    },
+    {
+      "name": "Corrupt Motes",
+      "type": "spell",
+      "subtype": "Elflines Online spell",
+      "sourceCode": "ELM",
+      "page": 10,
+      "price": {
+        "amount": 10,
+        "currency": "eb",
+        "unit": "spellstone",
+        "note": "Spellstone: 10eb each or 80eb for 10; untradable."
+      },
+      "stats": {
+        "skill": "Magic (INT)",
+        "effectTags": [
+          "corruption",
+          "buff"
+        ],
+        "standard": {
+          "range": "Touch",
+          "hpCost": "3 (0 if cast on self)",
+          "damage": "None",
+          "elementality": "None"
+        },
+        "enhanced": {
+          "range": "Touch",
+          "hpCost": "2 (0 if cast on self)",
+          "damage": "None",
+          "elementality": "None"
+        },
+        "enhancedPage": 10,
+        "note": "Casting costs HP directly and uses INT + Magic + 1d10 vs the spell's range DV. An elf knows at most 3 spells from a Spellstone."
+      },
+      "confidence": "high",
+      "sourceUrl": "https://rtalsoriangames.com/wp-content/uploads/2025/05/RTG-CPR-DLC-ELOMagicReturns.pdf"
+    },
+    {
+      "name": "Curse of Arvish",
+      "type": "spell",
+      "subtype": "Elflines Online spell",
+      "sourceCode": "ELM",
+      "page": 11,
+      "price": {
+        "amount": 10,
+        "currency": "eb",
+        "unit": "spellstone",
+        "note": "Spellstone: 10eb each or 80eb for 10; untradable."
+      },
+      "stats": {
+        "skill": "Magic (INT)",
+        "effectTags": [
+          "debuff",
+          "penalty"
+        ],
+        "standard": {
+          "range": "Word",
+          "hpCost": "2",
+          "damage": "None",
+          "elementality": "None"
+        },
+        "enhanced": {
+          "range": "Word",
+          "hpCost": "5",
+          "damage": "None",
+          "elementality": "None"
+        },
+        "enhancedPage": 11,
+        "note": "Casting costs HP directly and uses INT + Magic + 1d10 vs the spell's range DV. An elf knows at most 3 spells from a Spellstone."
+      },
+      "confidence": "high",
+      "sourceUrl": "https://rtalsoriangames.com/wp-content/uploads/2025/05/RTG-CPR-DLC-ELOMagicReturns.pdf"
+    },
+    {
+      "name": "Curse of Enthenox",
+      "type": "spell",
+      "subtype": "Elflines Online spell",
+      "sourceCode": "ELM",
+      "page": 11,
+      "price": {
+        "amount": 10,
+        "currency": "eb",
+        "unit": "spellstone",
+        "note": "Spellstone: 10eb each or 80eb for 10; untradable."
+      },
+      "stats": {
+        "skill": "Magic (INT)",
+        "effectTags": [
+          "debuff",
+          "elemental-weakness"
+        ],
+        "standard": {
+          "range": "Word",
+          "hpCost": "4",
+          "damage": "None",
+          "elementality": "None"
+        },
+        "enhanced": {
+          "range": "Word",
+          "hpCost": "2",
+          "damage": "None",
+          "elementality": "None"
+        },
+        "enhancedPage": 11,
+        "note": "Casting costs HP directly and uses INT + Magic + 1d10 vs the spell's range DV. An elf knows at most 3 spells from a Spellstone."
+      },
+      "confidence": "high",
+      "sourceUrl": "https://rtalsoriangames.com/wp-content/uploads/2025/05/RTG-CPR-DLC-ELOMagicReturns.pdf"
+    },
+    {
+      "name": "Dazzling Stars",
+      "type": "spell",
+      "subtype": "Elflines Online spell",
+      "sourceCode": "ELM",
+      "page": 11,
+      "price": {
+        "amount": 10,
+        "currency": "eb",
+        "unit": "spellstone",
+        "note": "Spellstone: 10eb each or 80eb for 10; untradable."
+      },
+      "stats": {
+        "skill": "Magic (INT)",
+        "effectTags": [
+          "damage",
+          "fire",
+          "critical"
+        ],
+        "standard": {
+          "range": "Ball",
+          "hpCost": "3",
+          "damage": "4d6",
+          "elementality": "Fire"
+        },
+        "enhanced": {
+          "range": "Ball (Explosive)",
+          "hpCost": "5",
+          "damage": "3d6",
+          "elementality": "Fire"
+        },
+        "enhancedPage": 11,
+        "note": "Casting costs HP directly and uses INT + Magic + 1d10 vs the spell's range DV. An elf knows at most 3 spells from a Spellstone."
+      },
+      "confidence": "high",
+      "sourceUrl": "https://rtalsoriangames.com/wp-content/uploads/2025/05/RTG-CPR-DLC-ELOMagicReturns.pdf"
+    },
+    {
+      "name": "Dragonbreath",
+      "type": "spell",
+      "subtype": "Elflines Online spell",
+      "sourceCode": "ELM",
+      "page": 11,
+      "price": {
+        "amount": 10,
+        "currency": "eb",
+        "unit": "spellstone",
+        "note": "Spellstone: 10eb each or 80eb for 10; untradable."
+      },
+      "stats": {
+        "skill": "Magic (INT)",
+        "effectTags": [
+          "damage",
+          "fire",
+          "anti-magic"
+        ],
+        "standard": {
+          "range": "Breath",
+          "hpCost": "3 (5 if caster’s Spellstone is corrupted)",
+          "damage": "3d6",
+          "elementality": "Fire"
+        },
+        "enhanced": {
+          "range": "Breath",
+          "hpCost": "5 (7 if caster’s Spellstone is corrupted)",
+          "damage": "3d6",
+          "elementality": "Fire"
+        },
+        "enhancedPage": 12,
+        "note": "Casting costs HP directly and uses INT + Magic + 1d10 vs the spell's range DV. An elf knows at most 3 spells from a Spellstone."
+      },
+      "confidence": "high",
+      "sourceUrl": "https://rtalsoriangames.com/wp-content/uploads/2025/05/RTG-CPR-DLC-ELOMagicReturns.pdf"
+    },
+    {
+      "name": "Dragonstrike",
+      "type": "spell",
+      "subtype": "Elflines Online spell",
+      "sourceCode": "ELM",
+      "page": 12,
+      "price": {
+        "amount": 10,
+        "currency": "eb",
+        "unit": "spellstone",
+        "note": "Spellstone: 10eb each or 80eb for 10; untradable."
+      },
+      "stats": {
+        "skill": "Magic (INT)",
+        "effectTags": [
+          "damage",
+          "fire",
+          "anti-magic"
+        ],
+        "standard": {
+          "range": "Strike",
+          "hpCost": "3 (5 if caster’s Spellstone is corrupted)",
+          "damage": "3d6 (4d6 if caster’s Spellstone is corrupted)",
+          "elementality": "Fire"
+        },
+        "enhanced": {
+          "range": "Strike",
+          "hpCost": "5 (7 if caster’s Spellstone is corrupted)",
+          "damage": "4d6 (5d6 if caster’s Spellstone is corrupted)",
+          "elementality": "Fire"
+        },
+        "enhancedPage": 12,
+        "note": "Casting costs HP directly and uses INT + Magic + 1d10 vs the spell's range DV. An elf knows at most 3 spells from a Spellstone."
+      },
+      "confidence": "high",
+      "sourceUrl": "https://rtalsoriangames.com/wp-content/uploads/2025/05/RTG-CPR-DLC-ELOMagicReturns.pdf"
+    },
+    {
+      "name": "Elemental Aura",
+      "type": "spell",
+      "subtype": "Elflines Online spell",
+      "sourceCode": "ELM",
+      "page": 12,
+      "price": {
+        "amount": 10,
+        "currency": "eb",
+        "unit": "spellstone",
+        "note": "Spellstone: 10eb each or 80eb for 10; untradable."
+      },
+      "stats": {
+        "skill": "Magic (INT)",
+        "effectTags": [
+          "buff",
+          "defense",
+          "elemental"
+        ],
+        "standard": {
+          "range": "Touch",
+          "hpCost": "7 (0 if cast on self)",
+          "damage": "None",
+          "elementality": "Select"
+        },
+        "enhanced": {
+          "range": "Touch",
+          "hpCost": "7 (0 if cast on self)",
+          "damage": "None",
+          "elementality": "Select"
+        },
+        "enhancedPage": 12,
+        "note": "Casting costs HP directly and uses INT + Magic + 1d10 vs the spell's range DV. An elf knows at most 3 spells from a Spellstone."
+      },
+      "confidence": "high",
+      "sourceUrl": "https://rtalsoriangames.com/wp-content/uploads/2025/05/RTG-CPR-DLC-ELOMagicReturns.pdf"
+    },
+    {
+      "name": "Elemental Barrage",
+      "type": "spell",
+      "subtype": "Elflines Online spell",
+      "sourceCode": "ELM",
+      "page": 12,
+      "price": {
+        "amount": 10,
+        "currency": "eb",
+        "unit": "spellstone",
+        "note": "Spellstone: 10eb each or 80eb for 10; untradable."
+      },
+      "stats": {
+        "skill": "Magic (INT)",
+        "effectTags": [
+          "damage",
+          "barrage",
+          "elemental"
+        ],
+        "standard": {
+          "range": "Barrage",
+          "hpCost": "5",
+          "damage": "Barrage 4 (see page 7)",
+          "elementality": "Select"
+        },
+        "enhanced": {
+          "range": "Barrage",
+          "hpCost": "9 (13 if caster’s Spellstone is corrupted)",
+          "damage": "Barrage 5 (see page 7)",
+          "elementality": "Select"
+        },
+        "enhancedPage": 13,
+        "note": "Casting costs HP directly and uses INT + Magic + 1d10 vs the spell's range DV. An elf knows at most 3 spells from a Spellstone."
+      },
+      "confidence": "high",
+      "sourceUrl": "https://rtalsoriangames.com/wp-content/uploads/2025/05/RTG-CPR-DLC-ELOMagicReturns.pdf"
+    },
+    {
+      "name": "Elemental Bolt",
+      "type": "spell",
+      "subtype": "Elflines Online spell",
+      "sourceCode": "ELM",
+      "page": 13,
+      "price": {
+        "amount": 10,
+        "currency": "eb",
+        "unit": "spellstone",
+        "note": "Spellstone: 10eb each or 80eb for 10; untradable."
+      },
+      "stats": {
+        "skill": "Magic (INT)",
+        "effectTags": [
+          "damage",
+          "bolt",
+          "elemental"
+        ],
+        "standard": {
+          "range": "Bolt",
+          "hpCost": "3",
+          "damage": "5d6",
+          "elementality": "Select"
+        },
+        "enhanced": {
+          "range": "Bolt",
+          "hpCost": "5 (7 if caster’s Spellstone is corrupted)",
+          "damage": "6d6",
+          "elementality": "Select"
+        },
+        "enhancedPage": 13,
+        "note": "Casting costs HP directly and uses INT + Magic + 1d10 vs the spell's range DV. An elf knows at most 3 spells from a Spellstone."
+      },
+      "confidence": "high",
+      "sourceUrl": "https://rtalsoriangames.com/wp-content/uploads/2025/05/RTG-CPR-DLC-ELOMagicReturns.pdf"
+    },
+    {
+      "name": "Elemental Sphere",
+      "type": "spell",
+      "subtype": "Elflines Online spell",
+      "sourceCode": "ELM",
+      "page": 13,
+      "price": {
+        "amount": 10,
+        "currency": "eb",
+        "unit": "spellstone",
+        "note": "Spellstone: 10eb each or 80eb for 10; untradable."
+      },
+      "stats": {
+        "skill": "Magic (INT)",
+        "effectTags": [
+          "damage",
+          "explosive",
+          "elemental"
+        ],
+        "standard": {
+          "range": "Ball (Explosive)",
+          "hpCost": "3",
+          "damage": "3d6",
+          "elementality": "Select"
+        },
+        "enhanced": {
+          "range": "Ball (Explosive)",
+          "hpCost": "5 (7 if caster’s Spellstone is corrupted)",
+          "damage": "4d6",
+          "elementality": "Select"
+        },
+        "enhancedPage": 13,
+        "note": "Casting costs HP directly and uses INT + Magic + 1d10 vs the spell's range DV. An elf knows at most 3 spells from a Spellstone."
+      },
+      "confidence": "high",
+      "sourceUrl": "https://rtalsoriangames.com/wp-content/uploads/2025/05/RTG-CPR-DLC-ELOMagicReturns.pdf"
+    },
+    {
+      "name": "Elf Wind",
+      "type": "spell",
+      "subtype": "Elflines Online spell",
+      "sourceCode": "ELM",
+      "page": 13,
+      "price": {
+        "amount": 10,
+        "currency": "eb",
+        "unit": "spellstone",
+        "note": "Spellstone: 10eb each or 80eb for 10; untradable."
+      },
+      "stats": {
+        "skill": "Magic (INT)",
+        "effectTags": [
+          "cleanse",
+          "corruption",
+          "air"
+        ],
+        "standard": {
+          "range": "Wave",
+          "hpCost": "3",
+          "damage": "None",
+          "elementality": "Air"
+        },
+        "enhanced": {
+          "range": "Wave",
+          "hpCost": "3 (8 if caster’s Spellstone is corrupted)",
+          "damage": "4d6",
+          "elementality": "Air"
+        },
+        "enhancedPage": 13,
+        "note": "Casting costs HP directly and uses INT + Magic + 1d10 vs the spell's range DV. An elf knows at most 3 spells from a Spellstone."
+      },
+      "confidence": "high",
+      "sourceUrl": "https://rtalsoriangames.com/wp-content/uploads/2025/05/RTG-CPR-DLC-ELOMagicReturns.pdf"
+    },
+    {
+      "name": "Empower Herbs",
+      "type": "spell",
+      "subtype": "Elflines Online spell",
+      "sourceCode": "ELM",
+      "page": 13,
+      "price": {
+        "amount": 10,
+        "currency": "eb",
+        "unit": "spellstone",
+        "note": "Spellstone: 10eb each or 80eb for 10; untradable."
+      },
+      "stats": {
+        "skill": "Magic (INT)",
+        "effectTags": [
+          "buff",
+          "consumable"
+        ],
+        "standard": {
+          "range": "Touch",
+          "hpCost": "2 (0 if cast on self)",
+          "damage": "None",
+          "elementality": "None"
+        },
+        "enhanced": {
+          "range": "Touch or Word",
+          "hpCost": "2 (0 if cast on self)",
+          "damage": "None",
+          "elementality": "None"
+        },
+        "enhancedPage": 14,
+        "note": "Casting costs HP directly and uses INT + Magic + 1d10 vs the spell's range DV. An elf knows at most 3 spells from a Spellstone."
+      },
+      "confidence": "high",
+      "sourceUrl": "https://rtalsoriangames.com/wp-content/uploads/2025/05/RTG-CPR-DLC-ELOMagicReturns.pdf"
+    },
+    {
+      "name": "Erase Injury",
+      "type": "spell",
+      "subtype": "Elflines Online spell",
+      "sourceCode": "ELM",
+      "page": 14,
+      "price": {
+        "amount": 10,
+        "currency": "eb",
+        "unit": "spellstone",
+        "note": "Spellstone: 10eb each or 80eb for 10; untradable."
+      },
+      "stats": {
+        "skill": "Magic (INT)",
+        "effectTags": [
+          "heal",
+          "critical"
+        ],
+        "standard": {
+          "range": "Touch",
+          "hpCost": "3 (6 if caster is Seriously Wounded)",
+          "damage": "None",
+          "elementality": "None"
+        },
+        "enhanced": {
+          "range": "Touch or Word",
+          "hpCost": "2 (5 if caster is Seriously Wounded)",
+          "damage": "None",
+          "elementality": "None"
+        },
+        "enhancedPage": 14,
+        "note": "Casting costs HP directly and uses INT + Magic + 1d10 vs the spell's range DV. An elf knows at most 3 spells from a Spellstone."
+      },
+      "confidence": "high",
+      "sourceUrl": "https://rtalsoriangames.com/wp-content/uploads/2025/05/RTG-CPR-DLC-ELOMagicReturns.pdf"
+    },
+    {
+      "name": "Floating Shield",
+      "type": "spell",
+      "subtype": "Elflines Online spell",
+      "sourceCode": "ELM",
+      "page": 14,
+      "price": {
+        "amount": 10,
+        "currency": "eb",
+        "unit": "spellstone",
+        "note": "Spellstone: 10eb each or 80eb for 10; untradable."
+      },
+      "stats": {
+        "skill": "Magic (INT)",
+        "effectTags": [
+          "defense",
+          "shield"
+        ],
+        "standard": {
+          "range": "Touch",
+          "hpCost": "2",
+          "damage": "None",
+          "elementality": "None"
+        },
+        "enhanced": {
+          "range": "Touch",
+          "hpCost": "2",
+          "damage": "None",
+          "elementality": "None"
+        },
+        "enhancedPage": 14,
+        "note": "Casting costs HP directly and uses INT + Magic + 1d10 vs the spell's range DV. An elf knows at most 3 spells from a Spellstone."
+      },
+      "confidence": "high",
+      "sourceUrl": "https://rtalsoriangames.com/wp-content/uploads/2025/05/RTG-CPR-DLC-ELOMagicReturns.pdf"
+    },
+    {
+      "name": "Frozen Touch",
+      "type": "spell",
+      "subtype": "Elflines Online spell",
+      "sourceCode": "ELM",
+      "page": 15,
+      "price": {
+        "amount": 10,
+        "currency": "eb",
+        "unit": "spellstone",
+        "note": "Spellstone: 10eb each or 80eb for 10; untradable."
+      },
+      "stats": {
+        "skill": "Magic (INT)",
+        "effectTags": [
+          "damage",
+          "water"
+        ],
+        "standard": {
+          "range": "Touch",
+          "hpCost": "2",
+          "damage": "4d6",
+          "elementality": "Water"
+        },
+        "enhanced": {
+          "range": "Touch or Strike",
+          "hpCost": "2",
+          "damage": "5d6",
+          "elementality": "Water"
+        },
+        "enhancedPage": 15,
+        "note": "Casting costs HP directly and uses INT + Magic + 1d10 vs the spell's range DV. An elf knows at most 3 spells from a Spellstone."
+      },
+      "confidence": "high",
+      "sourceUrl": "https://rtalsoriangames.com/wp-content/uploads/2025/05/RTG-CPR-DLC-ELOMagicReturns.pdf"
+    },
+    {
+      "name": "Golem Fist",
+      "type": "spell",
+      "subtype": "Elflines Online spell",
+      "sourceCode": "ELM",
+      "page": 15,
+      "price": {
+        "amount": 10,
+        "currency": "eb",
+        "unit": "spellstone",
+        "note": "Spellstone: 10eb each or 80eb for 10; untradable."
+      },
+      "stats": {
+        "skill": "Magic (INT)",
+        "effectTags": [
+          "damage",
+          "earth",
+          "critical"
+        ],
+        "standard": {
+          "range": "Strike",
+          "hpCost": "2",
+          "damage": "3d6",
+          "elementality": "Earth"
+        },
+        "enhanced": {
+          "range": "Strike",
+          "hpCost": "5",
+          "damage": "5d6",
+          "elementality": "Earth"
+        },
+        "enhancedPage": 15,
+        "note": "Casting costs HP directly and uses INT + Magic + 1d10 vs the spell's range DV. An elf knows at most 3 spells from a Spellstone."
+      },
+      "confidence": "high",
+      "sourceUrl": "https://rtalsoriangames.com/wp-content/uploads/2025/05/RTG-CPR-DLC-ELOMagicReturns.pdf"
+    },
+    {
+      "name": "Goostrike",
+      "type": "spell",
+      "subtype": "Elflines Online spell",
+      "sourceCode": "ELM",
+      "page": 15,
+      "price": {
+        "amount": 10,
+        "currency": "eb",
+        "unit": "spellstone",
+        "note": "Spellstone: 10eb each or 80eb for 10; untradable."
+      },
+      "stats": {
+        "skill": "Magic (INT)",
+        "effectTags": [
+          "damage",
+          "corruption",
+          "move-debuff"
+        ],
+        "standard": {
+          "range": "Strike",
+          "hpCost": "5",
+          "damage": "3d6",
+          "elementality": "None"
+        },
+        "enhanced": {
+          "range": "Touch or Strike",
+          "hpCost": "3",
+          "damage": "4d6",
+          "elementality": "None"
+        },
+        "enhancedPage": 15,
+        "note": "Casting costs HP directly and uses INT + Magic + 1d10 vs the spell's range DV. An elf knows at most 3 spells from a Spellstone."
+      },
+      "confidence": "high",
+      "sourceUrl": "https://rtalsoriangames.com/wp-content/uploads/2025/05/RTG-CPR-DLC-ELOMagicReturns.pdf"
+    },
+    {
+      "name": "Hateshock",
+      "type": "spell",
+      "subtype": "Elflines Online spell",
+      "sourceCode": "ELM",
+      "page": 15,
+      "price": {
+        "amount": 10,
+        "currency": "eb",
+        "unit": "spellstone",
+        "note": "Spellstone: 10eb each or 80eb for 10; untradable."
+      },
+      "stats": {
+        "skill": "Magic (INT)",
+        "effectTags": [
+          "damage",
+          "corruption"
+        ],
+        "standard": {
+          "range": "Beam or Ray",
+          "hpCost": "3",
+          "damage": "5d6",
+          "elementality": "None"
+        },
+        "enhanced": {
+          "range": "Beam or Ray",
+          "hpCost": "6 (0 if caster’s Spellstone is corrupted)",
+          "damage": "6d6",
+          "elementality": "None"
+        },
+        "enhancedPage": 15,
+        "note": "Casting costs HP directly and uses INT + Magic + 1d10 vs the spell's range DV. An elf knows at most 3 spells from a Spellstone."
+      },
+      "confidence": "high",
+      "sourceUrl": "https://rtalsoriangames.com/wp-content/uploads/2025/05/RTG-CPR-DLC-ELOMagicReturns.pdf"
+    },
+    {
+      "name": "Hide Presence",
+      "type": "spell",
+      "subtype": "Elflines Online spell",
+      "sourceCode": "ELM",
+      "page": 16,
+      "price": {
+        "amount": 10,
+        "currency": "eb",
+        "unit": "spellstone",
+        "note": "Spellstone: 10eb each or 80eb for 10; untradable."
+      },
+      "stats": {
+        "skill": "Magic (INT)",
+        "effectTags": [
+          "stealth",
+          "anti-divination"
+        ],
+        "standard": {
+          "range": "Touch",
+          "hpCost": "8",
+          "damage": "None",
+          "elementality": "None"
+        },
+        "enhanced": {
+          "range": "Touch",
+          "hpCost": "2",
+          "damage": "None",
+          "elementality": "None"
+        },
+        "enhancedPage": 16,
+        "note": "Casting costs HP directly and uses INT + Magic + 1d10 vs the spell's range DV. An elf knows at most 3 spells from a Spellstone."
+      },
+      "confidence": "high",
+      "sourceUrl": "https://rtalsoriangames.com/wp-content/uploads/2025/05/RTG-CPR-DLC-ELOMagicReturns.pdf"
+    },
+    {
+      "name": "Living Lightning",
+      "type": "spell",
+      "subtype": "Elflines Online spell",
+      "sourceCode": "ELM",
+      "page": 16,
+      "price": {
+        "amount": 10,
+        "currency": "eb",
+        "unit": "spellstone",
+        "note": "Spellstone: 10eb each or 80eb for 10; untradable."
+      },
+      "stats": {
+        "skill": "Magic (INT)",
+        "effectTags": [
+          "damage",
+          "air"
+        ],
+        "standard": {
+          "range": "Strike or Ray",
+          "hpCost": "4 (7 if cast as Ray)",
+          "damage": "5d6",
+          "elementality": "Air"
+        },
+        "enhanced": {
+          "range": "Strike or Ray",
+          "hpCost": "4 (7 if cast as Ray)",
+          "damage": "6d6",
+          "elementality": "Air"
+        },
+        "enhancedPage": 16,
+        "note": "Casting costs HP directly and uses INT + Magic + 1d10 vs the spell's range DV. An elf knows at most 3 spells from a Spellstone."
+      },
+      "confidence": "high",
+      "sourceUrl": "https://rtalsoriangames.com/wp-content/uploads/2025/05/RTG-CPR-DLC-ELOMagicReturns.pdf"
+    },
+    {
+      "name": "Magic Dance",
+      "type": "spell",
+      "subtype": "Elflines Online spell",
+      "sourceCode": "ELM",
+      "page": 16,
+      "price": {
+        "amount": 10,
+        "currency": "eb",
+        "unit": "spellstone",
+        "note": "Spellstone: 10eb each or 80eb for 10; untradable."
+      },
+      "stats": {
+        "skill": "Magic (INT)",
+        "effectTags": [
+          "buff",
+          "melee-rof"
+        ],
+        "standard": {
+          "range": "Touch",
+          "hpCost": "4 (10 if caster’s Spellstone is corrupted)",
+          "damage": "None",
+          "elementality": "None"
+        },
+        "enhanced": {
+          "range": "Touch",
+          "hpCost": "0 (10 if caster’s Spellstone is corrupted)",
+          "damage": "None",
+          "elementality": "None"
+        },
+        "enhancedPage": 16,
+        "note": "Casting costs HP directly and uses INT + Magic + 1d10 vs the spell's range DV. An elf knows at most 3 spells from a Spellstone."
+      },
+      "confidence": "high",
+      "sourceUrl": "https://rtalsoriangames.com/wp-content/uploads/2025/05/RTG-CPR-DLC-ELOMagicReturns.pdf"
+    },
+    {
+      "name": "Magic Eye",
+      "type": "spell",
+      "subtype": "Elflines Online spell",
+      "sourceCode": "ELM",
+      "page": 16,
+      "price": {
+        "amount": 10,
+        "currency": "eb",
+        "unit": "spellstone",
+        "note": "Spellstone: 10eb each or 80eb for 10; untradable."
+      },
+      "stats": {
+        "skill": "Magic (INT)",
+        "effectTags": [
+          "buff",
+          "aimed-shot"
+        ],
+        "standard": {
+          "range": "Touch",
+          "hpCost": "4",
+          "damage": "None",
+          "elementality": "None"
+        },
+        "enhanced": {
+          "range": "Touch or Word",
+          "hpCost": "1",
+          "damage": "None",
+          "elementality": "None"
+        },
+        "enhancedPage": 17,
+        "note": "Casting costs HP directly and uses INT + Magic + 1d10 vs the spell's range DV. An elf knows at most 3 spells from a Spellstone."
+      },
+      "confidence": "high",
+      "sourceUrl": "https://rtalsoriangames.com/wp-content/uploads/2025/05/RTG-CPR-DLC-ELOMagicReturns.pdf"
+    },
+    {
+      "name": "Magic Ward",
+      "type": "spell",
+      "subtype": "Elflines Online spell",
+      "sourceCode": "ELM",
+      "page": 17,
+      "price": {
+        "amount": 10,
+        "currency": "eb",
+        "unit": "spellstone",
+        "note": "Spellstone: 10eb each or 80eb for 10; untradable."
+      },
+      "stats": {
+        "skill": "Magic (INT)",
+        "effectTags": [
+          "defense",
+          "anti-spell"
+        ],
+        "standard": {
+          "range": "Touch",
+          "hpCost": "1",
+          "damage": "None",
+          "elementality": "None"
+        },
+        "enhanced": {
+          "range": "Touch",
+          "hpCost": "1",
+          "damage": "None",
+          "elementality": "None"
+        },
+        "enhancedPage": 17,
+        "note": "Casting costs HP directly and uses INT + Magic + 1d10 vs the spell's range DV. An elf knows at most 3 spells from a Spellstone."
+      },
+      "confidence": "high",
+      "sourceUrl": "https://rtalsoriangames.com/wp-content/uploads/2025/05/RTG-CPR-DLC-ELOMagicReturns.pdf"
+    },
+    {
+      "name": "Magnify Spell",
+      "type": "spell",
+      "subtype": "Elflines Online spell",
+      "sourceCode": "ELM",
+      "page": 17,
+      "price": {
+        "amount": 10,
+        "currency": "eb",
+        "unit": "spellstone",
+        "note": "Spellstone: 10eb each or 80eb for 10; untradable."
+      },
+      "stats": {
+        "skill": "Magic (INT)",
+        "effectTags": [
+          "buff",
+          "enhance"
+        ],
+        "standard": {
+          "range": "Touch",
+          "hpCost": "1",
+          "damage": "None",
+          "elementality": "None"
+        },
+        "enhanced": {
+          "range": "Touch",
+          "hpCost": "3",
+          "damage": "None",
+          "elementality": "None"
+        },
+        "enhancedPage": 17,
+        "note": "Casting costs HP directly and uses INT + Magic + 1d10 vs the spell's range DV. An elf knows at most 3 spells from a Spellstone."
+      },
+      "confidence": "high",
+      "sourceUrl": "https://rtalsoriangames.com/wp-content/uploads/2025/05/RTG-CPR-DLC-ELOMagicReturns.pdf"
+    },
+    {
+      "name": "Miasma Wave",
+      "type": "spell",
+      "subtype": "Elflines Online spell",
+      "sourceCode": "ELM",
+      "page": 17,
+      "price": {
+        "amount": 10,
+        "currency": "eb",
+        "unit": "spellstone",
+        "note": "Spellstone: 10eb each or 80eb for 10; untradable."
+      },
+      "stats": {
+        "skill": "Magic (INT)",
+        "effectTags": [
+          "damage",
+          "corruption",
+          "wave"
+        ],
+        "standard": {
+          "range": "Wave",
+          "hpCost": "6",
+          "damage": "4d6",
+          "elementality": "None"
+        },
+        "enhanced": {
+          "range": "Wave",
+          "hpCost": "6",
+          "damage": "4d6",
+          "elementality": "None"
+        },
+        "enhancedPage": 18,
+        "note": "Casting costs HP directly and uses INT + Magic + 1d10 vs the spell's range DV. An elf knows at most 3 spells from a Spellstone."
+      },
+      "confidence": "high",
+      "sourceUrl": "https://rtalsoriangames.com/wp-content/uploads/2025/05/RTG-CPR-DLC-ELOMagicReturns.pdf"
+    },
+    {
+      "name": "Motestorm",
+      "type": "spell",
+      "subtype": "Elflines Online spell",
+      "sourceCode": "ELM",
+      "page": 18,
+      "price": {
+        "amount": 10,
+        "currency": "eb",
+        "unit": "spellstone",
+        "note": "Spellstone: 10eb each or 80eb for 10; untradable."
+      },
+      "stats": {
+        "skill": "Magic (INT)",
+        "effectTags": [
+          "summon"
+        ],
+        "standard": {
+          "range": "Word",
+          "hpCost": "15 (99 if caster’s Spellstone is corrupted)",
+          "damage": "None",
+          "elementality": "None"
+        },
+        "enhanced": {
+          "range": "Word",
+          "hpCost": "10 (99 if caster’s Spellstone is corrupted)",
+          "damage": "None",
+          "elementality": "None"
+        },
+        "enhancedPage": 18,
+        "note": "Casting costs HP directly and uses INT + Magic + 1d10 vs the spell's range DV. An elf knows at most 3 spells from a Spellstone."
+      },
+      "confidence": "high",
+      "sourceUrl": "https://rtalsoriangames.com/wp-content/uploads/2025/05/RTG-CPR-DLC-ELOMagicReturns.pdf"
+    },
+    {
+      "name": "Power Prism",
+      "type": "spell",
+      "subtype": "Elflines Online spell",
+      "sourceCode": "ELM",
+      "page": 18,
+      "price": {
+        "amount": 10,
+        "currency": "eb",
+        "unit": "spellstone",
+        "note": "Spellstone: 10eb each or 80eb for 10; untradable."
+      },
+      "stats": {
+        "skill": "Magic (INT)",
+        "effectTags": [
+          "damage",
+          "fire",
+          "aimed-shot"
+        ],
+        "standard": {
+          "range": "Beam or Ray",
+          "hpCost": "4",
+          "damage": "3d6 (as a Beam) / 4d6 (as a Ray)",
+          "elementality": "None"
+        },
+        "enhanced": {
+          "range": "Beam, Ray, or Storm",
+          "hpCost": "5 (10 if cast as Storm)",
+          "damage": "4d6 (as a Beam) / 5d6 (as a Ray) / Storm 5 (see page 7)",
+          "elementality": "None"
+        },
+        "enhancedPage": 18,
+        "note": "Casting costs HP directly and uses INT + Magic + 1d10 vs the spell's range DV. An elf knows at most 3 spells from a Spellstone."
+      },
+      "confidence": "high",
+      "sourceUrl": "https://rtalsoriangames.com/wp-content/uploads/2025/05/RTG-CPR-DLC-ELOMagicReturns.pdf"
+    },
+    {
+      "name": "Purify Motes",
+      "type": "spell",
+      "subtype": "Elflines Online spell",
+      "sourceCode": "ELM",
+      "page": 19,
+      "price": {
+        "amount": 10,
+        "currency": "eb",
+        "unit": "spellstone",
+        "note": "Spellstone: 10eb each or 80eb for 10; untradable."
+      },
+      "stats": {
+        "skill": "Magic (INT)",
+        "effectTags": [
+          "cleanse",
+          "corruption",
+          "damage"
+        ],
+        "standard": {
+          "range": "Touch",
+          "hpCost": "1 (0 if cast on self)",
+          "damage": "5d6 (possible, depending on caster’s choices)",
+          "elementality": "None"
+        },
+        "enhanced": {
+          "range": "Touch",
+          "hpCost": "4 (0 if cast on self)",
+          "damage": "6d6 or 7d6 (possible, depending on caster’s choices)",
+          "elementality": "None"
+        },
+        "enhancedPage": 19,
+        "note": "Casting costs HP directly and uses INT + Magic + 1d10 vs the spell's range DV. An elf knows at most 3 spells from a Spellstone."
+      },
+      "confidence": "high",
+      "sourceUrl": "https://rtalsoriangames.com/wp-content/uploads/2025/05/RTG-CPR-DLC-ELOMagicReturns.pdf"
+    },
+    {
+      "name": "Repair Motes",
+      "type": "spell",
+      "subtype": "Elflines Online spell",
+      "sourceCode": "ELM",
+      "page": 19,
+      "price": {
+        "amount": 10,
+        "currency": "eb",
+        "unit": "spellstone",
+        "note": "Spellstone: 10eb each or 80eb for 10; untradable."
+      },
+      "stats": {
+        "skill": "Magic (INT)",
+        "effectTags": [
+          "repair"
+        ],
+        "standard": {
+          "range": "Touch",
+          "hpCost": "3",
+          "damage": "None",
+          "elementality": "None"
+        },
+        "enhanced": {
+          "range": "Touch or Word",
+          "hpCost": "2",
+          "damage": "None",
+          "elementality": "None"
+        },
+        "enhancedPage": 19,
+        "note": "Casting costs HP directly and uses INT + Magic + 1d10 vs the spell's range DV. An elf knows at most 3 spells from a Spellstone."
+      },
+      "confidence": "high",
+      "sourceUrl": "https://rtalsoriangames.com/wp-content/uploads/2025/05/RTG-CPR-DLC-ELOMagicReturns.pdf"
+    },
+    {
+      "name": "Share Spell",
+      "type": "spell",
+      "subtype": "Elflines Online spell",
+      "sourceCode": "ELM",
+      "page": 19,
+      "price": {
+        "amount": 10,
+        "currency": "eb",
+        "unit": "spellstone",
+        "note": "Spellstone: 10eb each or 80eb for 10; untradable."
+      },
+      "stats": {
+        "skill": "Magic (INT)",
+        "effectTags": [
+          "utility",
+          "share"
+        ],
+        "standard": {
+          "range": "Touch",
+          "hpCost": "3",
+          "damage": "None",
+          "elementality": "None"
+        },
+        "enhanced": {
+          "range": "Touch",
+          "hpCost": "1",
+          "damage": "None",
+          "elementality": "None"
+        },
+        "enhancedPage": 19,
+        "note": "Casting costs HP directly and uses INT + Magic + 1d10 vs the spell's range DV. An elf knows at most 3 spells from a Spellstone."
+      },
+      "confidence": "high",
+      "sourceUrl": "https://rtalsoriangames.com/wp-content/uploads/2025/05/RTG-CPR-DLC-ELOMagicReturns.pdf"
+    },
+    {
+      "name": "Siphon Stone",
+      "type": "spell",
+      "subtype": "Elflines Online spell",
+      "sourceCode": "ELM",
+      "page": 20,
+      "price": {
+        "amount": 10,
+        "currency": "eb",
+        "unit": "spellstone",
+        "note": "Spellstone: 10eb each or 80eb for 10; untradable."
+      },
+      "stats": {
+        "skill": "Magic (INT)",
+        "effectTags": [
+          "damage",
+          "corruption",
+          "heal"
+        ],
+        "standard": {
+          "range": "Beam",
+          "hpCost": "2",
+          "damage": "4d6 (5d6 if target’s Spellstone is corrupted)",
+          "elementality": "None"
+        },
+        "enhanced": {
+          "range": "Beam",
+          "hpCost": "2 (0 if caster’s Spellstone is corrupted)",
+          "damage": "4d6 (5d6 if target’s Spellstone is corrupted)",
+          "elementality": "None"
+        },
+        "enhancedPage": 20,
+        "note": "Casting costs HP directly and uses INT + Magic + 1d10 vs the spell's range DV. An elf knows at most 3 spells from a Spellstone."
+      },
+      "confidence": "high",
+      "sourceUrl": "https://rtalsoriangames.com/wp-content/uploads/2025/05/RTG-CPR-DLC-ELOMagicReturns.pdf"
+    },
+    {
+      "name": "Spellsight",
+      "type": "spell",
+      "subtype": "Elflines Online spell",
+      "sourceCode": "ELM",
+      "page": 20,
+      "price": {
+        "amount": 10,
+        "currency": "eb",
+        "unit": "spellstone",
+        "note": "Spellstone: 10eb each or 80eb for 10; untradable."
+      },
+      "stats": {
+        "skill": "Magic (INT)",
+        "effectTags": [
+          "utility",
+          "information"
+        ],
+        "standard": {
+          "range": "Touch or Word",
+          "hpCost": "2",
+          "damage": "None",
+          "elementality": "None"
+        },
+        "enhanced": {
+          "range": "Touch or Word",
+          "hpCost": "1 (0 if casting on self)",
+          "damage": "None",
+          "elementality": "None"
+        },
+        "enhancedPage": 20,
+        "note": "Casting costs HP directly and uses INT + Magic + 1d10 vs the spell's range DV. An elf knows at most 3 spells from a Spellstone."
+      },
+      "confidence": "high",
+      "sourceUrl": "https://rtalsoriangames.com/wp-content/uploads/2025/05/RTG-CPR-DLC-ELOMagicReturns.pdf"
+    },
+    {
+      "name": "Steal Spell",
+      "type": "spell",
+      "subtype": "Elflines Online spell",
+      "sourceCode": "ELM",
+      "page": 20,
+      "price": {
+        "amount": 10,
+        "currency": "eb",
+        "unit": "spellstone",
+        "note": "Spellstone: 10eb each or 80eb for 10; untradable."
+      },
+      "stats": {
+        "skill": "Magic (INT)",
+        "effectTags": [
+          "debuff",
+          "spell-theft"
+        ],
+        "standard": {
+          "range": "Touch",
+          "hpCost": "5",
+          "damage": "None",
+          "elementality": "None"
+        },
+        "enhanced": {
+          "range": "Touch",
+          "hpCost": "8",
+          "damage": "None",
+          "elementality": "None"
+        },
+        "enhancedPage": 20,
+        "note": "Casting costs HP directly and uses INT + Magic + 1d10 vs the spell's range DV. An elf knows at most 3 spells from a Spellstone."
+      },
+      "confidence": "high",
+      "sourceUrl": "https://rtalsoriangames.com/wp-content/uploads/2025/05/RTG-CPR-DLC-ELOMagicReturns.pdf"
+    },
+    {
+      "name": "Transmute Spell",
+      "type": "spell",
+      "subtype": "Elflines Online spell",
+      "sourceCode": "ELM",
+      "page": 20,
+      "price": {
+        "amount": 10,
+        "currency": "eb",
+        "unit": "spellstone",
+        "note": "Spellstone: 10eb each or 80eb for 10; untradable."
+      },
+      "stats": {
+        "skill": "Magic (INT)",
+        "effectTags": [
+          "utility",
+          "conversion"
+        ],
+        "standard": {
+          "range": "Touch",
+          "hpCost": "2",
+          "damage": "None",
+          "elementality": "None"
+        },
+        "enhanced": {
+          "range": "Touch",
+          "hpCost": "1",
+          "damage": "None",
+          "elementality": "None"
+        },
+        "enhancedPage": 21,
+        "note": "Casting costs HP directly and uses INT + Magic + 1d10 vs the spell's range DV. An elf knows at most 3 spells from a Spellstone."
+      },
+      "confidence": "high",
+      "sourceUrl": "https://rtalsoriangames.com/wp-content/uploads/2025/05/RTG-CPR-DLC-ELOMagicReturns.pdf"
+    },
+    {
+      "name": "Trueflight",
+      "type": "spell",
+      "subtype": "Elflines Online spell",
+      "sourceCode": "ELM",
+      "page": 21,
+      "price": {
+        "amount": 10,
+        "currency": "eb",
+        "unit": "spellstone",
+        "note": "Spellstone: 10eb each or 80eb for 10; untradable."
+      },
+      "stats": {
+        "skill": "Magic (INT)",
+        "effectTags": [
+          "buff",
+          "ranged"
+        ],
+        "standard": {
+          "range": "Touch",
+          "hpCost": "1",
+          "damage": "None",
+          "elementality": "None"
+        },
+        "enhanced": {
+          "range": "Touch",
+          "hpCost": "1 (0 if cast on self)",
+          "damage": "None",
+          "elementality": "None"
+        },
+        "enhancedPage": 21,
+        "note": "Casting costs HP directly and uses INT + Magic + 1d10 vs the spell's range DV. An elf knows at most 3 spells from a Spellstone."
+      },
+      "confidence": "high",
+      "sourceUrl": "https://rtalsoriangames.com/wp-content/uploads/2025/05/RTG-CPR-DLC-ELOMagicReturns.pdf"
+    },
+    {
+      "name": "Walk Elfline",
+      "type": "spell",
+      "subtype": "Elflines Online spell",
+      "sourceCode": "ELM",
+      "page": 21,
+      "price": {
+        "amount": 10,
+        "currency": "eb",
+        "unit": "spellstone",
+        "note": "Spellstone: 10eb each or 80eb for 10; untradable."
+      },
+      "stats": {
+        "skill": "Magic (INT)",
+        "effectTags": [
+          "utility",
+          "travel"
+        ],
+        "standard": {
+          "range": "Touch",
+          "hpCost": "2",
+          "damage": "None",
+          "elementality": "None"
+        },
+        "enhanced": {
+          "range": "Touch",
+          "hpCost": "2",
+          "damage": "None",
+          "elementality": "None"
+        },
+        "enhancedPage": 21,
+        "note": "Casting costs HP directly and uses INT + Magic + 1d10 vs the spell's range DV. An elf knows at most 3 spells from a Spellstone."
+      },
+      "confidence": "high",
+      "sourceUrl": "https://rtalsoriangames.com/wp-content/uploads/2025/05/RTG-CPR-DLC-ELOMagicReturns.pdf"
+    },
+    {
+      "name": "Zazzolif Friend",
+      "type": "spell",
+      "subtype": "Elflines Online spell",
+      "sourceCode": "ELM",
+      "page": 22,
+      "price": {
+        "amount": 10,
+        "currency": "eb",
+        "unit": "spellstone",
+        "note": "Spellstone: 10eb each or 80eb for 10; untradable."
+      },
+      "stats": {
+        "skill": "Magic (INT)",
+        "effectTags": [
+          "summon",
+          "ally"
+        ],
+        "standard": {
+          "range": "Touch",
+          "hpCost": "Variable (see text)",
+          "damage": "None",
+          "elementality": "None"
+        },
+        "enhanced": {
+          "range": "Touch",
+          "hpCost": "Variable (see text)",
+          "damage": "None",
+          "elementality": "None"
+        },
+        "enhancedPage": 22,
+        "note": "Casting costs HP directly and uses INT + Magic + 1d10 vs the spell's range DV. An elf knows at most 3 spells from a Spellstone."
+      },
+      "confidence": "high",
+      "sourceUrl": "https://rtalsoriangames.com/wp-content/uploads/2025/05/RTG-CPR-DLC-ELOMagicReturns.pdf"
+    },
+    {
+      "name": "Zazzolite Aura",
+      "type": "spell",
+      "subtype": "Elflines Online spell",
+      "sourceCode": "ELM",
+      "page": 22,
+      "price": {
+        "amount": 10,
+        "currency": "eb",
+        "unit": "spellstone",
+        "note": "Spellstone: 10eb each or 80eb for 10; untradable."
+      },
+      "stats": {
+        "skill": "Magic (INT)",
+        "effectTags": [
+          "buff",
+          "elemental"
+        ],
+        "standard": {
+          "range": "Touch",
+          "hpCost": "1 (99 if caster’s Spellstone is corrupted)",
+          "damage": "None",
+          "elementality": "None"
+        },
+        "enhanced": {
+          "range": "Touch",
+          "hpCost": "1 (99 if caster’s Spellstone is corrupted)",
+          "damage": "None",
+          "elementality": "None"
+        },
+        "enhancedPage": 22,
+        "note": "Casting costs HP directly and uses INT + Magic + 1d10 vs the spell's range DV. An elf knows at most 3 spells from a Spellstone."
+      },
+      "confidence": "high",
+      "sourceUrl": "https://rtalsoriangames.com/wp-content/uploads/2025/05/RTG-CPR-DLC-ELOMagicReturns.pdf"
+    }
+  ],
+  "notes": "Extracted from the official free PDF. Effect summaries are controlled tags, not book prose. Spellstone cost is 10eb each / 80eb for 10."
+}

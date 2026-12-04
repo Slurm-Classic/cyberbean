@@ -1,0 +1,443 @@
+{
+  "pack": "ITU",
+  "title": "Invented Tech Upgrades",
+  "kind": "curated-candidate",
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-03",
+  "source": {
+    "code": "ITU",
+    "title": "Invented Tech Upgrades",
+    "sourceType": "dlc",
+    "era": "2045",
+    "publisher": "R. Talsorian Games",
+    "official": true,
+    "urls": [
+      "https://rtalsoriangames.com/wp-content/uploads/2026/03/RTG-CPR-DLC-InventedTechUpgradesv1.1.pdf",
+      "https://rtalsoriangames.com/downloadable-content/"
+    ]
+  },
+  "coverage": {
+    "expected": 18,
+    "included": 18,
+    "fullStats": 18,
+    "partial": 0,
+    "missing": []
+  },
+  "items": [
+    {
+      "name": "Double Chip",
+      "type": "itemUpgrade",
+      "subtype": "Invented Tech Upgrade",
+      "sourceCode": "ITU",
+      "page": 5,
+      "price": {
+        "amount": 1000,
+        "currency": "eb",
+        "unit": "materials",
+        "note": "Cost #2 only; also pay Cost #1 (cost of the item being upgraded) plus optional 50% labor."
+      },
+      "stats": {
+        "upgradeDV": 24,
+        "cost1": "Cost of the most expensive component Skill Chip",
+        "cost2": 1000,
+        "inventedBy": "Android Ace",
+        "thermometer": "Increases Skills without stacking with existing Skill increases.",
+        "effect": "Combines two Skill Chips into one chip with Humanity Loss 7 (2d6). Both chips' benefits apply; if both are the same Skill, it grants +4 instead of +3."
+      },
+      "confidence": "high",
+      "sourceUrl": "https://rtalsoriangames.com/wp-content/uploads/2026/03/RTG-CPR-DLC-InventedTechUpgradesv1.1.pdf"
+    },
+    {
+      "name": "Foundational Tuning",
+      "type": "itemUpgrade",
+      "subtype": "Invented Tech Upgrade",
+      "sourceCode": "ITU",
+      "page": 5,
+      "price": {
+        "amount": 1000,
+        "currency": "eb",
+        "unit": "materials",
+        "note": "Cost #2 only; also pay Cost #1 (cost of the item being upgraded) plus optional 50% labor."
+      },
+      "stats": {
+        "upgradeDV": 24,
+        "cost1": "Cost of item being upgraded",
+        "cost2": 1000,
+        "inventedBy": "Android Ace",
+        "thermometer": "Lessens a dangerous mechanic (Humanity Depression).",
+        "effect": "Install in non-borgware cyberware with Option Slots or Cyberfingers. Reduces the Humanity Depression of all installed options by 1."
+      },
+      "confidence": "high",
+      "sourceUrl": "https://rtalsoriangames.com/wp-content/uploads/2026/03/RTG-CPR-DLC-InventedTechUpgradesv1.1.pdf"
+    },
+    {
+      "name": "Rocket Runner",
+      "type": "itemUpgrade",
+      "subtype": "Invented Tech Upgrade",
+      "sourceCode": "ITU",
+      "page": 5,
+      "price": {
+        "amount": 500,
+        "currency": "eb",
+        "unit": "materials",
+        "note": "Cost #2 only; also pay Cost #1 (cost of the item being upgraded) plus optional 50% labor."
+      },
+      "stats": {
+        "upgradeDV": 24,
+        "cost1": "Cost of item being upgraded",
+        "cost2": 500,
+        "inventedBy": "Android Ace",
+        "thermometer": "Increases MOVE by 1; GM halved Cost #2 because two are needed.",
+        "effect": "Install in Skate Foot. When paired in two Skate Feet in two Cyberlegs, +1 MOVE for Move Actions. Each unit is separate; not for Cyberchairs."
+      },
+      "confidence": "high",
+      "sourceUrl": "https://rtalsoriangames.com/wp-content/uploads/2026/03/RTG-CPR-DLC-InventedTechUpgradesv1.1.pdf"
+    },
+    {
+      "name": "Combined Underbarrel",
+      "type": "itemUpgrade",
+      "subtype": "Invented Tech Upgrade",
+      "sourceCode": "ITU",
+      "page": 6,
+      "price": {
+        "amount": 500,
+        "currency": "eb",
+        "unit": "materials",
+        "note": "Cost #2 only; also pay Cost #1 (cost of the item being upgraded) plus optional 50% labor."
+      },
+      "stats": {
+        "upgradeDV": 21,
+        "cost1": "Cost of the most expensive component attachment",
+        "cost2": 500,
+        "inventedBy": "Jack Sawyer",
+        "thermometer": "Combines two weaker items into one.",
+        "effect": "Combines two Underbarrel attachments; uses the higher slot cost. Choose one function at a time; ammo is loaded separately; host firearm must accept both."
+      },
+      "confidence": "high",
+      "sourceUrl": "https://rtalsoriangames.com/wp-content/uploads/2026/03/RTG-CPR-DLC-InventedTechUpgradesv1.1.pdf"
+    },
+    {
+      "name": "Counterweight System",
+      "type": "itemUpgrade",
+      "subtype": "Invented Tech Upgrade",
+      "sourceCode": "ITU",
+      "page": 6,
+      "price": {
+        "amount": 500,
+        "currency": "eb",
+        "unit": "materials",
+        "note": "Cost #2 only; also pay Cost #1 (cost of the item being upgraded) plus optional 50% labor."
+      },
+      "stats": {
+        "upgradeDV": 21,
+        "cost1": "Cost of item being upgraded",
+        "cost2": 500,
+        "inventedBy": "Jack Sawyer",
+        "thermometer": "Reduces, but does not remove, a weapon downside.",
+        "effect": "Install on a weapon. Lowers the BODY requirement to wield or use the weapon or its functions by 3."
+      },
+      "confidence": "high",
+      "sourceUrl": "https://rtalsoriangames.com/wp-content/uploads/2026/03/RTG-CPR-DLC-InventedTechUpgradesv1.1.pdf"
+    },
+    {
+      "name": "Optimized Popup",
+      "type": "itemUpgrade",
+      "subtype": "Invented Tech Upgrade",
+      "sourceCode": "ITU",
+      "page": 6,
+      "price": {
+        "amount": 1000,
+        "currency": "eb",
+        "unit": "materials",
+        "note": "Cost #2 only; also pay Cost #1 (cost of the item being upgraded) plus optional 50% labor."
+      },
+      "stats": {
+        "upgradeDV": 24,
+        "cost1": "Cost of item being upgraded",
+        "cost2": 1000,
+        "inventedBy": "Jack Sawyer",
+        "thermometer": "Improves slot efficiency with a restriction.",
+        "effect": "Install on a Cyberarm. One ranged popup weapon costs no Option Slots; it may only take a Smartgun Link as an attachment. Not for Battlegloves."
+      },
+      "confidence": "high",
+      "sourceUrl": "https://rtalsoriangames.com/wp-content/uploads/2026/03/RTG-CPR-DLC-InventedTechUpgradesv1.1.pdf"
+    },
+    {
+      "name": "Function Driver",
+      "type": "itemUpgrade",
+      "subtype": "Invented Tech Upgrade",
+      "sourceCode": "ITU",
+      "page": 6,
+      "price": {
+        "amount": 500,
+        "currency": "eb",
+        "unit": "materials",
+        "note": "Cost #2 only; also pay Cost #1 (cost of the item being upgraded) plus optional 50% labor."
+      },
+      "stats": {
+        "upgradeDV": 17,
+        "cost1": "Cost of item being upgraded",
+        "cost2": 500,
+        "inventedBy": "Lotos",
+        "thermometer": "Unique cyberdeck slot efficiency.",
+        "effect": "Install on a cyberdeck. One 1-slot non-Black ICE program costs no slot; it can be derezzed but not destroyed by program effects. Program is separate."
+      },
+      "confidence": "high",
+      "sourceUrl": "https://rtalsoriangames.com/wp-content/uploads/2026/03/RTG-CPR-DLC-InventedTechUpgradesv1.1.pdf"
+    },
+    {
+      "name": "Netsuit Insulation",
+      "type": "itemUpgrade",
+      "subtype": "Invented Tech Upgrade",
+      "sourceCode": "ITU",
+      "page": 7,
+      "price": {
+        "amount": 500,
+        "currency": "eb",
+        "unit": "materials",
+        "note": "Cost #2 only; also pay Cost #1 (cost of the item being upgraded) plus optional 50% labor."
+      },
+      "stats": {
+        "upgradeDV": 21,
+        "cost1": "Cost of item being upgraded",
+        "cost2": 500,
+        "inventedBy": "Lotos",
+        "thermometer": "Situational defensive upgrade.",
+        "effect": "Install on a Bodyweight Suit or similar armor. Grants Insulated Wiring benefits without using the suit's Hardware-only Option Slot."
+      },
+      "confidence": "high",
+      "sourceUrl": "https://rtalsoriangames.com/wp-content/uploads/2026/03/RTG-CPR-DLC-InventedTechUpgradesv1.1.pdf"
+    },
+    {
+      "name": "Super Slide",
+      "type": "itemUpgrade",
+      "subtype": "Invented Tech Upgrade",
+      "sourceCode": "ITU",
+      "page": 7,
+      "price": {
+        "amount": 1000,
+        "currency": "eb",
+        "unit": "materials",
+        "note": "Cost #2 only; also pay Cost #1 (cost of the item being upgraded) plus optional 50% labor."
+      },
+      "stats": {
+        "upgradeDV": 24,
+        "cost1": "Cost of item being upgraded",
+        "cost2": 1000,
+        "inventedBy": "Lotos",
+        "thermometer": "Universally useful defensive program upgrade.",
+        "effect": "Install on a Speedy Gonzalvez or Worm program. When activated, the user can Slide twice per Turn."
+      },
+      "confidence": "high",
+      "sourceUrl": "https://rtalsoriangames.com/wp-content/uploads/2026/03/RTG-CPR-DLC-InventedTechUpgradesv1.1.pdf"
+    },
+    {
+      "name": "Experimental Load",
+      "type": "itemUpgrade",
+      "subtype": "Invented Tech Upgrade",
+      "sourceCode": "ITU",
+      "page": 7,
+      "price": {
+        "amount": 500,
+        "currency": "eb",
+        "unit": "materials",
+        "note": "Cost #2 only; also pay Cost #1 (cost of the item being upgraded) plus optional 50% labor."
+      },
+      "stats": {
+        "upgradeDV": 21,
+        "cost1": "Cost of the most expensive component ammo",
+        "cost2": 500,
+        "inventedBy": "Never Naughty Nedd",
+        "thermometer": "Unique concept, priced by GM.",
+        "effect": "Combines two non-smart, non-explosive ammo types; -4 to Attack Checks; target suffers both effects; weapon must fire both types. No grenade/rocket ammo. Cost is per 10."
+      },
+      "confidence": "high",
+      "sourceUrl": "https://rtalsoriangames.com/wp-content/uploads/2026/03/RTG-CPR-DLC-InventedTechUpgradesv1.1.pdf"
+    },
+    {
+      "name": "Stun Bunny",
+      "type": "itemUpgrade",
+      "subtype": "Invented Tech Upgrade",
+      "sourceCode": "ITU",
+      "page": 7,
+      "price": {
+        "amount": 1000,
+        "currency": "eb",
+        "unit": "materials",
+        "note": "Cost #2 only; also pay Cost #1 (cost of the item being upgraded) plus optional 50% labor."
+      },
+      "stats": {
+        "upgradeDV": 21,
+        "cost1": "Cost of item being upgraded",
+        "cost2": 1000,
+        "inventedBy": "Never Naughty Nedd",
+        "thermometer": "Combines two Medium/Mild upgrades with a downside.",
+        "effect": "Install in a firearm. Adds Microwaver and Stun Gun modes using the Pistols range table and an 8-shot rechargeable battery. Extra battery 50eb."
+      },
+      "confidence": "high",
+      "sourceUrl": "https://rtalsoriangames.com/wp-content/uploads/2026/03/RTG-CPR-DLC-InventedTechUpgradesv1.1.pdf"
+    },
+    {
+      "name": "Vorpal Coating",
+      "type": "itemUpgrade",
+      "subtype": "Invented Tech Upgrade",
+      "sourceCode": "ITU",
+      "page": 8,
+      "price": {
+        "amount": 1000,
+        "currency": "eb",
+        "unit": "materials",
+        "note": "Cost #2 only; also pay Cost #1 (cost of the item being upgraded) plus optional 50% labor."
+      },
+      "stats": {
+        "upgradeDV": 24,
+        "cost1": "Cost of item being upgraded",
+        "cost2": 1000,
+        "inventedBy": "Never Naughty Nedd",
+        "thermometer": "Straightforward offensive upgrade with a downside.",
+        "effect": "Install on a bladed melee weapon. On a random Critical Injury, roll twice on the table and choose the result."
+      },
+      "confidence": "high",
+      "sourceUrl": "https://rtalsoriangames.com/wp-content/uploads/2026/03/RTG-CPR-DLC-InventedTechUpgradesv1.1.pdf"
+    },
+    {
+      "name": "Flashbulb Beacon",
+      "type": "itemUpgrade",
+      "subtype": "Invented Tech Upgrade",
+      "sourceCode": "ITU",
+      "page": 8,
+      "price": {
+        "amount": 500,
+        "currency": "eb",
+        "unit": "materials",
+        "note": "Cost #2 only; also pay Cost #1 (cost of the item being upgraded) plus optional 50% labor."
+      },
+      "stats": {
+        "upgradeDV": 21,
+        "cost1": "Cost of item being upgraded",
+        "cost2": 500,
+        "inventedBy": "Troy Gordon",
+        "thermometer": "Situational weapon upgrade / underbarrel-equivalent.",
+        "effect": "Install in a Heavy Chassis Vehicle Upgrade. Action: target within 50 m/yds makes DV15 Resist Torture/Drugs or suffers Damaged Eye for 1 minute. Anti-Dazzle protects."
+      },
+      "confidence": "high",
+      "sourceUrl": "https://rtalsoriangames.com/wp-content/uploads/2026/03/RTG-CPR-DLC-InventedTechUpgradesv1.1.pdf"
+    },
+    {
+      "name": "Metalgear Armor Coating",
+      "type": "itemUpgrade",
+      "subtype": "Invented Tech Upgrade",
+      "sourceCode": "ITU",
+      "page": 8,
+      "price": {
+        "amount": 1000,
+        "currency": "eb",
+        "unit": "materials",
+        "note": "Cost #2 only; also pay Cost #1 (cost of the item being upgraded) plus optional 50% labor."
+      },
+      "stats": {
+        "upgradeDV": 24,
+        "cost1": "Cost of item being upgraded",
+        "cost2": 1000,
+        "inventedBy": "Troy Gordon",
+        "thermometer": "Universally useful defensive upgrade with a downside.",
+        "effect": "Install in an Armored Chassis Vehicle Upgrade. Vehicle Speed (Combat) -5 MOVE; Armored Chassis SP +3."
+      },
+      "confidence": "high",
+      "sourceUrl": "https://rtalsoriangames.com/wp-content/uploads/2026/03/RTG-CPR-DLC-InventedTechUpgradesv1.1.pdf"
+    },
+    {
+      "name": "Self-Driving Vehicle",
+      "type": "itemUpgrade",
+      "subtype": "Invented Tech Upgrade",
+      "sourceCode": "ITU",
+      "page": 8,
+      "price": {
+        "amount": 1000,
+        "currency": "eb",
+        "unit": "materials",
+        "note": "Cost #2 only; also pay Cost #1 (cost of the item being upgraded) plus optional 50% labor."
+      },
+      "stats": {
+        "upgradeDV": 24,
+        "cost1": "Cost of item being upgraded",
+        "cost2": 1000,
+        "inventedBy": "Troy Gordon",
+        "thermometer": "Unique concept; GM priced as an Imp Demon equivalent.",
+        "effect": "Install in a Communications Center Vehicle Upgrade. The onboard Agent's SAAI operates the vehicle with an effective Skill Base of 10."
+      },
+      "confidence": "high",
+      "sourceUrl": "https://rtalsoriangames.com/wp-content/uploads/2026/03/RTG-CPR-DLC-InventedTechUpgradesv1.1.pdf"
+    },
+    {
+      "name": "Calibrated Medscanner",
+      "type": "itemUpgrade",
+      "subtype": "Invented Tech Upgrade",
+      "sourceCode": "ITU",
+      "page": 9,
+      "price": {
+        "amount": 500,
+        "currency": "eb",
+        "unit": "materials",
+        "note": "Cost #2 only; also pay Cost #1 (cost of the item being upgraded) plus optional 50% labor."
+      },
+      "stats": {
+        "upgradeDV": 21,
+        "cost1": "Cost of item being upgraded",
+        "cost2": 500,
+        "inventedBy": "Tweak",
+        "thermometer": "Situational defensive upgrade.",
+        "effect": "Install in a Medscanner. When guiding Speedheal injection, treat the patient's BODY as +3 for HP recovery."
+      },
+      "confidence": "high",
+      "sourceUrl": "https://rtalsoriangames.com/wp-content/uploads/2026/03/RTG-CPR-DLC-InventedTechUpgradesv1.1.pdf"
+    },
+    {
+      "name": "Shredding Ax",
+      "type": "itemUpgrade",
+      "subtype": "Invented Tech Upgrade",
+      "sourceCode": "ITU",
+      "page": 9,
+      "price": {
+        "amount": 100,
+        "currency": "eb",
+        "unit": "materials",
+        "note": "Cost #2 only; also pay Cost #1 (cost of the item being upgraded) plus optional 50% labor."
+      },
+      "stats": {
+        "upgradeDV": 17,
+        "cost1": "Cost of item being upgraded",
+        "cost2": 100,
+        "inventedBy": "Tweak",
+        "thermometer": "Flavor / minor situational benefit.",
+        "effect": "Reinforces an electric guitar/keytaur or similar instrument: it becomes a Heavy Melee Weapon. A KillStrom Power Chord becomes a Very Heavy Melee Weapon instead."
+      },
+      "confidence": "high",
+      "sourceUrl": "https://rtalsoriangames.com/wp-content/uploads/2026/03/RTG-CPR-DLC-InventedTechUpgradesv1.1.pdf"
+    },
+    {
+      "name": "Superscanner",
+      "type": "itemUpgrade",
+      "subtype": "Invented Tech Upgrade",
+      "sourceCode": "ITU",
+      "page": 9,
+      "price": {
+        "amount": 500,
+        "currency": "eb",
+        "unit": "materials",
+        "note": "Cost #2 only; also pay Cost #1 (cost of the item being upgraded) plus optional 50% labor."
+      },
+      "stats": {
+        "upgradeDV": 21,
+        "cost1": "Cost of item being upgraded",
+        "cost2": 500,
+        "inventedBy": "Tweak",
+        "thermometer": "Situational weapon upgrade.",
+        "effect": "Install in a Techscanner. It can guide a Microwaver or similar attack at -4; on a hit, the user chooses which non-foundational cyberware is disabled."
+      },
+      "confidence": "high",
+      "sourceUrl": "https://rtalsoriangames.com/wp-content/uploads/2026/03/RTG-CPR-DLC-InventedTechUpgradesv1.1.pdf"
+    }
+  ],
+  "notes": "Extracted from official v1.1 PDF. Prices are Cost #2 materials only; Cost #1 and optional labor are recorded in stats."
+}

@@ -1,0 +1,1571 @@
+{
+  "pack": "IR5",
+  "title": "Interface RED v5 - Solo of Fortune 2045",
+  "kind": "curated-candidate",
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-03",
+  "source": {
+    "code": "IR5",
+    "title": "Interface RED v5 - Solo of Fortune 2045",
+    "sourceType": "supplement",
+    "era": "2045",
+    "publisher": "R. Talsorian Games",
+    "official": true,
+    "urls": [
+      "https://cyberpunk.fandom.com/wiki/Solo_of_Fortune_2045",
+      "https://rtalsoriangames.com/2026/01/24/cyberpunk-red-alert-interface-red-volume-5-solo-of-fortune-2045-released/"
+    ]
+  },
+  "coverage": {
+    "expected": 66,
+    "included": 66,
+    "fullStats": 66,
+    "partial": 0,
+    "missing": [
+      "exact IR5 page for Light Metalgear and Arrowhypo Ammunition"
+    ],
+    "notes": "Compiled from the official item list and per-item stat infoboxes/overviews on the Cyberpunk Wiki. No book prose. Values are secondary-source verified; confidence medium."
+  },
+  "items": [
+    {
+      "name": "Arasaka Neo Rapid Assault 16",
+      "type": "weapon",
+      "subtype": "Shotgun (Excellent Quality)",
+      "sourceCode": "IR5",
+      "page": 116,
+      "price": {
+        "amount": 1600,
+        "currency": "eb",
+        "unit": "each",
+        "category": "Very Expensive"
+      },
+      "stats": {
+        "damage": "5d6",
+        "shots": 16,
+        "rof": 1,
+        "skill": "Shoulder Arms",
+        "special": "Autofire (Machine Pistol 4); Shotgun Shell",
+        "availability": "Very Expensive"
+      },
+      "summary": "Arasaka shotgun replacement; high price, 16-shell magazine, Autofire and shotgun-shell modes.",
+      "confidence": "medium",
+      "sourceUrl": "https://cyberpunk.fandom.com/wiki/Arasaka_Neo_Rapid_Assault_16"
+    },
+    {
+      "name": "Arasaka Takanami SMG",
+      "type": "weapon",
+      "subtype": "Heavy SMG (Excellent Quality)",
+      "sourceCode": "IR5",
+      "page": 116,
+      "price": {
+        "amount": 600,
+        "currency": "eb",
+        "unit": "each",
+        "category": "Expensive"
+      },
+      "stats": {
+        "damage": "3d6",
+        "shots": 50,
+        "rof": 1,
+        "skill": "Handgun",
+        "special": "Autofire (SMG 4); Suppressive Fire",
+        "slots": 2,
+        "availability": "Expensive"
+      },
+      "summary": "Higher-calibre Minami 10 variant; pre-equipped Extended Magazine and 2 attachment slots.",
+      "confidence": "medium",
+      "sourceUrl": "https://cyberpunk.fandom.com/wiki/Arasaka_Takanami_SMG"
+    },
+    {
+      "name": "MetaCorp Chaingun \"Victoria\"",
+      "type": "weapon",
+      "subtype": "Machine Gun (Excellent Quality)",
+      "sourceCode": "IR5",
+      "page": 116,
+      "price": {
+        "amount": 4000,
+        "currency": "eb",
+        "unit": "each",
+        "category": "Luxury"
+      },
+      "stats": {
+        "damage": "N/A (Autofire only)",
+        "shots": 16,
+        "rof": 1,
+        "skill": "N/A",
+        "special": "Autofire (Machine Gun 5); Suppressive Fire",
+        "bodyRequirement": 11,
+        "autofireAmmoUse": 20,
+        "reloadActions": 2,
+        "availability": "Luxury"
+      },
+      "summary": "Chain-driven sealed machine gun; only Autofire/Suppressive Fire, each using 20 rounds. BODY 11 or mounted.",
+      "confidence": "medium",
+      "sourceUrl": "https://cyberpunk.fandom.com/wiki/MetaCorp_Chaingun_Victoria"
+    },
+    {
+      "name": "Midnight Arms Dawnmaker AMR",
+      "type": "weapon",
+      "subtype": "Sniper Rifle (Excellent Quality)",
+      "sourceCode": "IR5",
+      "page": 117,
+      "price": {
+        "amount": 2300,
+        "currency": "eb",
+        "unit": "each",
+        "category": "Very Expensive"
+      },
+      "stats": {
+        "damage": "6d6",
+        "shots": 4,
+        "rof": 1,
+        "skill": "Heavy Weapons",
+        "special": "None",
+        "availability": "Very Expensive"
+      },
+      "summary": "Anti-materiel sniper rifle; pre-equipped Infrared Nightvision Scope, Smartgun Link, and Sniper Rifle Rechamber.",
+      "confidence": "medium",
+      "sourceUrl": "https://cyberpunk.fandom.com/wiki/Midnight_Arms_Dawnmaker_AMR"
+    },
+    {
+      "name": "Midnight Arms Midnight Assault HB",
+      "type": "weapon",
+      "subtype": "Machine Gun",
+      "sourceCode": "IR5",
+      "page": 117,
+      "price": {
+        "amount": 3000,
+        "currency": "eb",
+        "unit": "each",
+        "category": "Luxury"
+      },
+      "stats": {
+        "damage": "5d6",
+        "shots": 60,
+        "rof": 1,
+        "skill": "Heavy Weapons",
+        "special": "Autofire (Machine Gun 5); Suppressive Fire",
+        "bodyRequirement": 11,
+        "availability": "Luxury"
+      },
+      "summary": "Heavy machine gun; BODY 11, mounted, or prone. Nomads may install it with a Vehicle Heavy Weapon Mount.",
+      "confidence": "medium",
+      "sourceUrl": "https://cyberpunk.fandom.com/wiki/Midnight_Arms_Midnight_Assault_HB"
+    },
+    {
+      "name": "Militech MK.27 LMG",
+      "type": "weapon",
+      "subtype": "Machine Gun",
+      "sourceCode": "IR5",
+      "page": 117,
+      "price": {
+        "amount": 1400,
+        "currency": "eb",
+        "unit": "each",
+        "category": "Very Expensive"
+      },
+      "stats": {
+        "damage": "4d6",
+        "shots": 80,
+        "rof": 1,
+        "skill": "Heavy Weapons",
+        "special": "Autofire (Machine Gun 4); Suppressive Fire",
+        "bodyRequirement": 11,
+        "reloadActions": 2,
+        "availability": "Very Expensive"
+      },
+      "summary": "Light machine gun; BODY 11, mounted, or prone; 2-Action reload.",
+      "confidence": "medium",
+      "sourceUrl": "https://cyberpunk.fandom.com/wiki/Militech_MK.27_LMG"
+    },
+    {
+      "name": "Militech Mountain Goat Rifle",
+      "type": "weapon",
+      "subtype": "Assault Rifle",
+      "sourceCode": "IR5",
+      "page": 117,
+      "price": {
+        "amount": 1550,
+        "currency": "eb",
+        "unit": "each",
+        "category": "Very Expensive"
+      },
+      "stats": {
+        "damage": "5d6",
+        "shots": 25,
+        "rof": 1,
+        "skill": "Shoulder Arms",
+        "special": "Autofire (Assault Rifle 4); Suppressive Fire",
+        "availability": "Very Expensive"
+      },
+      "summary": "Solo-market assault rifle; pre-equipped Smartgun Link and Sniping Scope.",
+      "confidence": "medium",
+      "sourceUrl": "https://cyberpunk.fandom.com/wiki/Militech_Mountain_Goat_Rifle"
+    },
+    {
+      "name": "Techtronika Russia BMG-500 (Silver Edition)",
+      "type": "weapon",
+      "subtype": "Machine Gun",
+      "sourceCode": "IR5",
+      "page": 118,
+      "price": {
+        "amount": 3000,
+        "currency": "eb",
+        "unit": "each",
+        "category": "Luxury"
+      },
+      "stats": {
+        "damage": "5d6",
+        "shots": 500,
+        "rof": 1,
+        "skill": "Heavy Weapons",
+        "special": "Autofire (Assault Rifle 5); Suppressive Fire",
+        "bodyRequirement": 11,
+        "availability": "Luxury"
+      },
+      "summary": "BMG-500 variant with a magnetic feed assist; BODY 11, mounted, or prone.",
+      "confidence": "medium",
+      "sourceUrl": "https://cyberpunk.fandom.com/wiki/Techtronika_Russia_BMG-500_%28Silver_Edition%29"
+    },
+    {
+      "name": "Tsunami Arms Helix (Citrus Edition)",
+      "type": "weapon",
+      "subtype": "Machine Gun (Excellent Quality)",
+      "sourceCode": "IR5",
+      "page": 118,
+      "price": {
+        "amount": 3000,
+        "currency": "eb",
+        "unit": "each",
+        "category": "Luxury"
+      },
+      "stats": {
+        "damage": "N/A (Autofire only)",
+        "shots": 40,
+        "rof": 1,
+        "skill": "N/A",
+        "special": "Autofire (Machine Pistol 5); Suppressive Fire",
+        "bodyRequirement": 11,
+        "reloadActions": 2,
+        "availability": "Luxury"
+      },
+      "summary": "Hex-barrel gatling; Autofire only; BODY 11 or mounted; 2-Action reload.",
+      "confidence": "medium",
+      "sourceUrl": "https://cyberpunk.fandom.com/wiki/Tsunami_Arms_Helix_%28Citrus_Edition%29"
+    },
+    {
+      "name": "Scatter Ratter",
+      "type": "weapon",
+      "subtype": "Machine Gun (Poor Quality)",
+      "sourceCode": "IR5",
+      "page": 118,
+      "price": {
+        "amount": 2552,
+        "currency": "eb",
+        "unit": "each",
+        "category": "Very Expensive"
+      },
+      "stats": {
+        "damage": "4d6",
+        "shots": 56,
+        "rof": 1,
+        "skill": "Heavy Weapons",
+        "special": "Autofire (SMG 5); Suppressive Fire",
+        "bodyRequirement": 8,
+        "availability": "Very Expensive"
+      },
+      "summary": "Open-source techprinted gun; after a single-shot Turn it counts as Excellent Quality next Turn. BODY 8 or mounted; 2-Action reload.",
+      "confidence": "medium",
+      "sourceUrl": "https://cyberpunk.fandom.com/wiki/Scatter_Ratter"
+    },
+    {
+      "name": "Tsunami Arms \"Deathwind\" Railgun",
+      "type": "weapon",
+      "subtype": "Sniper Rifle (Excellent Quality)",
+      "sourceCode": "IR5",
+      "page": 119,
+      "price": {
+        "amount": 12000,
+        "currency": "eb",
+        "unit": "each",
+        "category": "Super Luxury"
+      },
+      "stats": {
+        "damage": "6d6",
+        "shots": 30,
+        "rof": 1,
+        "skill": "Heavy Weapons",
+        "special": "Ignores armor below SP12",
+        "bodyRequirement": "14 (12 if prone)",
+        "availability": "Super Luxury"
+      },
+      "summary": "Anti-ACPA railgun; ignores armor below SP12. After every third shot in 10 rounds it becomes Poor until vented. Pre-equipped Smartgun Link, Sniper Rifle Rechamber, Sniper Scout Barrel.",
+      "confidence": "medium",
+      "sourceUrl": "https://cyberpunk.fandom.com/wiki/Tsunami_Arms_Deathwind_Railgun"
+    },
+    {
+      "name": "Militech \"Big Boomer\"",
+      "type": "weapon",
+      "subtype": "Very Heavy Pistol (Excellent Quality)",
+      "sourceCode": "IR5",
+      "page": 123,
+      "price": {
+        "amount": 1100,
+        "currency": "eb",
+        "unit": "each",
+        "category": "Expensive"
+      },
+      "stats": {
+        "damage": "4d6",
+        "shots": 28,
+        "rof": 1,
+        "skill": "Handgun",
+        "special": "Autofire (Machine Pistol 4)",
+        "availability": "Expensive"
+      },
+      "summary": "Short-barrel service pistol; pre-equipped Drum Magazine and Pistol Autosear.",
+      "confidence": "medium",
+      "sourceUrl": "https://cyberpunk.fandom.com/wiki/Militech_Big_Boomer"
+    },
+    {
+      "name": "Ammunition Compatibility Internals",
+      "type": "itemUpgrade",
+      "subtype": "Weapon Attachment",
+      "sourceCode": "IR5",
+      "page": 111,
+      "price": {
+        "amount": 100,
+        "currency": "eb",
+        "unit": "each",
+        "category": "Premium"
+      },
+      "stats": {
+        "slots": 0,
+        "installDV": 17,
+        "installSkill": "Weapons Tech",
+        "permanent": true,
+        "availability": "Premium"
+      },
+      "summary": "0-slot permanent internal modification for standard bullet/shell firearms; lets the weapon fire non-basic ammo it otherwise could not.",
+      "confidence": "medium",
+      "sourceUrl": "https://cyberpunk.fandom.com/wiki/Ammunition_Compatibility_Internals"
+    },
+    {
+      "name": "Reinforced String",
+      "type": "itemUpgrade",
+      "subtype": "Weapon Attachment",
+      "sourceCode": "IR5",
+      "page": 111,
+      "price": {
+        "amount": 250,
+        "currency": "eb",
+        "unit": "each",
+        "category": "Expensive"
+      },
+      "stats": {
+        "slots": 0,
+        "installDV": 17,
+        "installSkill": "Archery or Weaponsteck",
+        "permanent": true,
+        "damageBonus": "+1d6 (max 5d6)",
+        "hands": 2,
+        "availability": "Expensive"
+      },
+      "summary": "Bow/crossbow string upgrade; +1d6 damage to a maximum of 5d6; the bow must be fired two-handed.",
+      "confidence": "medium",
+      "sourceUrl": "https://cyberpunk.fandom.com/wiki/Reinforced_String"
+    },
+    {
+      "name": "Sniper Rifle Rechamber",
+      "type": "itemUpgrade",
+      "subtype": "Weapon Attachment",
+      "sourceCode": "IR5",
+      "page": 111,
+      "price": {
+        "amount": 300,
+        "currency": "eb",
+        "unit": "each",
+        "category": "Expensive"
+      },
+      "stats": {
+        "slots": 0,
+        "installDV": 17,
+        "installSkill": "Weaponsteck",
+        "permanent": true,
+        "damageBonus": "+1d6 (max 6d6)",
+        "availability": "Expensive"
+      },
+      "summary": "Sniper rifle rechamber; +1d6 damage to a maximum of 6d6.",
+      "confidence": "medium",
+      "sourceUrl": "https://cyberpunk.fandom.com/wiki/Sniper_Rifle_Rechamber"
+    },
+    {
+      "name": "Compatibility Rail",
+      "type": "itemUpgrade",
+      "subtype": "Weapon Attachment",
+      "sourceCode": "IR5",
+      "page": 111,
+      "price": {
+        "amount": 50,
+        "currency": "eb",
+        "unit": "each",
+        "category": "Costly"
+      },
+      "stats": {
+        "slots": 0,
+        "installDV": 17,
+        "installSkill": "Weaponsteck",
+        "permanent": true,
+        "grants": "one scope attachment slot",
+        "availability": "Costly"
+      },
+      "summary": "0-slot rail that adds an attachment slot usable for a scope.",
+      "confidence": "medium",
+      "sourceUrl": "https://cyberpunk.fandom.com/wiki/Compatibility_Rail"
+    },
+    {
+      "name": "Range Table Modification",
+      "type": "itemUpgrade",
+      "subtype": "Weapon Attachment",
+      "sourceCode": "IR5",
+      "page": 111,
+      "price": {
+        "amount": 100,
+        "currency": "eb",
+        "unit": "each",
+        "category": "Premium"
+      },
+      "stats": {
+        "slots": 0,
+        "installDV": null,
+        "permanent": false,
+        "grants": "alternate range table",
+        "availability": "Premium"
+      },
+      "summary": "Switches a firearm to a modified range table for its type; examples include Sniper Scout Barrel and Long Tube.",
+      "confidence": "medium",
+      "sourceUrl": "https://cyberpunk.fandom.com/wiki/Range_Table_Modification"
+    },
+    {
+      "name": "Pistol Autosear",
+      "type": "itemUpgrade",
+      "subtype": "Weapon Attachment",
+      "sourceCode": "IR5",
+      "page": 115,
+      "price": {
+        "amount": 100,
+        "currency": "eb",
+        "unit": "each",
+        "category": "Premium"
+      },
+      "stats": {
+        "slots": 0,
+        "installDV": null,
+        "permanent": false,
+        "grants": "Autofire (Machine Pistol 3) + Suppressive Fire",
+        "availability": "Premium"
+      },
+      "summary": "Pistol gains Autofire (Machine Pistol 3) and Suppressive Fire; Excellent Quality or already-autofire pistols get Machine Pistol 4.",
+      "confidence": "medium",
+      "sourceUrl": "https://cyberpunk.fandom.com/wiki/Pistol_Autosear"
+    },
+    {
+      "name": "Shotgun Automatic Control Group",
+      "type": "itemUpgrade",
+      "subtype": "Weapon Attachment",
+      "sourceCode": "IR5",
+      "page": 115,
+      "price": {
+        "amount": 100,
+        "currency": "eb",
+        "unit": "each",
+        "category": "Premium"
+      },
+      "stats": {
+        "slots": 0,
+        "installDV": 17,
+        "installSkill": "Weaponsteck",
+        "permanent": false,
+        "grants": "Autofire (Machine Pistol 3) + Suppressive Fire",
+        "availability": "Premium"
+      },
+      "summary": "Shotgun gains Autofire (Machine Pistol 3/4). With shotgun shells it can fire 4 shells using Autofire; targets dodge at -3.",
+      "confidence": "medium",
+      "sourceUrl": "https://cyberpunk.fandom.com/wiki/Shotgun_Automatic_Control_Group"
+    },
+    {
+      "name": "SMG Cyclic Internals",
+      "type": "itemUpgrade",
+      "subtype": "Weapon Attachment",
+      "sourceCode": "IR5",
+      "page": 115,
+      "price": {
+        "amount": 100,
+        "currency": "eb",
+        "unit": "each",
+        "category": "Premium"
+      },
+      "stats": {
+        "slots": 0,
+        "installDV": 17,
+        "installSkill": "Weaponsteck",
+        "permanent": false,
+        "grants": "Autofire (SMG 4) or (Machine Pistol 4)",
+        "availability": "Premium"
+      },
+      "summary": "Replaces an existing Autofire (SMG 3) mode with SMG 4 or Machine Pistol 4.",
+      "confidence": "medium",
+      "sourceUrl": "https://cyberpunk.fandom.com/wiki/SMG_Cyclic_Internals"
+    },
+    {
+      "name": "Burrowing Ammunition",
+      "type": "ammo",
+      "subtype": "Ammunition",
+      "sourceCode": "IR5",
+      "page": 120,
+      "price": {
+        "amount": 40,
+        "currency": "eb",
+        "unit": "10 rounds",
+        "category": "Costly"
+      },
+      "stats": {
+        "unit": "10 rounds",
+        "effect": "Critical Injuries from this ammo resist Quick Fix; Quick Fix/Treatment DV +2.",
+        "availability": "Costly"
+      },
+      "summary": "Burrowing rounds make Critical Injuries harder to treat; a Quick Fix must fully repair the injury.",
+      "confidence": "medium",
+      "sourceUrl": "https://cyberpunk.fandom.com/wiki/Burrowing_Ammunition"
+    },
+    {
+      "name": "Explosive Ammunition",
+      "type": "ammo",
+      "subtype": "Ammunition",
+      "sourceCode": "IR5",
+      "page": 120,
+      "price": {
+        "amount": 100,
+        "currency": "eb",
+        "unit": "10 rounds",
+        "category": "Premium"
+      },
+      "stats": {
+        "unit": "10 rounds",
+        "damageModifier": -2,
+        "effect": "A damage die result of 5 counts as 6 for causing a Critical Injury; no Aimed Shots.",
+        "damage": "-2",
+        "availability": "Premium"
+      },
+      "summary": "Explosive rounds improve Critical Injury odds; cannot make Aimed Shots.",
+      "confidence": "medium",
+      "sourceUrl": "https://cyberpunk.fandom.com/wiki/Explosive_Ammunition"
+    },
+    {
+      "name": "High Precision Ammunition",
+      "type": "ammo",
+      "subtype": "Ammunition",
+      "sourceCode": "IR5",
+      "page": 120,
+      "price": {
+        "amount": 100,
+        "currency": "eb",
+        "unit": "10 rounds",
+        "category": "Premium"
+      },
+      "stats": {
+        "unit": "10 rounds",
+        "effect": "+1 to single-shot Attack Checks; +2 to Aimed Shots; requires Combat Awareness or skill 7+.",
+        "availability": "Premium"
+      },
+      "summary": "Precision ammo for skilled shooters; best with Aimed Shots.",
+      "confidence": "medium",
+      "sourceUrl": "https://cyberpunk.fandom.com/wiki/High_Precision_Ammunition"
+    },
+    {
+      "name": "High Velocity Ammunition",
+      "type": "ammo",
+      "subtype": "Ammunition",
+      "sourceCode": "IR5",
+      "page": 120,
+      "price": {
+        "amount": 40,
+        "currency": "eb",
+        "unit": "10 rounds",
+        "category": "Costly"
+      },
+      "stats": {
+        "unit": "10 rounds",
+        "effect": "Targets attempting to dodge suffer -2.",
+        "availability": "Costly"
+      },
+      "summary": "High-velocity rounds penalize dodging.",
+      "confidence": "medium",
+      "sourceUrl": "https://cyberpunk.fandom.com/wiki/High_Velocity_Ammunition"
+    },
+    {
+      "name": "Hyper Expansive Ammunition",
+      "type": "ammo",
+      "subtype": "Ammunition",
+      "sourceCode": "IR5",
+      "page": 121,
+      "price": {
+        "amount": 100,
+        "currency": "eb",
+        "unit": "10 rounds",
+        "category": "Expensive"
+      },
+      "stats": {
+        "unit": "10 rounds",
+        "effect": "A Critical Injury also deals an additional Critical Injury without bonus damage.",
+        "availability": "Expensive"
+      },
+      "summary": "Hyper-expansive rounds add a second Critical Injury without bonus damage.",
+      "confidence": "medium",
+      "sourceUrl": "https://cyberpunk.fandom.com/wiki/Hyper_Expansive_Ammunition"
+    },
+    {
+      "name": "Serrated Arrow / Hollow Point Ammunition",
+      "type": "ammo",
+      "subtype": "Ammunition",
+      "sourceCode": "IR5",
+      "page": 121,
+      "price": {
+        "amount": 30,
+        "currency": "eb",
+        "unit": "10 rounds",
+        "category": "Costly"
+      },
+      "stats": {
+        "unit": "10 rounds",
+        "effect": "A Foreign Object Critical Injury also deals an additional Critical Injury, including bonus damage.",
+        "availability": "Costly"
+      },
+      "summary": "Serrated arrows/hollow points compound Foreign Object Critical Injuries.",
+      "confidence": "medium",
+      "sourceUrl": "https://cyberpunk.fandom.com/wiki/Serrated_Arrow/Hollow_Point_Ammunition"
+    },
+    {
+      "name": "Tracer Ammunition",
+      "type": "ammo",
+      "subtype": "Ammunition",
+      "sourceCode": "IR5",
+      "page": 121,
+      "price": {
+        "amount": 40,
+        "currency": "eb",
+        "unit": "10 rounds",
+        "category": "Expensive"
+      },
+      "stats": {
+        "unit": "10 rounds",
+        "effect": "+1 to Autofire Skill Checks.",
+        "availability": "Expensive"
+      },
+      "summary": "Tracer rounds improve Autofire accuracy.",
+      "confidence": "medium",
+      "sourceUrl": "https://cyberpunk.fandom.com/wiki/Tracer_Ammunition"
+    },
+    {
+      "name": "Arrowhypo Ammunition",
+      "type": "ammo",
+      "subtype": "Ammunition",
+      "sourceCode": "IR5",
+      "page": null,
+      "price": {
+        "amount": 100,
+        "currency": "eb",
+        "unit": "1 round",
+        "category": "Cheap"
+      },
+      "stats": {
+        "unit": "1 round",
+        "effect": "Arrow with an Airhypo; injects one dose of a loaded drug on hit; retrievable.",
+        "damage": "0",
+        "availability": "Cheap"
+      },
+      "summary": "Drug-delivery arrow for bows/crossbows; reprint from REDSD.",
+      "confidence": "medium",
+      "sourceUrl": "https://cyberpunk.fandom.com/wiki/Arrowhypo_Ammunition",
+      "alsoIn": [
+        "REDSD"
+      ],
+      "pageNote": "IR5 reprint; no page citation in the checked wiki source.",
+      "notes": "The checked source lists 100eb per round but also availability Cheap; the category looks inconsistent. Verify against REDSD/IR5 before publishing."
+    },
+    {
+      "name": "Airburst Ammunition",
+      "type": "ammo",
+      "subtype": "Ammunition",
+      "sourceCode": "IR5",
+      "page": 126,
+      "price": {
+        "amount": 125,
+        "currency": "eb",
+        "unit": "1 round",
+        "category": "Expensive"
+      },
+      "stats": {
+        "unit": "1 round",
+        "effect": "Rocket/grenade loaded with 3 doses; aerosolizes the drug midair.",
+        "damage": "N/A",
+        "availability": "Expensive"
+      },
+      "summary": "Airburst munition disperses up to 3 doses of a drug in an area.",
+      "confidence": "medium",
+      "sourceUrl": "https://cyberpunk.fandom.com/wiki/Airburst_Ammunition"
+    },
+    {
+      "name": "C9 Charge",
+      "type": "explosive",
+      "subtype": "Plastic Explosive",
+      "sourceCode": "IR5",
+      "page": 121,
+      "price": {
+        "amount": 250,
+        "currency": "eb",
+        "unit": "each",
+        "category": "Expensive"
+      },
+      "stats": {
+        "damage": "8d6 (success) / 5d6 (failed setup)",
+        "setupDV": 17,
+        "setupSkill": "Demolitions",
+        "armTime": "10 rounds",
+        "remoteRange": "1 mile",
+        "availability": "Expensive"
+      },
+      "summary": "Militech plastic explosive; DV17 Demolitions. Success 8d6, failure 5d6; explodes as an AP grenade; 10 rounds to arm.",
+      "confidence": "medium",
+      "sourceUrl": "https://cyberpunk.fandom.com/wiki/C9_Charge"
+    },
+    {
+      "name": "C9 Kill Switch",
+      "type": "explosive",
+      "subtype": "Detonator Accessory",
+      "sourceCode": "IR5",
+      "page": 121,
+      "price": {
+        "amount": 100,
+        "currency": "eb",
+        "unit": "each",
+        "category": "Premium"
+      },
+      "stats": {
+        "effect": "Detonates an attached C9 Charge if an unauthorized user operates the protected vehicle/ACPA/weapon/cyberdeck.",
+        "availability": "Premium"
+      },
+      "summary": "Anti-tamper trigger for a C9 Charge on a Security Upgrade, Authorization Handshake Port, Smartgun Link, or DNA Lock cyberdeck.",
+      "confidence": "medium",
+      "sourceUrl": "https://cyberpunk.fandom.com/wiki/C9_Kill_Switch"
+    },
+    {
+      "name": "Mini C9 Charge",
+      "type": "explosive",
+      "subtype": "Plastic Explosive",
+      "sourceCode": "IR5",
+      "page": 121,
+      "price": {
+        "amount": 60,
+        "currency": "eb",
+        "unit": "each",
+        "category": "Premium"
+      },
+      "stats": {
+        "damage": "6d6 (success) / 4d6 (failed setup)",
+        "setupDV": 17,
+        "setupSkill": "Demolitions",
+        "armTime": "10 rounds",
+        "remoteRange": "1 mile",
+        "availability": "Premium"
+      },
+      "summary": "Compact C9; DV17 Demolitions; success 6d6, failure 4d6; AP-grenade blast; 10 rounds to arm.",
+      "confidence": "medium",
+      "sourceUrl": "https://cyberpunk.fandom.com/wiki/Mini_C9_Charge"
+    },
+    {
+      "name": "Highland Defense Stickybomb Launcher",
+      "type": "weapon",
+      "subtype": "Grenade Launcher",
+      "sourceCode": "IR5",
+      "page": 122,
+      "price": {
+        "amount": 1300,
+        "currency": "eb",
+        "unit": "each"
+      },
+      "stats": {
+        "damage": "By Mini C9 Charge",
+        "shots": 8,
+        "rof": 2,
+        "skill": "Heavy Weapons",
+        "special": "Explosive; fires Mini C9 Charges"
+      },
+      "summary": "Launches Mini C9 Charges that stick and can only be remotely detonated; 10 rounds to activate; can be moved safely.",
+      "confidence": "medium",
+      "sourceUrl": "https://cyberpunk.fandom.com/wiki/Highland_Defense_Stickybomb_Launcher"
+    },
+    {
+      "name": "Authorization Handshake Port",
+      "type": "gear",
+      "subtype": "ACPA/Linear Frame Security",
+      "sourceCode": "IR5",
+      "page": 123,
+      "price": {
+        "amount": 100,
+        "currency": "eb",
+        "unit": "each",
+        "category": "Premium"
+      },
+      "stats": {
+        "effect": "Blocks use without correct credentials; bypass 24h at DV17 Electronics/Security or disable at DV24."
+      },
+      "summary": "Credential lock for ACPA or Interface-Plug Linear Frames.",
+      "confidence": "medium",
+      "sourceUrl": "https://cyberpunk.fandom.com/wiki/Authorization_Handshake_Port"
+    },
+    {
+      "name": "Thermal Decoy",
+      "type": "gear",
+      "subtype": "Decoy",
+      "sourceCode": "IR5",
+      "page": 123,
+      "price": {
+        "amount": 100,
+        "currency": "eb",
+        "unit": "each",
+        "category": "Premium"
+      },
+      "stats": {
+        "effect": "Appears as a person to smart/tech weapons and IR; DV17 Perception to identify (-2 with IR); destroyed if attacked."
+      },
+      "summary": "Inflatable heated decoy that enters the combat queue like an enemy but does not attack.",
+      "confidence": "medium",
+      "sourceUrl": "https://cyberpunk.fandom.com/wiki/Thermal_Decoy_%28RED%29"
+    },
+    {
+      "name": "Multihypo",
+      "type": "gear",
+      "subtype": "Drug Delivery",
+      "sourceCode": "IR5",
+      "page": 126,
+      "price": {
+        "amount": 500,
+        "currency": "eb",
+        "unit": "each",
+        "category": "Expensive"
+      },
+      "stats": {
+        "reservoirs": 4,
+        "effect": "Quad-chamber Airhypo; can inject multiple different drugs at once; too large for a conscious unwilling target."
+      },
+      "summary": "Four-reservoir Airhypo for mixed drug delivery.",
+      "confidence": "medium",
+      "sourceUrl": "https://cyberpunk.fandom.com/wiki/Multihypo"
+    },
+    {
+      "name": "Anti-Cerebral",
+      "type": "drug",
+      "subtype": "Neurotoxin",
+      "sourceCode": "IR5",
+      "page": 127,
+      "price": {
+        "amount": 60,
+        "currency": "eb",
+        "unit": "dose"
+      },
+      "stats": {
+        "duration": "Permanent",
+        "effect": "1d6 Humanity Loss; DV17 Resist Torture/Drugs or an additional 1d6 Humanity Loss."
+      },
+      "summary": "Neurotoxin that causes permanent Humanity Loss.",
+      "confidence": "medium",
+      "sourceUrl": "https://cyberpunk.fandom.com/wiki/Anti-Cerebral"
+    },
+    {
+      "name": "Deliriant",
+      "type": "drug",
+      "subtype": "Neurotoxin",
+      "sourceCode": "IR5",
+      "page": 127,
+      "price": {
+        "amount": 50,
+        "currency": "eb",
+        "unit": "dose"
+      },
+      "stats": {
+        "duration": "10 minutes",
+        "effect": "Damaged Ear, Damaged Eye, and Torn Muscle Critical Injuries without bonus damage; Blue Glass addicts risk an extra 1d6 Humanity Loss (DV17)."
+      },
+      "summary": "Hallucinogen that inflicts three temporary Critical Injuries.",
+      "confidence": "medium",
+      "sourceUrl": "https://cyberpunk.fandom.com/wiki/Deliriant"
+    },
+    {
+      "name": "Mindfire",
+      "type": "drug",
+      "subtype": "Neurotoxin",
+      "sourceCode": "IR5",
+      "page": 127,
+      "price": {
+        "amount": 50,
+        "currency": "eb",
+        "unit": "dose"
+      },
+      "stats": {
+        "duration": "1 minute",
+        "effect": "DV15 Resist Torture/Drugs or 1 direct HP per Turn; cannot kill; DV15 or 1d6 Humanity Loss."
+      },
+      "summary": "Migraine neurotoxin; painful but non-lethal.",
+      "confidence": "medium",
+      "sourceUrl": "https://cyberpunk.fandom.com/wiki/Mindfire"
+    },
+    {
+      "name": "Mortalis",
+      "type": "drug",
+      "subtype": "Toxin",
+      "sourceCode": "IR5",
+      "page": 127,
+      "price": {
+        "amount": 250,
+        "currency": "eb",
+        "unit": "dose"
+      },
+      "stats": {
+        "duration": "9 seconds (3 with Enhanced Antibodies)",
+        "effect": "DV21 Resist Torture/Drugs or Mortally Wounded state without death saves; DV13 or Brain Injury + Concussion."
+      },
+      "summary": "Assassin toxin that simulates cardiac arrest.",
+      "confidence": "medium",
+      "sourceUrl": "https://cyberpunk.fandom.com/wiki/Mortalis"
+    },
+    {
+      "name": "Rime",
+      "type": "drug",
+      "subtype": "Neurotoxin",
+      "sourceCode": "IR5",
+      "page": 128,
+      "price": {
+        "amount": 60,
+        "currency": "eb",
+        "unit": "dose"
+      },
+      "stats": {
+        "duration": "24 hours",
+        "effect": "-2 REF (minimum 6) unless the victim has a Sycust Cyberspine; DV15 or 1d6 Humanity Loss."
+      },
+      "summary": "Seizure-inducing neurotoxin; REF penalty.",
+      "confidence": "medium",
+      "sourceUrl": "https://cyberpunk.fandom.com/wiki/Rime"
+    },
+    {
+      "name": "Terrifier",
+      "type": "drug",
+      "subtype": "Neurotoxin",
+      "sourceCode": "IR5",
+      "page": 128,
+      "price": {
+        "amount": 40,
+        "currency": "eb",
+        "unit": "dose"
+      },
+      "stats": {
+        "duration": "24 hours",
+        "effect": "-2 to Actions against people encountered in the first minute unless protected by Speedware/Berserk; DV17 or +24 hours."
+      },
+      "summary": "Fear-response neurotoxin used by riot squads.",
+      "confidence": "medium",
+      "sourceUrl": "https://cyberpunk.fandom.com/wiki/Terrifier"
+    },
+    {
+      "name": "Red Lace",
+      "type": "drug",
+      "subtype": "Street Drug",
+      "sourceCode": "IR5",
+      "page": 128,
+      "price": {
+        "amount": 110,
+        "currency": "eb",
+        "unit": "dose"
+      },
+      "stats": {
+        "duration": "24 hours",
+        "effect": "Melee damage die 5 counts as 6 for Critical Injury; 1d6 Humanity Loss unless already Black Lace addicted; DV13 addiction; -2 DEX when not using."
+      },
+      "summary": "Offensive counterpart to Black Lace.",
+      "confidence": "medium",
+      "sourceUrl": "https://cyberpunk.fandom.com/wiki/Red_Lace"
+    },
+    {
+      "name": "White Lace",
+      "type": "drug",
+      "subtype": "Street Drug",
+      "sourceCode": "IR5",
+      "page": 129,
+      "price": {
+        "amount": 20,
+        "currency": "eb",
+        "unit": "dose"
+      },
+      "stats": {
+        "duration": "12 hours",
+        "effect": "Ignore Seriously Wounded; Black Lace/Red Lace addicts get a temporary reprieve; 1d6 temporary Humanity Loss; DV15 or Black Lace addiction."
+      },
+      "summary": "Street-synthesised Black Lace alternative.",
+      "confidence": "medium",
+      "sourceUrl": "https://cyberpunk.fandom.com/wiki/White_Lace"
+    },
+    {
+      "name": "Light Metalgear",
+      "type": "armor",
+      "subtype": "Body & Head Armor",
+      "sourceCode": "IR5",
+      "page": null,
+      "price": {
+        "amount": 1000,
+        "currency": "eb",
+        "unit": "each",
+        "category": "Very Expensive"
+      },
+      "stats": {
+        "sp": 16,
+        "penalty": "-3 REF, DEX, and MOVE",
+        "coverage": "head and body"
+      },
+      "summary": "Segmented Metalgear with better flexibility; SP16.",
+      "confidence": "medium",
+      "sourceUrl": "https://cyberpunk.fandom.com/wiki/Light_Metalgear",
+      "alsoIn": [
+        "RDM"
+      ],
+      "pageNote": "IR5 reprint; no page citation in the checked wiki source."
+    },
+    {
+      "name": "Hybrid Metalgear",
+      "type": "armor",
+      "subtype": "Body & Head Armor",
+      "sourceCode": "IR5",
+      "page": 123,
+      "price": {
+        "amount": 2552,
+        "currency": "eb",
+        "unit": "each",
+        "category": "Very Expensive"
+      },
+      "stats": {
+        "sp": 17,
+        "penalty": "-3 REF, -4 DEX, -4 MOVE",
+        "coverage": "head and body"
+      },
+      "summary": "Light Metalgear mobility with Metalgear protection; SP17.",
+      "confidence": "medium",
+      "sourceUrl": "https://cyberpunk.fandom.com/wiki/Hybrid_Metalgear"
+    },
+    {
+      "name": "Heavy Metalgear",
+      "type": "armor",
+      "subtype": "Body & Head Armor",
+      "sourceCode": "IR5",
+      "page": 123,
+      "price": {
+        "amount": 5000,
+        "currency": "eb",
+        "unit": "each",
+        "category": "Luxury"
+      },
+      "stats": {
+        "sp": 19,
+        "penalty": "-4 REF, -5 DEX, -5 MOVE",
+        "coverage": "head and body"
+      },
+      "summary": "Thickest Metalgear; SP19.",
+      "confidence": "medium",
+      "sourceUrl": "https://cyberpunk.fandom.com/wiki/Heavy_Metalgear"
+    },
+    {
+      "name": "Salvaged Frame",
+      "type": "acpaFrame",
+      "subtype": "External Linear Frame",
+      "sourceCode": "IR5",
+      "page": 136,
+      "price": {
+        "amount": 1000,
+        "currency": "eb",
+        "unit": "each",
+        "category": "Very Expensive"
+      },
+      "stats": {
+        "body": 10,
+        "moveBonus": 0,
+        "hp": 14
+      },
+      "summary": "Scavenged ACPA base frame; BODY 10, 14 HP.",
+      "confidence": "medium",
+      "sourceUrl": "https://cyberpunk.fandom.com/wiki/Salvaged_Frame"
+    },
+    {
+      "name": "ACPA Linear Frame Sigma",
+      "type": "acpaFrame",
+      "subtype": "External Linear Frame",
+      "sourceCode": "IR5",
+      "page": 136,
+      "price": {
+        "amount": 2000,
+        "currency": "eb",
+        "unit": "each",
+        "category": "Luxury"
+      },
+      "stats": {
+        "body": 12,
+        "moveBonus": 1,
+        "hp": 22
+      },
+      "summary": "Sigma ACPA frame; BODY 12, +1 MOVE, 22 HP.",
+      "confidence": "medium",
+      "sourceUrl": "https://cyberpunk.fandom.com/wiki/ACPA_Linear_Frame_%CE%A3"
+    },
+    {
+      "name": "ACPA Linear Frame Beta",
+      "type": "acpaFrame",
+      "subtype": "External Linear Frame",
+      "sourceCode": "IR5",
+      "page": 136,
+      "price": {
+        "amount": 10000,
+        "currency": "eb",
+        "unit": "each",
+        "category": "Super Luxury"
+      },
+      "stats": {
+        "body": 14,
+        "moveBonus": 2,
+        "hp": 27
+      },
+      "summary": "Beta ACPA frame; BODY 14, +2 MOVE, 27 HP.",
+      "confidence": "medium",
+      "sourceUrl": "https://cyberpunk.fandom.com/wiki/ACPA_Linear_Frame_%CE%B2"
+    },
+    {
+      "name": "ACPA Linear Frame Omega",
+      "type": "acpaFrame",
+      "subtype": "External Linear Frame",
+      "sourceCode": "IR5",
+      "page": 136,
+      "price": {
+        "amount": 20000,
+        "currency": "eb",
+        "unit": "each",
+        "category": "Super Luxury"
+      },
+      "stats": {
+        "body": 16,
+        "moveBonus": 3,
+        "hp": 32
+      },
+      "summary": "Omega ACPA frame; BODY 16, +3 MOVE, 32 HP.",
+      "confidence": "medium",
+      "sourceUrl": "https://cyberpunk.fandom.com/wiki/ACPA_Linear_Frame_%CE%A9"
+    },
+    {
+      "name": "Salvaged Shell",
+      "type": "acpaShell",
+      "subtype": "ACPA Shell",
+      "sourceCode": "IR5",
+      "page": 136,
+      "price": {
+        "amount": 1000,
+        "currency": "eb",
+        "unit": "each",
+        "category": "Very Expensive"
+      },
+      "stats": {
+        "sp": 14,
+        "hp": 2,
+        "movePenalty": -1
+      },
+      "summary": "Scavenged shell; SP14, 2 HP, -1 MOVE.",
+      "confidence": "medium",
+      "sourceUrl": "https://cyberpunk.fandom.com/wiki/Salvaged_Shell"
+    },
+    {
+      "name": "Light Metalgear Shell",
+      "type": "acpaShell",
+      "subtype": "ACPA Shell",
+      "sourceCode": "IR5",
+      "page": 136,
+      "price": {
+        "amount": 2000,
+        "currency": "eb",
+        "unit": "each",
+        "category": "Luxury"
+      },
+      "stats": {
+        "sp": 16,
+        "hp": 3,
+        "movePenalty": 0
+      },
+      "summary": "Light ACPA shell; SP16, 3 HP.",
+      "confidence": "medium",
+      "sourceUrl": "https://cyberpunk.fandom.com/wiki/Light_Metalgear_Shell"
+    },
+    {
+      "name": "Hybrid Metalgear Shell",
+      "type": "acpaShell",
+      "subtype": "ACPA Shell",
+      "sourceCode": "IR5",
+      "page": 136,
+      "price": {
+        "amount": 5124,
+        "currency": "eb",
+        "unit": "each",
+        "category": "Luxury"
+      },
+      "stats": {
+        "sp": 17,
+        "hp": 10,
+        "movePenalty": -1
+      },
+      "summary": "Hybrid ACPA shell; SP17, 10 HP, -1 MOVE.",
+      "confidence": "medium",
+      "sourceUrl": "https://cyberpunk.fandom.com/wiki/Hybrid_Metalgear_Shell"
+    },
+    {
+      "name": "Metalgear Shell",
+      "type": "acpaShell",
+      "subtype": "ACPA Shell",
+      "sourceCode": "IR5",
+      "page": 136,
+      "price": {
+        "amount": 10000,
+        "currency": "eb",
+        "unit": "each",
+        "category": "Super Luxury"
+      },
+      "stats": {
+        "sp": 18,
+        "hp": 17,
+        "movePenalty": -3
+      },
+      "summary": "Standard ACPA shell; SP18, 17 HP, -3 MOVE.",
+      "confidence": "medium",
+      "sourceUrl": "https://cyberpunk.fandom.com/wiki/Metalgear_Shell"
+    },
+    {
+      "name": "Heavy Metalgear Shell",
+      "type": "acpaShell",
+      "subtype": "ACPA Shell",
+      "sourceCode": "IR5",
+      "page": 136,
+      "price": {
+        "amount": 10000,
+        "currency": "eb",
+        "unit": "each",
+        "category": "Super Luxury"
+      },
+      "stats": {
+        "sp": 19,
+        "hp": 21,
+        "movePenalty": -4
+      },
+      "summary": "Heavy ACPA shell; SP19, 21 HP, -4 MOVE.",
+      "confidence": "medium",
+      "sourceUrl": "https://cyberpunk.fandom.com/wiki/Heavy_Metalgear_Shell"
+    },
+    {
+      "name": "Arasaka Neo Guardian",
+      "type": "acpa",
+      "subtype": "ACPA",
+      "sourceCode": "IR5",
+      "page": 138,
+      "price": {
+        "amount": 17900,
+        "currency": "eb",
+        "unit": "each"
+      },
+      "stats": {
+        "frame": "Sigma",
+        "shell": "Light Metalgear",
+        "hp": 25,
+        "sp": 16,
+        "body": 12,
+        "dexPenalty": -1,
+        "equipment": [
+          "2x Arasaka Takanami SMG",
+          "Malorian Arms Sub-Flechette Gun",
+          "Stun Baton",
+          "Internal Agent",
+          "Targeting Scope"
+        ]
+      },
+      "summary": "Arasaka VIP bodyguard ACPA; Sigma frame + Light shell.",
+      "confidence": "medium",
+      "sourceUrl": "https://cyberpunk.fandom.com/wiki/Arasaka_Neo_Guardian"
+    },
+    {
+      "name": "Arasaka Neo Standard",
+      "type": "acpa",
+      "subtype": "ACPA",
+      "sourceCode": "IR5",
+      "page": 138,
+      "price": {
+        "amount": 25100,
+        "currency": "eb",
+        "unit": "each"
+      },
+      "stats": {
+        "frame": "Beta",
+        "shell": "Light Metalgear",
+        "hp": 37,
+        "sp": 16,
+        "body": 12,
+        "refPenalty": -1,
+        "dexPenalty": -1,
+        "equipment": [
+          "Malorian Arms Sub-Flechette Gun",
+          "Tsunami Arms Type-18-S",
+          "Internal Agent",
+          "Targeting Scope"
+        ]
+      },
+      "summary": "Arasaka crowd-control ACPA; Beta frame + Light shell.",
+      "confidence": "medium",
+      "sourceUrl": "https://cyberpunk.fandom.com/wiki/Arasaka_Neo_Standard"
+    },
+    {
+      "name": "Arasaka Shin Daioni",
+      "type": "acpa",
+      "subtype": "ACPA",
+      "sourceCode": "IR5",
+      "page": 139,
+      "price": {
+        "amount": 61350,
+        "currency": "eb",
+        "unit": "each"
+      },
+      "stats": {
+        "frame": "Omega",
+        "shell": "Heavy Metalgear",
+        "hp": 39,
+        "sp": 19,
+        "body": 16,
+        "movePenalty": -1,
+        "equipment": [
+          "Arasaka Neo Rapid Assault 16 + Smartgun Link",
+          "2x Kendachi Mono-Three",
+          "Midnight Arms Dawnmaker AMR + Sniper Scout Barrel",
+          "Tsunami Arms Type-18-S",
+          "Tsunami Arms Helix (Citrus Edition) + Smartgun Link",
+          "Jump Boosters",
+          "Targeting Scope",
+          "TeleOptics"
+        ]
+      },
+      "summary": "Modern DaiOni; Omega frame + Heavy shell; no longer requires full-body conversion.",
+      "confidence": "medium",
+      "sourceUrl": "https://cyberpunk.fandom.com/wiki/Arasaka_Shin_Daioni"
+    },
+    {
+      "name": "Blueraven \"Sewer Rat\"",
+      "type": "acpa",
+      "subtype": "ACPA",
+      "sourceCode": "IR5",
+      "page": 139,
+      "price": {
+        "amount": 14104,
+        "currency": "eb",
+        "unit": "each"
+      },
+      "stats": {
+        "frame": "Salvaged",
+        "shell": "Salvaged",
+        "hp": 23,
+        "sp": 4,
+        "body": 10,
+        "movePenalty": -2,
+        "refPenalty": -1,
+        "dexPenalty": -1,
+        "equipment": [
+          "2x Scatter Ratter",
+          "2x Popup Shield"
+        ]
+      },
+      "summary": "Custom tight-space ACPA built from salvaged parts.",
+      "confidence": "medium",
+      "sourceUrl": "https://cyberpunk.fandom.com/wiki/Blueraven_Sewer_Rat"
+    },
+    {
+      "name": "MetaCorp Nyx",
+      "type": "acpa",
+      "subtype": "ACPA",
+      "sourceCode": "IR5",
+      "page": 140,
+      "price": {
+        "amount": 35400,
+        "currency": "eb",
+        "unit": "each"
+      },
+      "stats": {
+        "frame": "Omega",
+        "shell": "Light Metalgear",
+        "hp": 28,
+        "sp": 16,
+        "body": 16,
+        "moveBonus": 3,
+        "dexPenalty": -1,
+        "equipment": [
+          "Excellent Quality Sniper Rifle + Drum Magazine + Sniper Rifle Rechamber",
+          "MetaCorp Chaingun Victoria",
+          "Low-Light/Infrared/UV",
+          "Radio Communicator",
+          "Web Feet"
+        ]
+      },
+      "summary": "Fast modern ACPA derived from the Mexican Metals Nemesis; Omega frame + Light shell.",
+      "confidence": "medium",
+      "sourceUrl": "https://cyberpunk.fandom.com/wiki/Metacorp_Nyx"
+    },
+    {
+      "name": "Militech Commando",
+      "type": "acpa",
+      "subtype": "ACPA",
+      "sourceCode": "IR5",
+      "page": 140,
+      "price": {
+        "amount": 25274,
+        "currency": "eb",
+        "unit": "each"
+      },
+      "stats": {
+        "frame": "Beta",
+        "shell": "Hybrid Metalgear",
+        "hp": 30,
+        "sp": 17,
+        "body": 14,
+        "equipment": [
+          "Militech MK.27 LMG",
+          "Militech Mountain Goat Rifle",
+          "Low-Light/Infrared/UV",
+          "Radio Communicator",
+          "Scrambler/Descrambler"
+        ]
+      },
+      "summary": "Squad-tactics ACPA; Beta frame + Hybrid shell.",
+      "confidence": "medium",
+      "sourceUrl": "https://cyberpunk.fandom.com/wiki/Militech_Commando_%28ACPA%29_%28RED%29"
+    },
+    {
+      "name": "SovOil Bombardier",
+      "type": "acpa",
+      "subtype": "ACPA",
+      "sourceCode": "IR5",
+      "page": 138,
+      "price": {
+        "amount": 32200,
+        "currency": "eb",
+        "unit": "each"
+      },
+      "stats": {
+        "frame": "Beta",
+        "shell": "Metalgear",
+        "hp": 51,
+        "sp": 18,
+        "body": 14,
+        "refPenalty": -1,
+        "dexPenalty": -1,
+        "equipment": [
+          "4x Excellent Quality Rocket Launcher + Drum Magazine + Long Tube"
+        ]
+      },
+      "summary": "Artillery-support ACPA; Beta frame + Metalgear shell.",
+      "confidence": "medium",
+      "sourceUrl": "https://cyberpunk.fandom.com/wiki/SovOil_Bombardier"
+    },
+    {
+      "name": "Tsunami Arms Magus",
+      "type": "acpa",
+      "subtype": "ACPA",
+      "sourceCode": "IR5",
+      "page": 141,
+      "price": {
+        "amount": 26624,
+        "currency": "eb",
+        "unit": "each"
+      },
+      "stats": {
+        "frame": "Sigma",
+        "shell": "Hybrid Metalgear",
+        "hp": 25,
+        "sp": 17,
+        "body": 12,
+        "movePenalty": -1,
+        "equipment": [
+          "Tsunami Arms Deathwind Railgun",
+          "Grip Feet",
+          "Targeting Scope",
+          "TeleOptics"
+        ]
+      },
+      "summary": "Sniper ACPA; Sigma frame + Hybrid shell.",
+      "confidence": "medium",
+      "sourceUrl": "https://cyberpunk.fandom.com/wiki/Tsunami_Arms_Magus"
+    },
+    {
+      "name": "Zetatech Grasshopper",
+      "type": "acpa",
+      "subtype": "ACPA",
+      "sourceCode": "IR5",
+      "page": 142,
+      "price": {
+        "amount": 12050,
+        "currency": "eb",
+        "unit": "each"
+      },
+      "stats": {
+        "frame": "Sigma",
+        "shell": "Light Metalgear",
+        "hp": 18,
+        "sp": 15,
+        "body": 12,
+        "equipment": [
+          "Militech Big Boomer",
+          "Interface Plugs",
+          "Skate Feet"
+        ]
+      },
+      "summary": "Lightest ACPA; Sigma frame + Light shell; urban/vehicle role.",
+      "confidence": "medium",
+      "sourceUrl": "https://cyberpunk.fandom.com/wiki/Zetatech_Grasshopper_%28RED%29"
+    },
+    {
+      "name": "Zhirafa Boris",
+      "type": "acpa",
+      "subtype": "ACPA",
+      "sourceCode": "IR5",
+      "page": 142,
+      "price": {
+        "amount": 46900,
+        "currency": "eb",
+        "unit": "each"
+      },
+      "stats": {
+        "frame": "Omega",
+        "shell": "Heavy Metalgear",
+        "hp": 60,
+        "sp": 19,
+        "body": 16,
+        "refPenalty": -1,
+        "dexPenalty": -1,
+        "movePenalty": -1,
+        "equipment": [
+          "4x Excellent Quality Rocket Launcher + Extended Magazine + Smartgun Link",
+          "Techtronika Russia BMG-500 (Silver Edition)",
+          "Targeting Scope"
+        ]
+      },
+      "summary": "Heavy Soviet-border ACPA; Omega frame + Heavy shell.",
+      "confidence": "medium",
+      "sourceUrl": "https://cyberpunk.fandom.com/wiki/Zhirafa_Boris"
+    }
+  ],
+  "notes": "Includes machine guns, attachments, ammunition, explosives, combat drugs, Metalgear, ACPA frames/shells/suits, and gear. Two reprints have no IR5 page citation."
+}

@@ -125,6 +125,19 @@ $bookSum = ($legend | Measure-Object -Property count -Sum).Sum
 if ([int]$bookSum -ne $tagged) {
     Fail "book-codes counts sum to $bookSum, expected tagged items $tagged"
 }
+if ([int]$manifest.totalSources -ne $legend.Count) {
+    Fail "manifest.totalSources ($($manifest.totalSources)) != book-codes count ($($legend.Count))"
+}
+
+$allowedTypes = @('core', 'expansion', 'compilation', 'bonus', 'dlc', 'accessory')
+$unclassified = @($legend | Where-Object { -not $_.sourceType -or $allowedTypes -notcontains $_.sourceType })
+foreach ($entry in $unclassified) {
+    Fail "Source code $($entry.code) has no valid sourceType"
+}
+$missingTagged = @($legend | Where-Object { $_.status -eq 'not-cataloged' -and $_.appearsIn -gt 0 })
+foreach ($entry in $missingTagged) {
+    Fail "Source code $($entry.code) is marked not-cataloged but has $($entry.appearsIn) tagged items"
+}
 if ([int]$manifest.danglingInstalls -ne $installMissing) {
     Warn "manifest.danglingInstalls ($($manifest.danglingInstalls)) != actual ($installMissing)"
 }

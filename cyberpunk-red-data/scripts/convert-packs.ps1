@@ -33,6 +33,8 @@
 param(
     [string]$RawRoot,
     [string]$OutDir,
+    [string]$SourceMetaPath,
+    [string]$CuratedDir,
     [switch]$IncludeDescriptions
 )
 
@@ -42,9 +44,20 @@ Import-Module powershell-yaml -ErrorAction Stop
 
 if (-not $RawRoot) { $RawRoot = Join-Path $PSScriptRoot '..\data\raw' }
 if (-not $OutDir) { $OutDir = Join-Path $PSScriptRoot '..\data\cpr' }
+if (-not $SourceMetaPath) { $SourceMetaPath = Join-Path $PSScriptRoot '..\data\source-meta.json' }
+if (-not $CuratedDir) { $CuratedDir = Join-Path $PSScriptRoot '..\data\curated' }
 
 $RawRoot = [IO.Path]::GetFullPath($RawRoot)
 $OutDir = [IO.Path]::GetFullPath($OutDir)
+$SourceMetaPath = [IO.Path]::GetFullPath($SourceMetaPath)
+$CuratedDir = [IO.Path]::GetFullPath($CuratedDir)
+
+if (-not (Test-Path $SourceMetaPath)) { throw "Source metadata not found: $SourceMetaPath" }
+$script:SourceMeta = @{}
+$sourceMetaList = Get-Content -LiteralPath $SourceMetaPath -Raw -Encoding UTF8 | ConvertFrom-Json
+foreach ($meta in $sourceMetaList) {
+    if ($meta.code) { $script:SourceMeta[[string]$meta.code] = $meta }
+}
 
 # Always write UTF-8 without a BOM. Windows PowerShell 5.1 otherwise emits a
 # BOM (or, worse, reads with the ANSI code page), which corrupts names like
@@ -181,6 +194,22 @@ foreach ($code in $BookTitles.Keys) {
     $script:CodeBooks[$code] = $BookTitles[$code]
 }
 
+# Source metadata is the curated taxonomy (core/expansion/compilation/bonus/dlc)
+# and also carries official sources that are not cataloged yet.
+foreach ($code in $script:SourceMeta.Keys) {
+    $meta = $script:SourceMeta[$code]
+    if ($meta.title) {
+        $BookTitles[$code] = [string]$meta.title
+        $BookCodes[[string]$meta.title] = $code
+        $script:CodeBooks[$code] = [string]$meta.title
+    }
+}
+
+$script:SourceOverrides = @{
+    'Night City Tarot' = @{ book = 'Night City Tarot'; page = 1 }
+    'Zetatch CyberConductor' = @{ book = '12 Days of Redmas'; page = 4 }
+}
+
 function Get-CanonicalBook {
     param([string]$Book)
 
@@ -234,6 +263,104 @@ function Get-StableHash {
     }
 }
 
+function ConvertTo-CuratedItem {
+    param($Raw, [string]$PackCode)
+
+    $code = if ($Raw.sourceCode) { [string]$Raw.sourceCode } else { $PackCode }
+    $meta = $script:SourceMeta[$code]
+    $title = if ($meta -and $meta.title) { [string]$meta.title } else { $code }
+    $type = [string]$Raw.type
+    $system = [ordered]@{}
+
+    if ($Raw.price -and $null -ne $Raw.price.amount) {
+        $system['price'] = @{ market = [double]$Raw.price.amount }
+    }
+    if ($Raw.price -and $Raw.price.note) { $system['priceNote'] = [string]$Raw.price.note }
+    if ($Raw.subtype) { $system['subtype'] = [string]$Raw.subtype }
+    if ($Raw.summary) { $system['summary'] = [string]$Raw.summary }
+    if ($Raw.confidence) { $system['confidence'] = [string]$Raw.confidence }
+    if ($Raw.sourceUrl) { $system['sourceUrl'] = [string]$Raw.sourceUrl }
+    if ($Raw.notes) { $system['notes'] = [string]$Raw.notes }
+    if ($Raw.pageNote) { $system['pageNote'] = [string]$Raw.pageNote }
+
+    if ($Raw.stats) {
+        foreach ($prop in $Raw.stats.PSObject.Properties) {
+            $system[$prop.Name] = $prop.Value
+        }
+    }
+
+    # Cyberware Enhancements attach to installed cyberware; treat them as
+    # upgrades so the existing inventory/upgrade UI can list them.
+    if ($type -eq 'cyberwareEnhancement') {
+        $system['enhancement'] = $true
+        $system['installLocation'] = 'cyberware'
+        $type = 'itemUpgrade'
+    }
+
+    if ($type -eq 'weapon') {
+        if ($system['skill']) { $system['weaponSkill'] = [string]$system['skill'] }
+        if ($system['shots']) {
+            $max = 0
+            [void][int]::TryParse([string]$system['shots'], [ref]$max)
+            $system['magazine'] = @{ max = $max; value = 0 }
+            $system['usesType'] = 'magazine'
+        }
+        $system['isRanged'] = $true
+        $system['attackmod'] = 0
+        $system['ammoVariety'] = @()
+        $system['fireModes'] = @{ autoFire = 0; suppressiveFire = $false }
+    }
+    elseif ($type -eq 'armor') {
+        $sp = 0
+        [void][int]::TryParse([string]$system['sp'], [ref]$sp)
+        $coverage = ([string]$system['coverage']).ToLowerInvariant()
+        $head = $coverage -match 'head|both|full'
+        $body = $coverage -match 'body|both|full' -or -not $head
+        $system['headLocation'] = @{ sp = if ($head) { $sp } else { 0 } }
+        $system['bodyLocation'] = @{ sp = if ($body) { $sp } else { 0 } }
+        $system['isHeadLocation'] = [bool]$head
+        $system['isBodyLocation'] = [bool]$body
+        $system['isShield'] = $false
+    }
+    elseif ($type -eq 'ammo') {
+        if (-not $system['ammoType'] -and $Raw.subtype) { $system['ammoType'] = [string]$Raw.subtype }
+        $system['amount'] = 1
+    }
+    elseif ($type -eq 'drug' -or $type -eq 'gear') {
+        $system['amount'] = 1
+        $system['usage'] = 'toggled'
+    }
+    elseif ($type -eq 'itemUpgrade') {
+        $system['installLocation'] = if ($system['installLocation']) { $system['installLocation'] } else { 'curated' }
+        $system['installedItems'] = @{
+            allowed = $false
+            allowedTypes = @()
+            slots = 0
+            usedSlots = 0
+            list = @()
+        }
+    }
+
+    $system['sources'] = @(
+        [ordered]@{
+            book = $title
+            page = if ($null -ne $Raw.page) { [int]$Raw.page } else { $null }
+        }
+    )
+
+    $id = "curated-$($code.ToLowerInvariant())-$(Get-StableHash -Text "$code|$($Raw.name)")"
+    return [pscustomobject][ordered]@{
+        id = $id
+        name = [string]$Raw.name
+        type = $type
+        _set = 'curated'
+        sourceCode = $code
+        sourceCodes = @($code)
+        sourceBook = $title
+        system = $system
+    }
+}
+
 # Foundry bookkeeping that has no meaning outside Foundry VTT.
 $dropRoot = @(
     '_key', '_stats', 'ownership', 'permission', 'flags', 'folder',
@@ -273,16 +400,32 @@ function ConvertTo-CleanItem {
     # sourceCodes keeps every printing (e.g. Black Chrome + Interface RED v3).
     $book = $null
     $codes = [System.Collections.Generic.List[string]]::new()
-    if (Test-Dict $sys) {
-        $refs = @($sys['sources'] | Where-Object { $_ })
-        foreach ($ref in $refs) {
-            if (-not (Test-Dict $ref) -or -not $ref['book']) { continue }
-            $c = Get-SourceCode -Book ([string]$ref['book'])
-            if ($c -and -not $codes.Contains($c)) { $codes.Add($c) }
+    $sourceSys = if (Test-Dict $sys) { $sys } else { @{} }
+    $refs = @($sourceSys['sources'] | Where-Object { $_ })
+
+    # Some DLC entries only carry the legacy singular `system.source`.
+    if ($refs.Count -eq 0) {
+        $singular = $sourceSys['source']
+        if ((Test-Dict $singular) -and $singular['book']) {
+            $refs = @([ordered]@{ book = $singular['book']; page = $singular['page'] })
         }
-        if ($refs.Count -gt 0 -and (Test-Dict $refs[0]) -and $refs[0]['book']) {
-            $book = Get-CanonicalBook -Book ([string]$refs[0]['book'])
+    }
+
+    # Curated overrides for entries whose upstream source metadata is empty.
+    if ($refs.Count -eq 0 -and $out['name']) {
+        $override = $script:SourceOverrides[[string]$out['name']]
+        if ($override) {
+            $refs = @([ordered]@{ book = $override['book']; page = $override['page'] })
         }
+    }
+
+    foreach ($ref in $refs) {
+        if (-not (Test-Dict $ref) -or -not $ref['book']) { continue }
+        $c = Get-SourceCode -Book ([string]$ref['book'])
+        if ($c -and -not $codes.Contains($c)) { $codes.Add($c) }
+    }
+    if ($refs.Count -gt 0 -and (Test-Dict $refs[0]) -and $refs[0]['book']) {
+        $book = Get-CanonicalBook -Book ([string]$refs[0]['book'])
     }
     $out['sourceBook'] = $book
     $out['sourceCode'] = if ($codes.Count -gt 0) { $codes[0] } else { $null }
@@ -554,6 +697,63 @@ foreach ($setDir in $setDirs) {
     }
 }
 
+# Curated stats-only additions for official content the upstream packs do not
+# carry (IR4/IR5 exclusives, YNB cyberpets, 2026 DLC, Edgerunners enhancements).
+if (Test-Path $CuratedDir) {
+    $existingByNameType = @{}
+    foreach ($it in $items) {
+        if ($it.name) {
+            $existingByNameType["$($it.type)|$($it.name.ToLowerInvariant())"] = $it
+        }
+    }
+
+    $packFiles = Get-ChildItem $CuratedDir -File -Filter *.json |
+        Where-Object { $_.Name -notin @('source-meta.json', 'book-codes-additions.json') }
+
+    foreach ($file in $packFiles) {
+        try {
+            $pack = Get-Content -LiteralPath $file.FullName -Raw -Encoding UTF8 | ConvertFrom-Json
+            $packCode = if ($pack.pack) { [string]$pack.pack } else { $file.BaseName }
+            foreach ($raw in $pack.items) {
+                if (-not $raw -or -not $raw.name) { continue }
+                $clean = ConvertTo-CuratedItem -Raw $raw -PackCode $packCode
+                $key = "$($clean.type)|$($clean.name.ToLowerInvariant())"
+
+                if ($existingByNameType.ContainsKey($key)) {
+                    # Reprint: keep the original item and add the source code/ref.
+                    $existing = $existingByNameType[$key]
+                    $codes = @($existing.sourceCodes)
+                    if ($codes -notcontains $clean.sourceCode) {
+                        $existing.sourceCodes = @($codes + $clean.sourceCode)
+                    }
+                    if (Test-Dict $existing.system) {
+                        $refs = @($existing.system['sources'] | Where-Object { $_ })
+                        $page = if ($clean.system['sources']) { $clean.system['sources'][0]['page'] } else { $null }
+                        $already = $refs | Where-Object {
+                            $_['book'] -eq $clean.sourceBook -and $_['page'] -eq $page
+                        }
+                        if (-not $already) {
+                            $refs += [ordered]@{ book = $clean.sourceBook; page = $page }
+                            $existing.system['sources'] = @($refs)
+                        }
+                    }
+                    continue
+                }
+
+                $items.Add($clean)
+                $existingByNameType[$key] = $clean
+            }
+        }
+        catch {
+            $errors.Add([pscustomobject]@{
+                file  = $file.FullName
+                error = "Curated pack failed: $($_.Exception.Message)"
+                stack = $_.ScriptStackTrace
+            })
+        }
+    }
+}
+
 # Rewrite installedItems.list from instance IDs to catalog IDs. Some children
 # exist only inside a parent's install tree, so promote those to real catalog
 # entries first instead of dropping the link.
@@ -674,14 +874,27 @@ foreach ($it in $items) {
         $appearCounts[$c]++
     }
 }
-$legend = foreach ($code in ($appearCounts.Keys | Sort-Object)) {
+$allCodes = @($appearCounts.Keys) + @($script:SourceMeta.Keys | ForEach-Object { [string]$_ })
+$allCodes = @($allCodes | Sort-Object -Unique)
+$legend = foreach ($code in $allCodes) {
     $primary = $byCode | Where-Object { $_.Name -eq $code } | Select-Object -First 1
+    $meta = $script:SourceMeta[$code]
+    $sourceType = if ($meta -and $meta.sourceType) { [string]$meta.sourceType } else { 'unknown' }
+    $status = if ($meta -and $meta.status) { [string]$meta.status } else { 'unclassified' }
+    $book = if ($meta -and $meta.title) { [string]$meta.title } else { $script:CodeBooks[$code] }
     [pscustomobject]@{
-        code      = $code
-        book      = $script:CodeBooks[$code]
-        count     = if ($primary) { $primary.Count } else { 0 }
-        appearsIn = $appearCounts[$code]
-        auto      = $script:AutoCodes.Values -contains $code
+        code        = $code
+        book        = $book
+        count       = if ($primary) { $primary.Count } else { 0 }
+        appearsIn   = if ($appearCounts.ContainsKey($code)) { $appearCounts[$code] } else { 0 }
+        auto        = $script:AutoCodes.Values -contains $code
+        sourceType  = $sourceType
+        isExpansion = $sourceType -eq 'expansion'
+        era         = if ($meta -and $meta.era) { [string]$meta.era } else { '2045' }
+        status      = $status
+        hasItemData = if ($meta) { [bool]$meta.hasItemData } else { $false }
+        parentCode  = if ($meta -and $meta.parentCode) { [string]$meta.parentCode } else { $null }
+        line        = if ($meta -and $meta.line) { [string]$meta.line } else { $null }
     }
 }
 Write-JsonFile -Path (Join-Path $OutDir 'book-codes.json') -Value $legend -Depth 5
@@ -699,8 +912,13 @@ $manifest = [pscustomobject]@{
     totalItems      = $items.Count
     taggedItems     = $items.Count - $untagged
     untaggedItems   = $untagged
+    totalSources    = $legend.Count
+    catalogedSources = @($legend | Where-Object { $_.status -eq 'cataloged' }).Count
+    partialSources  = @($legend | Where-Object { $_.status -eq 'partial' }).Count
+    missingSources  = @($legend | Where-Object { $_.status -eq 'not-cataloged' }).Count
     countsByType    = @($byType | Sort-Object Count -Descending | ForEach-Object { [pscustomobject]@{ type = $_.Name; count = $_.Count } })
-    countsByBook    = @($legend | Sort-Object { $_.count } -Descending | ForEach-Object { [pscustomobject]@{ code = $_.code; book = $_.book; count = $_.count; appearsIn = $_.appearsIn } })
+    countsByBook    = @($legend | Sort-Object { $_.count } -Descending | ForEach-Object { [pscustomobject]@{ code = $_.code; book = $_.book; count = $_.count; appearsIn = $_.appearsIn; sourceType = $_.sourceType; status = $_.status } })
+    sourceCoverage  = @($legend | Sort-Object code | ForEach-Object { [pscustomobject]@{ code = $_.code; title = $_.book; sourceType = $_.sourceType; era = $_.era; status = $_.status; hasItemData = $_.hasItemData; count = $_.count; appearsIn = $_.appearsIn } })
     danglingInstalls = $danglingInstalls
     danglingDocuments = $danglingDocuments
     installChildrenAdded = $installChildrenAdded

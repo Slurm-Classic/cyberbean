@@ -48,7 +48,49 @@ export interface BookCode {
   count: number;
   appearsIn: number;
   auto?: boolean;
+  sourceType?: SourceType;
+  isExpansion?: boolean;
+  era?: "2045" | "2077";
+  status?: SourceStatus;
+  hasItemData?: boolean;
+  parentCode?: string | null;
+  line?: string | null;
 }
+
+export type SourceType =
+  | "core"
+  | "expansion"
+  | "compilation"
+  | "bonus"
+  | "dlc"
+  | "accessory"
+  | "unknown";
+
+export type SourceStatus =
+  | "cataloged"
+  | "partial"
+  | "not-cataloged"
+  | "unclassified";
+
+export const SOURCE_TYPE_ORDER: SourceType[] = [
+  "core",
+  "expansion",
+  "compilation",
+  "bonus",
+  "dlc",
+  "accessory",
+  "unknown",
+];
+
+export const SOURCE_TYPE_LABELS: Record<SourceType, string> = {
+  core: "Core",
+  expansion: "Expansion",
+  compilation: "Compilation",
+  bonus: "Bonus",
+  dlc: "Free DLC",
+  accessory: "Accessory",
+  unknown: "Unknown",
+};
 
 export interface EquippedItem {
   catalogId: string;
@@ -153,6 +195,7 @@ export const ITEM_TYPE_LABELS: Record<string, string> = {
   weapon: "Weapons",
   armor: "Armor",
   cyberware: "Cyberware",
+  cyberpet: "Cyberpets",
   gear: "Gear",
   clothing: "Clothing",
   ammo: "Ammo",
@@ -162,4 +205,10 @@ export const ITEM_TYPE_LABELS: Record<string, string> = {
   vehicle: "Vehicles",
   drug: "Drugs",
   criticalInjury: "Critical Injuries",
+  martialArt: "Martial Arts",
+  spell: "Spells",
+  explosive: "Explosives",
+  acpa: "ACPA",
+  acpaFrame: "ACPA Frames",
+  acpaShell: "ACPA Shells",
 };

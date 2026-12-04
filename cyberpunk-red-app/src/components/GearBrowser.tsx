@@ -1,6 +1,10 @@
 import { useMemo, useState } from "react";
-import type { CatalogItem, Character } from "../types";
-import { ITEM_TYPE_LABELS } from "../types";
+import type { CatalogItem, Character, SourceType } from "../types";
+import {
+  ITEM_TYPE_LABELS,
+  SOURCE_TYPE_LABELS,
+  SOURCE_TYPE_ORDER,
+} from "../types";
 import type { Catalog } from "../data/catalog";
 import { filterItems } from "../data/catalog";
 import { inventoryQty } from "../lib/character";
@@ -43,6 +47,20 @@ function metaLine(item: CatalogItem): string {
       const where = s.installLocation ? ` · ${humanize(s.installLocation)}` : "";
       return `HL ${hl}${where} · ${price}`;
     }
+    case "cyberpet":
+      return `${s.level ?? "cyberpet"} · HP ${s.hp ?? "?"} · ${price}`;
+    case "martialArt":
+      return `${s.skill ?? "Martial Art"}${s.rof ? ` · ROF ${s.rof}` : ""}`;
+    case "spell":
+      return `${s.standard?.range ?? "spell"} · HP ${s.standard?.hpCost ?? "?"} · ${price}`;
+    case "explosive":
+      return `${s.damage ?? "?"} · ${humanize(s.availability)} · ${price}`;
+    case "acpaFrame":
+      return `BODY ${s.body ?? "?"} · HP ${s.hp ?? "?"} · ${price}`;
+    case "acpaShell":
+      return `SP ${s.sp ?? "?"} · HP ${s.hp ?? "?"} · ${price}`;
+    case "acpa":
+      return `HP ${s.hp ?? "?"} · SP ${s.sp ?? "?"} · BODY ${s.body ?? "?"} · ${price}`;
     case "ammo":
       return `${s.damage ?? "—"} ${humanize(s.ammoType)} · amount ${s.amount ?? 1} · ${price}`.trim();
     case "vehicle":
@@ -57,6 +75,7 @@ function metaLine(item: CatalogItem): string {
       return `${humanize(s.style)} ${humanize(s.type)}`.trim() + ` · ${price}`;
     case "itemUpgrade": {
       const slots = s.installedItems?.slots;
+      if (s.hostCyberware) return `Host: ${s.hostCyberware} · ${price}`;
       return `${humanize(s.installLocation)}${slots ? ` · ${slots} slots` : ""} · ${price}`;
     }
     case "criticalInjury":
@@ -101,10 +120,45 @@ export function GearBrowser({ catalog, character, onAdd }: Props) {
   const [type, setType] = useState("weapon");
   const [query, setQuery] = useState("");
   const [code, setCode] = useState("");
+  const [sourceType, setSourceType] = useState<SourceType | "all">("all");
+
+  const availableTypes = useMemo(
+    () =>
+      SOURCE_TYPE_ORDER.filter((candidate) =>
+        catalog.legend.some(
+          (entry) =>
+            (entry.sourceType ?? "unknown") === candidate &&
+            (entry.count > 0 || entry.appearsIn > 0),
+        ),
+      ),
+    [catalog],
+  );
+
+  const sourceOptions = useMemo(
+    () =>
+      [...catalog.legend]
+        .filter(
+          (entry) =>
+            entry.status !== "not-cataloged" &&
+            (entry.count > 0 || entry.appearsIn > 0),
+        )
+        .sort((a, b) => a.code.localeCompare(b.code)),
+    [catalog],
+  );
 
   const results = useMemo(
-    () => filterItems(catalog.byType[type] ?? [], { query, type, code }),
-    [catalog, type, query, code],
+    () =>
+      filterItems(
+        catalog.byType[type] ?? [],
+        {
+          query,
+          type,
+          code,
+          sourceType: sourceType === "all" ? undefined : sourceType,
+        },
+        catalog.legendByCode,
+      ),
+    [catalog, type, query, code, sourceType],
   );
 
   return (
@@ -138,30 +192,65 @@ export function GearBrowser({ catalog, character, onAdd }: Props) {
           onChange={(e) => setQuery(e.target.value)}
         />
         <select
+          value={sourceType}
+          aria-label="Filter by source category"
+          onChange={(e) => setSourceType(e.target.value as SourceType | "all")}
+        >
+          <option value="all">All content</option>
+          {availableTypes.map((candidate) => (
+            <option key={candidate} value={candidate}>
+              {SOURCE_TYPE_LABELS[candidate]}
+            </option>
+          ))}
+        </select>
+        <select
           value={code}
           aria-label="Filter by source book"
           onChange={(e) => setCode(e.target.value)}
         >
           <option value="">All sources</option>
-          {[...catalog.legend]
-            .sort((a, b) => a.code.localeCompare(b.code))
-            .map((b) => (
-              <option key={b.code} value={b.code}>
-                {b.code} — {b.book}
-              </option>
-            ))}
+          {availableTypes.map((candidate) => {
+            const options = sourceOptions.filter(
+              (entry) => (entry.sourceType ?? "unknown") === candidate,
+            );
+            if (options.length === 0) return null;
+            return (
+              <optgroup key={candidate} label={SOURCE_TYPE_LABELS[candidate]}>
+                {options.map((b) => (
+                  <option key={b.code} value={b.code}>
+                    {b.code} — {b.book}
+                  </option>
+                ))}
+              </optgroup>
+            );
+          })}
         </select>
       </div>
 
       <div className="catalog-list">
         {results.map((item) => {
           const owned = ownedCount(character, item);
+          const source = catalog.legendByCode.get(item.sourceCode ?? "");
+          const sourceType = source?.sourceType ?? "unknown";
           return (
             <div className="catalog-row" key={item.id}>
               <div className="catalog-main">
                 <div className="catalog-name">
                   {item.name}
                   <SourceBadge item={item} all />
+                  {sourceType !== "core" && sourceType !== "unknown" && (
+                    <span
+                      className={`source-category ${sourceType}`}
+                      title={`${source?.book ?? ""} · ${SOURCE_TYPE_LABELS[sourceType]}`}
+                    >
+                      {SOURCE_TYPE_LABELS[sourceType]}
+                    </span>
+                  )}
+                  {source?.era === "2077" && (
+                    <span className="source-era" title="Cyberpunk 2077 era">
+                      2077
+                    </span>
+                  )}
                 </div>
                 <div className="muted small">{metaLine(item)}</div>
               </div>

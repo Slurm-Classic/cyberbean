@@ -21,14 +21,17 @@ We planned four work items and completed them in order:
 | 4 | Typed inventory + UX polish | **Done, browser-tested 3 Dec** |
 | 5 | Automated range DVs | **Done, browser-tested 3 Dec** |
 | 6 | Cyberpunk 2077 visual theme | **Done, browser-tested 3 Dec** |
+| 7 | Expansion source taxonomy + labels (Phase 1A) | **Done, browser-tested 3 Dec** |
+| 8 | Expansion content pack (Phase 1B–1E) | **Merged and browser-tested 3 Dec** — 192 curated records; IR4/EVI partial, IR5 medium-confidence |
 
 Current verification:
 
-- `npm test` → **32/32 passing**
+- `npm test` → **36/36 passing**
 - `npm run build` → **passes** (TypeScript + Vite)
-- `verify-data.ps1` → **PASS** (1,609 items, 117 tables, 198 install refs)
+- `verify-data.ps1` → **PASS** (1,801 items, 117 tables, 198 install refs)
 - `verify-no-prose.ps1` → **PASS**
-- Catalog: **1,609 items**, **117 roll tables**, **44 book codes**
+- Catalog: **1,801 items**, **1,685 tagged**, **116 untagged**, **58 sources**
+  (47 cataloged, 3 partial, 8 not cataloged), **117 roll tables**, **44 book codes**
 
 Task 4 smoke test (3 Dec): `Rope` ×2 → remove → ×1 → remove → gone;
 typed sections for clothing/ammo/programs/decks/vehicles/drugs; delete
@@ -38,6 +41,11 @@ and applies damage; no console errors.
 Task 5 smoke test: Pistol shows `DV 15 @ 7–12 m`, SMG shows `DV 13 @ 7–12 m`;
 SMG autofire uses `DV 17` from `DV SMG (Autofire)`; attacks log `HIT`/`MISS vs
 DV`; suppressive fire logs its DV and target check.
+
+Expansion taxonomy smoke test: source filters are grouped
+Core/Expansion/Compilation/Bonus/Free DLC; expansion rows show an
+`EXPANSION` chip; the IR5 source filter still finds reprints; 2077-era sources
+are separate and not mixed into the 2045 default.
 
 ---
 
@@ -73,7 +81,7 @@ DV`; suppressive fire logs its DV and target check.
 - Delete confirmation, tab semantics, labelled controls, focus ring,
   reduced-motion support, mobile roll buttons restored.
 - 23 unit tests for rules, armor, death saves, inventory and ammo.
-- 1,609-item catalog in `public/data/`.
+- 1,801-item catalog in `public/data/`.
 
 ### Data (`cyberpunk-red-data`)
 
@@ -129,6 +137,28 @@ git push
 ```
 
 ---
+
+## Expansion gaps to fill
+
+Merged from `data/curated/`:
+
+- **IR4** — 23 Cyberfists forms (5 still missing public special-move data; partial)
+- **IR5** — 66 Solo of Fortune 2045 records (medium confidence; paid PDF pass still recommended)
+- **YNB** — 8 cyberpets (official PDF)
+- **ITU** — 18 Invented Tech Upgrades (official PDF)
+- **EVI** — 28 Everyday Items price/type/page (effects still partial)
+- **ELM** — 40 Elflines spells (official PDF)
+- **CWE** — 9 Edgerunners Cyberware Enhancements (2077 era)
+
+Still metadata-only / not cataloged:
+
+- **EMK** — core Mission Kit item stats not public
+- **NC45** — Night City 2045 (lore/NPC source; no player item catalog)
+- Jumpstart Kit, Data Pack, Netrunning Deck, Trauma Deck, Easy Mode, Single Player Mode, GM Screen
+
+New catalog types (`cyberpet`, `spell`, `martialArt`, `explosive`, `acpa`,
+`acpaFrame`, `acpaShell`) are currently **catalog-only**; mechanics/installation
+come in later phases. IR4/IR5 entries carry confidence metadata.
 
 ## Recommended next work
 

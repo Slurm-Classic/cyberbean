@@ -1,4 +1,4 @@
-import type { BookCode, CatalogItem } from "../types";
+import type { BookCode, CatalogItem, SourceType } from "../types";
 import { SKILL_CATEGORIES } from "../types";
 
 export interface Catalog {
@@ -59,15 +59,31 @@ export interface ItemFilter {
   query?: string;
   type?: string;
   code?: string;
+  sourceType?: SourceType;
 }
 
-export function filterItems(items: CatalogItem[], filter: ItemFilter): CatalogItem[] {
+export function filterItems(
+  items: CatalogItem[],
+  filter: ItemFilter,
+  legendByCode?: Map<string, BookCode>,
+): CatalogItem[] {
   const needle = (filter.query ?? "").trim().toLowerCase();
   return items.filter((item) => {
     if (filter.type && item.type !== filter.type) return false;
-    if (filter.code) {
-      const codes = item.sourceCodes?.length ? item.sourceCodes : item.sourceCode ? [item.sourceCode] : [];
-      if (!codes.includes(filter.code)) return false;
+    const codes = item.sourceCodes?.length
+      ? item.sourceCodes
+      : item.sourceCode
+        ? [item.sourceCode]
+        : [];
+    if (filter.code && !codes.includes(filter.code)) return false;
+    if (filter.sourceType) {
+      // Category means the PRIMARY/original printing, not reprints. Otherwise
+      // every core item collected in an Interface RED volume would count as a
+      // compilation item.
+      const primary = item.sourceCode ?? codes[0];
+      if (!primary || legendByCode?.get(primary)?.sourceType !== filter.sourceType) {
+        return false;
+      }
     }
     if (needle && !item.name.toLowerCase().includes(needle)) return false;
     return true;

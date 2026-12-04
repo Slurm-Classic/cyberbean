@@ -1,0 +1,144 @@
+{
+  "kind": "curated-candidate",
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-03",
+  "description": "Proposed book-code additions/updates for the Phase 1 curated packs. data/cpr/book-codes.json was not edited. counts are curated record counts; appearsIn is the current appearsIn plus the curated records for existing codes, and the curated count for new codes.",
+  "records": [
+    {
+      "code": "IR4",
+      "book": "Interface RED v4",
+      "count": 23,
+      "appearsIn": 96,
+      "auto": false,
+      "proposedAction": "update",
+      "note": "Current count 0 / appearsIn 73; adds 23 martial arts forms."
+    },
+    {
+      "code": "IR5",
+      "book": "Interface RED v5",
+      "count": 66,
+      "appearsIn": 182,
+      "auto": false,
+      "proposedAction": "update",
+      "note": "Current count 0 / appearsIn 116; adds 66 Solo of Fortune items."
+    },
+    {
+      "code": "YNB",
+      "book": "Your New Best Friend",
+      "count": 8,
+      "appearsIn": 14,
+      "auto": false,
+      "proposedAction": "update",
+      "note": "Current count 0 / appearsIn 6; adds 8 cyberpets."
+    },
+    {
+      "code": "ITU",
+      "book": "Invented Tech Upgrades",
+      "count": 18,
+      "appearsIn": 18,
+      "auto": false,
+      "proposedAction": "add"
+    },
+    {
+      "code": "EVI",
+      "book": "Everyday Items",
+      "count": 28,
+      "appearsIn": 28,
+      "auto": false,
+      "proposedAction": "add",
+      "note": "Partial: prices/types/pages only."
+    },
+    {
+      "code": "ELM",
+      "book": "Elflines Online: Magic Returns",
+      "count": 40,
+      "appearsIn": 40,
+      "auto": false,
+      "proposedAction": "add"
+    },
+    {
+      "code": "EMK",
+      "book": "Cyberpunk: Edgerunners Mission Kit",
+      "count": 0,
+      "appearsIn": 0,
+      "auto": false,
+      "proposedAction": "add",
+      "note": "Metadata-only; core item data not cataloged."
+    },
+    {
+      "code": "CWE",
+      "book": "Cyberpunk: Edgerunners - Cyberware Enhancements",
+      "count": 9,
+      "appearsIn": 9,
+      "auto": false,
+      "proposedAction": "add",
+      "note": "2077 era; keep separate from 2045 codes."
+    },
+    {
+      "code": "NC45",
+      "book": "Night City 2045",
+      "count": 0,
+      "appearsIn": 0,
+      "auto": false,
+      "proposedAction": "add",
+      "note": "Metadata-only sourcebook."
+    },
+    {
+      "code": "JSK",
+      "book": "Cyberpunk RED Jumpstart Kit",
+      "count": 0,
+      "appearsIn": 0,
+      "auto": false,
+      "proposedAction": "add",
+      "note": "Metadata-only; simplified starter stats not merged."
+    },
+    {
+      "code": "DPK",
+      "book": "Cyberpunk RED Data Pack",
+      "count": 0,
+      "appearsIn": 0,
+      "auto": false,
+      "proposedAction": "add"
+    },
+    {
+      "code": "NRD",
+      "book": "Netrunning Deck",
+      "count": 0,
+      "appearsIn": 0,
+      "auto": false,
+      "proposedAction": "add"
+    },
+    {
+      "code": "TRD",
+      "book": "Trauma Deck",
+      "count": 0,
+      "appearsIn": 0,
+      "auto": false,
+      "proposedAction": "add"
+    },
+    {
+      "code": "EZM",
+      "book": "Cyberpunk RED Easy Mode",
+      "count": 0,
+      "appearsIn": 0,
+      "auto": false,
+      "proposedAction": "add"
+    },
+    {
+      "code": "SPM",
+      "book": "Single Player Mode",
+      "count": 0,
+      "appearsIn": 0,
+      "auto": false,
+      "proposedAction": "add"
+    },
+    {
+      "code": "GMS",
+      "book": "Cyberpunk RED GM Screen",
+      "count": 0,
+      "appearsIn": 0,
+      "auto": false,
+      "proposedAction": "add"
+    }
+  ]
+}
