@@ -182,7 +182,7 @@ export interface RollEntry {
   total: number;
   crit: "success" | "failure" | null;
   at: number;
-  kind?: "check" | "damage" | "deathSave" | "combat";
+  kind?: "check" | "damage" | "deathSave" | "combat" | "rank";
   die?: number;
   extra?: number | null;
   penalty?: number;

@@ -35,6 +35,9 @@ This is a two-part project:
 - **Inventory state**: stow/equip toggles for typed inventory; ammo is counted
   in boxes with loose-round tracking. Reloads consume the selected ammo and
   report out-of-ammo. Basic ammo remains unlimited in this build.
+- **Role abilities**: all 10 roles now have structured rank data; Exec, Lawman,
+  Media, Netrunner, Nomad, and Rockerboy use curated policy-safe rank bands and
+  rank-roll modes.
 - Typed, counted inventory for gear, clothing, ammo, vehicles, drugs, decks,
   programs, and upgrades; legacy `gear[]` saves migrate automatically.
 - **2077-inspired visual theme**: Rajdhani/Orbitron UI faces, game-extracted

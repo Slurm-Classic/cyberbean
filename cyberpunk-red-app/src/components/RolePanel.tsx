@@ -1,6 +1,7 @@
 import type { CatalogItem, StatKey } from "../types";
 import { STAT_LABELS } from "../types";
 import { ROLE_RANK_NOTES } from "../data/roleNotes";
+import { roleAbilityOverrides } from "../data/roleAbilities";
 import { themeForRole } from "../data/roleThemes";
 import { RoleIcon } from "./RoleIcon";
 import { SourceBadge } from "./SourceBadge";
@@ -11,9 +12,17 @@ interface Props {
   stats: Record<StatKey, number>;
   onRankChange: (rank: number) => void;
   onRoll: (label: string, modifier: number) => void;
+  onRankRoll: (label: string, rank: number, mode: "rank" | "threshold") => void;
 }
 
-export function RolePanel({ role, rank, stats, onRankChange, onRoll }: Props) {
+export function RolePanel({
+  role,
+  rank,
+  stats,
+  onRankChange,
+  onRoll,
+  onRankRoll,
+}: Props) {
   if (!role) {
     return (
       <section className="panel">
@@ -28,6 +37,7 @@ export function RolePanel({ role, rank, stats, onRankChange, onRoll }: Props) {
   const statLabel = STAT_LABELS[statKey] ?? String(role.system?.stat ?? "—");
   const page = role.system?.sources?.[0]?.page;
   const note = ROLE_RANK_NOTES[role.name];
+  const overrides = roleAbilityOverrides(role.name);
   const theme = themeForRole(role.name);
 
   return (
@@ -62,9 +72,66 @@ export function RolePanel({ role, rank, stats, onRankChange, onRoll }: Props) {
         />
       </label>
 
-      {note ? <p className="role-note muted small">{note}</p> : null}
+      {overrides.length === 0 && note ? (
+        <p className="role-note muted small">{note}</p>
+      ) : null}
 
-      {abilities.length > 0 ? (
+      {overrides.length > 0 ? (
+        <div className="ability-overrides">
+          {overrides.map((ability) => {
+            const canRoll =
+              ability.hasRoll &&
+              (ability.rollMode === "rank" || ability.rollMode === "threshold");
+            return (
+              <div className="ability-override" key={ability.name}>
+                <div className="ability-override-head">
+                  <span className="ability-name">{ability.name}</span>
+                  {canRoll && (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        onRankRoll(
+                          `${role.name}: ${ability.name}`,
+                          rank,
+                          ability.rollMode === "threshold" ? "threshold" : "rank",
+                        )
+                      }
+                    >
+                      {ability.rollMode === "threshold" ? "Call" : "Roll"}
+                    </button>
+                  )}
+                </div>
+                <p className="muted small">{ability.summary}</p>
+                {(ability.stat !== "--" || ability.skill !== "--") && (
+                  <p className="muted small">
+                    {ability.stat !== "--" ? ability.stat : ""}
+                    {ability.stat !== "--" && ability.skill !== "--" ? " · " : ""}
+                    {ability.skill !== "--" ? ability.skill : ""}
+                  </p>
+                )}
+                {ability.resource && (
+                  <p className="muted small">{ability.resource}</p>
+                )}
+                <ul className="rank-bands">
+                  {ability.ranks.map((band) => {
+                    const label =
+                      band.min === band.max
+                        ? `Rank ${band.min}`
+                        : `Ranks ${band.min}-${band.max}`;
+                    const current = rank >= band.min && rank <= band.max;
+                    return (
+                      <li key={`${band.min}-${band.max}`} className={current ? "current" : ""}>
+                        <span>{label}</span>
+                        {band.label}
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            );
+          })}
+        </div>
+      ) : abilities.length > 0 ? (
         <ul className="ability-list">
           {abilities.map((ability, index) => {
             const multiplier = Number(ability.multiplier ?? 1) || 1;

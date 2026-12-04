@@ -48,6 +48,8 @@ server, no tracking — your sheet lives in your browser's `localStorage`.
   Install/uninstall from the Combat or Equipped panels.
 - **Inventory + ammo**: stow/equip toggles; special ammo is consumed by reload
   with loose-round carry-over and out-of-ammo feedback.
+- **Role abilities**: all 10 roles have rank data; the six formerly empty roles
+  get summaries, rank bands, and rank/threshold roll buttons.
 - **Range DVs**: enter a range once; each weapon reads its own DV table and
   autofire uses the `(Autofire)` table when present. Attacks log HIT/MISS.
 - Ammo is filtered to varieties the weapon accepts; removing the last box clears

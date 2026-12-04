@@ -15,6 +15,7 @@ import {
   toggleInventoryEquipped,
 } from "./lib/character";
 import {
+  d10,
   derivedStats,
   formatMod,
   resolveItems,
@@ -257,6 +258,30 @@ export default function App() {
 
   const logCombat = (label: string, detail: string, total = 0) =>
     pushRoll({ label, detail, total, crit: null, kind: "combat" });
+
+  const rankRoll = (label: string, rank: number, mode: "rank" | "threshold") => {
+    const die = d10();
+    if (mode === "threshold") {
+      const success = die <= rank;
+      pushRoll({
+        label,
+        detail: `1d10 [${die}] <= rank ${rank} · ${success ? "SUCCESS" : "FAIL"}`,
+        total: die,
+        crit: success ? "success" : "failure",
+        kind: "rank",
+        die,
+      });
+      return;
+    }
+    pushRoll({
+      label,
+      detail: `1d10 [${die}] + rank ${rank} = ${die + rank}`,
+      total: die + rank,
+      crit: null,
+      kind: "rank",
+      die,
+    });
+  };
 
   const reload = (item: CatalogItem) => {
     const result = reloadWithAmmo(character, item, catalog.byId);
@@ -570,6 +595,7 @@ export default function App() {
                   stats={effectiveStats}
                   onRankChange={(roleRank) => update({ roleRank })}
                   onRoll={roll}
+                  onRankRoll={rankRoll}
                 />
               </div>
 

@@ -26,10 +26,11 @@ We planned four work items and completed them in order:
 | 9 | Role icons + HUD backdrop | **Done, browser-tested 3 Dec** |
 | 10 | Weapon/cyberware upgrades | **Done, browser-tested 3 Dec** — magazine/attack/SP/SDP/seat/speed modifiers |
 | 11 | Inventory equip toggles + counted ammo | **Done, browser-tested 3 Dec** |
+| 12 | Full role ability data (six empty roles) | **Done, browser-tested 3 Dec** — rank bands + rank/threshold rolls |
 
 Current verification:
 
-- `npm test` → **46/46 passing**
+- `npm test` → **51/51 passing**
 - `npm run build` → **passes** (TypeScript + Vite)
 - `verify-data.ps1` → **PASS** (1,801 items, 117 tables, 198 install refs)
 - `verify-no-prose.ps1` → **PASS**
@@ -173,19 +174,22 @@ Task 7 ammo smoke test: one AP box loaded 10/12, selection stayed at
 `0 boxes · 0 loose`, the next reload logged OUT OF AMMO, and Rope stow/equip
 toggled correctly.
 
+Task 8 role smoke test: Lawman shows Backup tiers and a threshold `Call` roll;
+Rockerboy shows Charismatic Impact bands and a `Rank + 1d10` roll; Nomad shows
+Moto as passive. Rank-band rows highlight the current rank.
+
 ## Recommended next work
 
-1. **Role data for all 10 roles** — 6 roles still rely on `roleNotes.ts`; model
-   Solo 2-point allocation, Fixer/Medtech linked skill levels, and role
-   `bonuses`/`universalBonuses`.
-2. **Robustness** — error boundary, beforeunload autosave flush, storage quota
+1. **Robustness** — error boundary, beforeunload autosave flush, storage quota
    errors, "export all characters", better import validation.
-3. **Deploy** — `npm run build` then publish `dist/` to GitHub Pages/Netlify/
+2. **Deploy** — `npm run build` then publish `dist/` to GitHub Pages/Netlify/
    Cloudflare Pages. The repo is currently **private**; make it public first if
    using GitHub Pages. Keep the RTG disclaimer visible and swap the private
    CP2077 art first.
-4. **Polish** — vehicle/deck/netrunning mechanics, basic ammo counting option,
+3. **Polish** — vehicle/deck/netrunning mechanics, basic ammo counting option,
    situational upgrade toggles, and ACPA/spell/cyberpet mechanics.
+4. **Rules follow-up** — decide whether Solo uses the official 1 point/rank or
+   the current 2-point house rule; add stat+skill to Fixer/Medtech rolls.
 
 ---
 
