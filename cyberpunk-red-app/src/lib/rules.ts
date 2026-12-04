@@ -382,6 +382,75 @@ export function weaponRof(item: CatalogItem): number {
   return Math.max(1, Math.min(3, Number(item.system?.rof ?? 1) || 1));
 }
 
+export interface RangeDV {
+  dv: number;
+  min: number;
+  max: number;
+  table: string;
+}
+
+function findTableByName(tables: CatalogItem[], name: string): CatalogItem | undefined {
+  const needle = name.trim().toLowerCase();
+  return tables.find((table) => table.name.trim().toLowerCase() === needle);
+}
+
+/**
+ * Looks up the DV for a distance from a roll table such as "DV Pistol".
+ * Results use inclusive ranges in metres/yards and a numeric description.
+ */
+export function findRangeDV(
+  tables: CatalogItem[],
+  tableName: string | undefined,
+  distance: number,
+): RangeDV | null {
+  if (!tableName || !Number.isFinite(distance)) return null;
+  const table = findTableByName(tables, tableName);
+  if (!table) return null;
+
+  for (const result of table.results ?? []) {
+    const range = result.range;
+    if (!range || range.length !== 2) continue;
+    const [min, max] = range;
+    if (distance < min || distance > max) continue;
+
+    const match = /-?\d+/.exec(String(result.description ?? ""));
+    if (!match) continue;
+    const dv = Number(match[0]);
+    if (!Number.isFinite(dv)) continue;
+    return { dv, min, max, table: table.name };
+  }
+  return null;
+}
+
+/** Range DV for a weapon; autofire prefers the matching "(Autofire)" table. */
+export function weaponRangeDV(
+  weapon: CatalogItem,
+  distance: number,
+  tables: CatalogItem[],
+  autofire = false,
+): RangeDV | null {
+  const tableName = String(weapon.system?.dvTable ?? "").trim();
+  if (!tableName) return null;
+
+  if (autofire && !/\(autofire\)/i.test(tableName)) {
+    const auto = findRangeDV(tables, `${tableName} (Autofire)`, distance);
+    if (auto) return auto;
+  }
+  return findRangeDV(tables, tableName, distance);
+}
+
+export function ammoFitsWeapon(weapon: CatalogItem, ammo: CatalogItem): boolean {
+  const varieties = (weapon.system?.ammoVariety ?? [])
+    .map((value: unknown) => String(value).toLowerCase())
+    .filter(Boolean);
+  if (varieties.length === 0) return true;
+
+  const variety = String(ammo.system?.variety ?? ammo.system?.ammoType ?? "")
+    .toLowerCase()
+    .trim();
+  return !variety || varieties.includes(variety);
+}
+
 export function selectedAmmo(
   character: Character,
   weapon: CatalogItem,
@@ -389,8 +458,16 @@ export function selectedAmmo(
 ): CatalogItem | undefined {
   const id = character.weaponAmmo?.[weapon.id];
   if (!id) return undefined;
+
+  // The selected ammo must still be owned and fit this weapon.
+  const owned = (character.inventory ?? []).some(
+    (entry) => entry.catalogId === id && entry.qty > 0,
+  );
+  if (!owned) return undefined;
+
   const ammo = byId.get(id);
-  return ammo?.type === "ammo" ? ammo : undefined;
+  if (ammo?.type !== "ammo") return undefined;
+  return ammoFitsWeapon(weapon, ammo) ? ammo : undefined;
 }
 
 export function weaponDamageFormula(weapon: CatalogItem, ammo?: CatalogItem): string {

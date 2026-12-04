@@ -7,6 +7,7 @@ import type {
 } from "../types";
 import {
   ammoAblation,
+  ammoFitsWeapon,
   ammoIsArmorPiercing,
   armorLocationSP,
   armorSummary,
@@ -20,6 +21,7 @@ import {
   weaponDamageFormula,
   weaponLoaded,
   weaponMagazine,
+  weaponRangeDV,
   weaponRof,
 } from "../lib/rules";
 import { SourceBadge } from "./SourceBadge";
@@ -30,15 +32,16 @@ interface Props {
   skills: CatalogItem[];
   derived: DerivedStats;
   pending: PendingDamage | null;
+  tables: CatalogItem[];
   onRoll: (label: string, modifier: number) => void;
   onDamage: (
     label: string,
     formula: string,
     meta?: { isMelee?: boolean; armorPiercing?: boolean; ablationValue?: number },
   ) => void;
-  onFire: (item: CatalogItem, modifier: number, shots: number) => void;
+  onFire: (item: CatalogItem, modifier: number, shots: number, dv?: number) => void;
   onAutofire: (item: CatalogItem, modifier: number, dv: number) => void;
-  onSuppress: (item: CatalogItem, modifier: number) => void;
+  onSuppress: (item: CatalogItem, modifier: number, dv?: number) => void;
   onReload: (item: CatalogItem) => void;
   onSetAmmo: (weaponId: string, ammoId: string | null) => void;
   onSetLoaded: (item: CatalogItem, loaded: number) => void;
@@ -58,6 +61,7 @@ export function CombatPanel({
   skills,
   derived,
   pending,
+  tables,
   onRoll,
   onDamage,
   onFire,
@@ -75,11 +79,12 @@ export function CombatPanel({
   const ablation = character.armorAblation ?? {};
   const shieldDamage = character.shieldDamage ?? {};
   const sp = armorSummary(armor, ablation);
-  const ownedAmmo = resolveInventory(character.inventory, byId)
+  const ownedAmmo = resolveInventory(character.inventory ?? [], byId)
     .map(({ item }) => item)
     .filter((item) => item.type === "ammo");
 
-  const [dv, setDv] = useState(15);
+  const [range, setRange] = useState(6);
+  const [manualDV, setManualDV] = useState(15);
   const [location, setLocation] = useState<"head" | "body">("body");
   const [melee, setMelee] = useState(false);
   const [armorPiercing, setArmorPiercing] = useState(false);
@@ -169,17 +174,31 @@ export function CombatPanel({
 
         <div className="combat-toolbar">
           <label className="inline-field">
-            Target DV
+            Range (m/yds)
+            <input
+              type="number"
+              min={0}
+              max={800}
+              value={range}
+              onChange={(e) =>
+                setRange(Math.max(0, Math.min(800, Number(e.target.value) || 0)))
+              }
+            />
+          </label>
+          <label className="inline-field">
+            Manual DV
             <input
               type="number"
               min={1}
               max={40}
-              value={dv}
-              onChange={(e) => setDv(Math.max(1, Math.min(40, Number(e.target.value) || 1)))}
+              value={manualDV}
+              onChange={(e) =>
+                setManualDV(Math.max(1, Math.min(40, Number(e.target.value) || 1)))
+              }
             />
           </label>
           <span className="muted small">
-            Used by autofire and suppressive fire.
+            Range DV comes from the weapon's DV table; manual DV is the fallback.
           </span>
         </div>
 
@@ -191,6 +210,9 @@ export function CombatPanel({
           {weapons.map(({ entry, item }) => {
             const attack = attackBonus(character, item, skills, derived);
             const ammo = selectedAmmo(character, item, byId);
+            const compatibleAmmo = ownedAmmo.filter((candidate) =>
+              ammoFitsWeapon(item, candidate),
+            );
             const damage = weaponDamageFormula(item, ammo);
             const mag = weaponMagazine(item);
             const loaded = weaponLoaded(character, item);
@@ -198,6 +220,15 @@ export function CombatPanel({
             const autoFire = Number(item.system?.fireModes?.autoFire ?? 0) || 0;
             const suppressive = item.system?.fireModes?.suppressiveFire === true;
             const isMelee = item.system?.isRanged !== true;
+            const normalDV = isMelee ? null : weaponRangeDV(item, range, tables);
+            const autoDV = isMelee ? null : weaponRangeDV(item, range, tables, true);
+            const attackDV = isMelee ? undefined : normalDV?.dv ?? manualDV;
+            const autofireDV = autoDV?.dv ?? normalDV?.dv ?? manualDV;
+            const dvLabel = isMelee
+              ? ""
+              : normalDV
+                ? ` · DV ${normalDV.dv} @ ${normalDV.min}-${normalDV.max}m`
+                : ` · DV ${manualDV} (manual)`;
             const damageMeta = {
               isMelee,
               armorPiercing: ammoIsArmorPiercing(ammo),
@@ -213,7 +244,8 @@ export function CombatPanel({
                     <SourceBadge item={item} />
                   </div>
                   <div className="muted small">
-                    {damage} damage · ROF {rof} · {attack.skillName || "no skill"}:
+                    {damage} damage · ROF {rof}
+                    {dvLabel} · {attack.skillName || "no skill"}:
                     {" "}
                     {attack.found
                       ? `${formatMod(attack.stat)} stat ${formatMod(attack.skill)} skill${
@@ -245,12 +277,12 @@ export function CombatPanel({
                   <div className="weapon-controls">
                     <select
                       className="ammo-select"
-                      value={character.weaponAmmo?.[item.id] ?? ""}
+                      value={ammo ? character.weaponAmmo?.[item.id] ?? "" : ""}
                       aria-label={`Ammo for ${item.name}`}
                       onChange={(e) => onSetAmmo(item.id, e.target.value || null)}
                     >
                       <option value="">Basic ammo</option>
-                      {ownedAmmo.map((a) => (
+                      {compatibleAmmo.map((a) => (
                         <option key={a.id} value={a.id}>
                           {a.name}
                         </option>
@@ -263,7 +295,7 @@ export function CombatPanel({
                   <button
                     type="button"
                     disabled={!attack.found}
-                    onClick={() => onFire(item, attack.total, 1)}
+                    onClick={() => onFire(item, attack.total, 1, attackDV)}
                   >
                     Attack
                   </button>
@@ -271,7 +303,7 @@ export function CombatPanel({
                     <button
                       type="button"
                       disabled={!attack.found}
-                      onClick={() => onFire(item, attack.total, rof)}
+                      onClick={() => onFire(item, attack.total, rof, attackDV)}
                     >
                       Fire ROF {rof}
                     </button>
@@ -280,7 +312,8 @@ export function CombatPanel({
                     <button
                       type="button"
                       disabled={!attack.found}
-                      onClick={() => onAutofire(item, attack.total, dv)}
+                      onClick={() => onAutofire(item, attack.total, autofireDV)}
+                      title={`Autofire DV ${autofireDV}`}
                     >
                       Autofire
                     </button>
@@ -289,7 +322,7 @@ export function CombatPanel({
                     <button
                       type="button"
                       disabled={!attack.found}
-                      onClick={() => onSuppress(item, attack.total)}
+                      onClick={() => onSuppress(item, attack.total, autofireDV)}
                     >
                       Suppress
                     </button>
@@ -349,6 +382,7 @@ export function CombatPanel({
                 <button
                   type="button"
                   className="ghost"
+                  aria-label={`Repair ${item.name}`}
                   onClick={() => onRepairArmor(item.id)}
                 >
                   repair

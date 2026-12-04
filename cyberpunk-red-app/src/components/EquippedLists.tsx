@@ -43,7 +43,12 @@ export function EquippedLists({ character, byId, onRemove }: Props) {
                 {entry.qty > 1 ? ` ×${entry.qty}` : ""}
               </span>
               <SourceBadge item={item} />
-              <button type="button" className="ghost" onClick={() => onRemove("weapon", item.id)}>
+              <button
+                type="button"
+                className="ghost"
+                aria-label={`Remove ${item.name}`}
+                onClick={() => onRemove("weapon", item.id)}
+              >
                 remove
               </button>
             </li>
@@ -60,7 +65,12 @@ export function EquippedLists({ character, byId, onRemove }: Props) {
             <li key={item.id}>
               <span>{item.name}</span>
               <SourceBadge item={item} />
-              <button type="button" className="ghost" onClick={() => onRemove("armor", item.id)}>
+              <button
+                type="button"
+                className="ghost"
+                aria-label={`Remove ${item.name}`}
+                onClick={() => onRemove("armor", item.id)}
+              >
                 remove
               </button>
             </li>
@@ -81,6 +91,7 @@ export function EquippedLists({ character, byId, onRemove }: Props) {
               <button
                 type="button"
                 className="ghost"
+                aria-label={`Remove ${item.name}`}
                 onClick={() => onRemove("cyberware", item.id)}
               >
                 remove
@@ -110,6 +121,7 @@ export function EquippedLists({ character, byId, onRemove }: Props) {
                   <button
                     type="button"
                     className="ghost"
+                    aria-label={`Remove ${item.name}`}
                     onClick={() => onRemove("inventory", item.id)}
                   >
                     remove

@@ -12,6 +12,15 @@ interface Props {
   onAdd: (item: CatalogItem) => void;
 }
 
+function humanize(value: unknown): string {
+  return String(value ?? "")
+    .replace(/([a-z0-9])([A-Z])/g, "$1 $2")
+    .replace(/[-_]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .replace(/\b\w/g, (c) => c.toUpperCase());
+}
+
 function metaLine(item: CatalogItem): string {
   const s = item.system ?? {};
   const price = s.price?.market != null ? `${s.price.market} eb` : "— eb";
@@ -31,31 +40,31 @@ function metaLine(item: CatalogItem): string {
     }
     case "cyberware": {
       const hl = s.humanityLoss?.static ?? 0;
-      const where = s.installLocation ? ` · ${s.installLocation}` : "";
+      const where = s.installLocation ? ` · ${humanize(s.installLocation)}` : "";
       return `HL ${hl}${where} · ${price}`;
     }
     case "ammo":
-      return `${s.damage ?? "—"} ${s.ammoType ?? ""} · amount ${s.amount ?? 1} · ${price}`.trim();
+      return `${s.damage ?? "—"} ${humanize(s.ammoType)} · amount ${s.amount ?? 1} · ${price}`.trim();
     case "vehicle":
       return `SDP ${s.sdp ?? "?"} · ${s.seats ?? "?"} seats · ${s.speedCombat ?? "?"} · ${price}`;
     case "drug":
-      return `${s.usage ?? "drug"} · amount ${s.amount ?? 1} · ${price}`;
+      return `${humanize(s.usage)} · amount ${s.amount ?? 1} · ${price}`;
     case "cyberdeck":
-      return `${s.quality ?? "deck"} · ${s.installedItems?.slots ?? "?"} slots · ${price}`;
+      return `${humanize(s.quality)} · ${s.installedItems?.slots ?? "?"} slots · ${price}`;
     case "program":
       return `ATK ${s.atk ?? "?"} · DEF ${s.def ?? "?"} · SPD ${s.spd ?? "?"} · PER ${s.per ?? "?"} · ${price}`;
     case "clothing":
-      return `${s.style ?? ""} ${s.type ?? ""}`.trim() + ` · ${price}`;
+      return `${humanize(s.style)} ${humanize(s.type)}`.trim() + ` · ${price}`;
     case "itemUpgrade": {
       const slots = s.installedItems?.slots;
-      return `${s.installLocation ?? "upgrade"}${slots ? ` · ${slots} slots` : ""} · ${price}`;
+      return `${humanize(s.installLocation)}${slots ? ` · ${slots} slots` : ""} · ${price}`;
     }
     case "criticalInjury":
       return `${s.location ?? "injury"}${s.deathSaveIncrease ? " · +1 Death Save" : ""}`;
     default:
       return [
         s.amount ? `amount ${s.amount}` : "",
-        s.usage ?? "",
+        humanize(s.usage),
         price,
       ]
         .filter(Boolean)

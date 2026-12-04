@@ -1,6 +1,6 @@
 # Handoff — resume here
 
-Last updated: **2 December 2026, ~22:11**
+Last updated: **3 December 2026, ~19:25**
 
 Repository: <https://github.com/Slurm-Classic/cyberbean> (private, branch `main`)
 
@@ -18,21 +18,25 @@ We planned four work items and completed them in order:
 | 1 | Rules correctness | **Done, committed, browser-tested** |
 | 2 | Data pipeline repairs | **Done, committed, gates pass** |
 | 3 | Combat engine | **Done, committed, browser-tested** |
-| 4 | Typed inventory + UX polish | **Code complete; final browser smoke test interrupted** |
+| 4 | Typed inventory + UX polish | **Done, browser-tested 3 Dec** |
+| 5 | Automated range DVs | **Done, browser-tested 3 Dec** |
 
-At the pause point:
+Current verification:
 
-- `npm test` → **23/23 passing**
+- `npm test` → **32/32 passing**
 - `npm run build` → **passes** (TypeScript + Vite)
-- `verify-data.ps1` → **PASS**
+- `verify-data.ps1` → **PASS** (1,609 items, 117 tables, 198 install refs)
 - `verify-no-prose.ps1` → **PASS**
 - Catalog: **1,609 items**, **117 roll tables**, **44 book codes**
 
-The only loose end is Task 4's final live check. The last browser test hit a
-stale Vite HMR module (`removeItem` still pointing at the old `gear` array),
-which made the page throw. The source and unit tests are correct; a full Vite
-restart is required. This is a known Vite HMR behaviour after changing exported
-module shapes, not an app bug.
+Task 4 smoke test (3 Dec): `Rope` ×2 → remove → ×1 → remove → gone;
+typed sections for clothing/ammo/programs/decks/vehicles/drugs; delete
+confirmation appears and can be dismissed; combat still finds inventory ammo
+and applies damage; no console errors.
+
+Task 5 smoke test: Pistol shows `DV 15 @ 7–12 m`, SMG shows `DV 13 @ 7–12 m`;
+SMG autofire uses `DV 17` from `DV SMG (Autofire)`; attacks log `HIT`/`MISS vs
+DV`; suppressive fire logs its DV and target check.
 
 ---
 
@@ -50,6 +54,13 @@ module shapes, not an app bug.
   armor ablation (1, or 2 for AP), shields absorb HP first, repair controls.
 - ROF 2/3, autofire (2d6 × margin, capped by weapon), suppressive fire,
   magazines, reloads, ammo selection with damage overrides.
+- **Automated range DVs**: range is entered once, each weapon reads its own
+  `dvTable` (`DV Pistol`, `DV SMG`, …), autofire prefers the matching
+  `(Autofire)` table, and attacks log HIT/MISS against the DV.
+- Ammo is filtered by weapon `ammoVariety`; removing the last copy clears the
+  weapon's selection. Legacy `gear[]` and `inventory[]` merge on load.
+- Humanized install-location/style/usage labels; per-item remove/repair
+  accessible names; arrow-key tab navigation.
 - Typed, counted inventory for gear/clothing/ammo/upgrades/vehicles/drugs/
   cyberdecks/programs; legacy `gear: string[]` is migrated on load.
 - Gear metadata for every catalog type.
@@ -97,51 +108,35 @@ npm run dev -- --port 5174
 
 Open `http://127.0.0.1:5174` in a **fresh** tab and check the console is empty.
 
-### 2. Finish the Task 4 smoke test (10 minutes)
+### 2. Start the next roadmap item
 
-Use the existing test character or a new one:
+Task 4 and Task 5 are complete. Pick up at **weapon/cyberware upgrades** or
+**inventory equip/install toggles** from the list below.
 
-1. Gear → Gear → add `Rope (60m/yd)` twice. Equipped should show `×2`.
-2. Click `remove` once → should drop to `×1`, not disappear.
-3. Add a vehicle (`Roadbike`), deck (`Cyberdeck`), program (`Banhammer`),
-   drug (`Blue Glass`) and clothing (`Asia Pop Jacket`). Confirm each gets its
-   own section and a useful metadata line.
-4. Characters menu → click `×` on a character → confirm dialog appears;
-   dismiss it (nothing deleted).
-5. Combat → confirm ammo still lists the inventory ammo, and damage application
-   still works.
-6. Optional: narrow the window below 620 px and confirm skill Roll buttons are
-   still visible.
-
-If all pass, commit `Task 4` and move on.
-
-### 3. Commit/push
+### 3. Commit/push when a slice is done
 
 ```powershell
 cd ..
 git add -A
-git commit -m "Inventory: typed counted items, metadata, accessibility polish"
+git commit -m "Range DVs: resolve DV tables by range and autofire mode"
 git push
 ```
 
 ---
 
-## Recommended next work (after Task 4)
+## Recommended next work
 
-1. **Automated range DVs** — weapon `system.dvTable` already contains names like
-   `DV Pistol`; look up the matching `rollTable` by range band instead of the
-   manual target-DV field.
-2. **Weapon/cyberware upgrades** — install `itemUpgrade`/`ammo` children into
+1. **Weapon/cyberware upgrades** — install `itemUpgrade`/`ammo` children into
    `installedItems.list` slots; apply their `modifiers` (magazine, SP, damage,
    ROF, SDP, seats, shield HP, speed).
-3. **Inventory equip/install toggles** — mark armor/cyberware as worn, ammo as
-   loaded, vehicles as active; don't just count them.
-4. **Role data for all 10 roles** — 6 roles still rely on `roleNotes.ts`; model
+2. **Inventory equip/install toggles** — mark armor/cyberware as worn, ammo as
+   loaded, vehicles as active; consume counted ammo on reloads.
+3. **Role data for all 10 roles** — 6 roles still rely on `roleNotes.ts`; model
    Solo 2-point allocation, Fixer/Medtech linked skill levels, and role
    `bonuses`/`universalBonuses`.
-5. **Robustness** — error boundary, beforeunload autosave flush, storage quota
+4. **Robustness** — error boundary, beforeunload autosave flush, storage quota
    errors, "export all characters", better import validation.
-6. **Deploy** — `npm run build` then publish `dist/` to GitHub Pages/Netlify/
+5. **Deploy** — `npm run build` then publish `dist/` to GitHub Pages/Netlify/
    Cloudflare Pages. The repo is currently **private**; make it public first if
    using GitHub Pages. Keep the RTG disclaimer visible.
 

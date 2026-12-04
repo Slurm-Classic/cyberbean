@@ -96,14 +96,24 @@ function normalizeInventory(value: unknown, legacyGear: unknown): Character["inv
       const id = entry.catalogId;
       const qty = Number(entry.qty);
       if (typeof id !== "string" || !id) continue;
-      counts.set(id, (counts.get(id) ?? 0) + (Number.isFinite(qty) && qty > 0 ? Math.floor(qty) : 1));
+      counts.set(
+        id,
+        (counts.get(id) ?? 0) +
+          (Number.isFinite(qty) && qty > 0 ? Math.max(1, Math.floor(qty)) : 1),
+      );
     }
   }
 
-  if (counts.size === 0 && Array.isArray(legacyGear)) {
+  // Merge legacy `gear: string[]` entries that are not already in inventory.
+  // Inventory wins on duplicates; gear-only ids are added with their old count.
+  if (Array.isArray(legacyGear)) {
+    const legacy = new Map<string, number>();
     for (const raw of legacyGear) {
       if (typeof raw !== "string" || !raw) continue;
-      counts.set(raw, (counts.get(raw) ?? 0) + 1);
+      legacy.set(raw, (legacy.get(raw) ?? 0) + 1);
+    }
+    for (const [id, qty] of legacy.entries()) {
+      if (!counts.has(id)) counts.set(id, qty);
     }
   }
 

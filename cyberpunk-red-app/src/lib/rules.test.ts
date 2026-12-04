@@ -9,13 +9,16 @@ import {
   reloadWeapon,
   removeItem,
 } from "./character";
+import { normalizeCharacter } from "./storage";
 import {
+  ammoFitsWeapon,
   armorLocationSP,
   armorSummary,
   attackBonus,
   cyberwareLoss,
   derivedStats,
   effectiveStatValue,
+  findRangeDV,
   humanityLossValue,
   resolveDamage,
   rollDeathSave,
@@ -24,6 +27,7 @@ import {
   weaponDamageFormula,
   weaponLoaded,
   weaponMagazine,
+  weaponRangeDV,
 } from "./rules";
 
 function item(partial: Partial<CatalogItem> & Pick<CatalogItem, "id" | "name" | "type">): CatalogItem {
@@ -89,6 +93,7 @@ const pistol = item({
     damage: "2d6",
     rof: 2,
     isRanged: true,
+    ammoVariety: ["medPistol"],
     magazine: { max: 12, value: 0 },
   },
 });
@@ -122,7 +127,48 @@ const apAmmo = item({
   id: "ap-ammo",
   name: "Medium Pistol (Armor-Piercing)",
   type: "ammo",
-  system: { type: "armorPiercing", damage: "3d6", ablationValue: 2 },
+  system: { type: "armorPiercing", variety: "medPistol", damage: "3d6", ablationValue: 2 },
+});
+
+const arrowAmmo = item({
+  id: "arrow-ammo",
+  name: "Arrow (Basic)",
+  type: "ammo",
+  system: { variety: "arrow", damage: "3d6" },
+});
+
+const dvPistol = item({
+  id: "dv-pistol",
+  name: "DV Pistol",
+  type: "rollTable",
+  results: [
+    { range: [0, 6], description: "13", weight: 1 },
+    { range: [7, 12], description: "15", weight: 1 },
+    { range: [13, 25], description: "20", weight: 1 },
+    { range: [26, 50], description: "25", weight: 1 },
+  ],
+});
+
+const dvSmg = item({
+  id: "dv-smg",
+  name: "DV SMG",
+  type: "rollTable",
+  results: [
+    { range: [0, 6], description: "15", weight: 1 },
+    { range: [7, 12], description: "13", weight: 1 },
+    { range: [13, 25], description: "15", weight: 1 },
+  ],
+});
+
+const dvSmgAuto = item({
+  id: "dv-smg-auto",
+  name: "DV SMG (Autofire)",
+  type: "rollTable",
+  results: [
+    { range: [0, 6], description: "20", weight: 1 },
+    { range: [7, 12], description: "17", weight: 1 },
+    { range: [13, 25], description: "20", weight: 1 },
+  ],
 });
 
 const byId = new Map<string, CatalogItem>(
@@ -137,6 +183,7 @@ const byId = new Map<string, CatalogItem>(
     armorjack,
     shield,
     apAmmo,
+    arrowAmmo,
     rope,
   ].map((i) => [i.id, i]),
 );
@@ -349,11 +396,35 @@ describe("weapons and ammo", () => {
   });
 
   it("uses selected ammo for damage and armor piercing", () => {
-    const c = sheet({ weaponAmmo: { pistol: "ap-ammo" } });
+    const c = sheet({
+      weaponAmmo: { pistol: "ap-ammo" },
+      inventory: [{ catalogId: "ap-ammo", qty: 1 }],
+    });
     const ammo = selectedAmmo(c, pistol, byId);
     expect(ammo?.name).toContain("Armor-Piercing");
     expect(weaponDamageFormula(pistol, ammo)).toBe("3d6");
     expect(weaponDamageFormula(pistol)).toBe("2d6");
+  });
+
+  it("only allows ammo that fits the weapon", () => {
+    expect(ammoFitsWeapon(pistol, apAmmo)).toBe(true);
+    expect(ammoFitsWeapon(pistol, arrowAmmo)).toBe(false);
+
+    const c = sheet({
+      weaponAmmo: { pistol: "arrow-ammo" },
+      inventory: [{ catalogId: "arrow-ammo", qty: 1 }],
+    });
+    expect(selectedAmmo(c, pistol, byId)).toBeUndefined();
+  });
+
+  it("stops using ammo once the last copy is removed", () => {
+    const c = sheet({
+      weaponAmmo: { pistol: "ap-ammo" },
+      inventory: [{ catalogId: "ap-ammo", qty: 1 }],
+    });
+    const removed = removeItem(c, "inventory", "ap-ammo", byId);
+    expect(removed.weaponAmmo).toEqual({});
+    expect(selectedAmmo(removed, pistol, byId)).toBeUndefined();
   });
 });
 
@@ -366,5 +437,80 @@ describe("typed inventory", () => {
 
     const removed = removeItem(twice, "inventory", "rope", byId);
     expect(inventoryQty(removed, "rope")).toBe(1);
+  });
+
+  it("increments only the first of duplicate entries", () => {
+    const dup = sheet({
+      inventory: [
+        { catalogId: "rope", qty: 1 },
+        { catalogId: "rope", qty: 1 },
+      ],
+    });
+    const added = addItem(dup, rope, byId);
+    expect(added.inventory).toEqual([
+      { catalogId: "rope", qty: 2 },
+      { catalogId: "rope", qty: 1 },
+    ]);
+  });
+
+  it("migrates legacy gear and keeps inventory entries", () => {
+    const base = newCharacter();
+    const migrated = normalizeCharacter({
+      ...base,
+      inventory: [{ catalogId: "a", qty: 2 }],
+      gear: ["a", "b", "b"],
+    } as Partial<typeof base> & { gear: string[] });
+
+    expect(migrated.inventory).toContainEqual({ catalogId: "a", qty: 2 });
+    expect(migrated.inventory).toContainEqual({ catalogId: "b", qty: 2 });
+    expect(migrated.inventory.filter((entry) => entry.catalogId === "a")).toHaveLength(1);
+  });
+
+  it("rounds fractional quantities up to at least one", () => {
+    const migrated = normalizeCharacter({
+      ...newCharacter(),
+      inventory: [{ catalogId: "x", qty: 0.5 }],
+    } as Partial<Character>);
+    expect(migrated.inventory).toEqual([{ catalogId: "x", qty: 1 }]);
+  });
+});
+
+describe("range DVs", () => {
+  const tables = [dvPistol, dvSmg, dvSmgAuto];
+
+  it("looks up inclusive range bands", () => {
+    expect(findRangeDV(tables, "DV Pistol", 0)).toMatchObject({ dv: 13, min: 0, max: 6 });
+    expect(findRangeDV(tables, "DV Pistol", 7)).toMatchObject({ dv: 15, min: 7, max: 12 });
+    expect(findRangeDV(tables, "DV Pistol", 12)).toMatchObject({ dv: 15 });
+    expect(findRangeDV(tables, "DV Pistol", 25)).toMatchObject({ dv: 20 });
+  });
+
+  it("returns null outside the table", () => {
+    expect(findRangeDV(tables, "DV Pistol", 51)).toBeNull();
+    expect(findRangeDV(tables, "Nope", 7)).toBeNull();
+  });
+
+  it("uses the autofire table when one exists", () => {
+    const smg = item({
+      id: "smg",
+      name: "SMG",
+      type: "weapon",
+      system: { dvTable: "DV SMG", damage: "2d6", rof: 1, isRanged: true },
+    });
+    expect(weaponRangeDV(smg, 7, tables)).toMatchObject({ dv: 13, table: "DV SMG" });
+    expect(weaponRangeDV(smg, 7, tables, true)).toMatchObject({
+      dv: 17,
+      table: "DV SMG (Autofire)",
+    });
+  });
+
+  it("falls back to the normal table when no autofire table exists", () => {
+    const pistol = item({
+      id: "dv-pistol-weapon",
+      name: "Pistol",
+      type: "weapon",
+      system: { dvTable: "DV Pistol", damage: "2d6", rof: 2, isRanged: true },
+    });
+    expect(weaponRangeDV(pistol, 7, tables, true)).toMatchObject({ dv: 15, table: "DV Pistol" });
   });
 });

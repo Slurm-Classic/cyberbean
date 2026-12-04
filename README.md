@@ -13,18 +13,19 @@ This is a two-part project:
 | [`cyberpunk-red-app/`](cyberpunk-red-app/) | Vite + React + TypeScript character sheet. Static, no backend; saves to `localStorage`. |
 | [`cyberpunk-red-data/`](cyberpunk-red-data/) | PowerShell pipeline that downloads Foundry VTT compendium YAML, strips book prose, tags source books, and emits the JSON catalog the app reads. |
 
-## Status snapshot (2 Dec 2026)
+## Status snapshot (3 Dec 2026)
 
 **Working**
 
-- Production build passes (`npm run build`), TypeScript clean, 14 rules tests pass.
+- Production build passes (`npm run build`), TypeScript clean, 32 rules tests pass.
 - 1,609 catalog entries from the core book and 30+ expansions / DLC.
 - Character sheet: stats, derived HP / Seriously Wounded / Death Save,
   permanent Humanity, current EMP, 147 skills with rolls, role rank + themes,
   gear browser with source-book badges, weapons/armor/cyberware/gear lists,
   dice log, critical injuries and death saves.
-- Combat: damage resolves through armor with ablation and shields, plus ROF
-  2/3, autofire, suppressive fire, magazines, reloads, and ammo overrides.
+- Combat: damage resolves through armor with ablation and shields; range DVs
+  are looked up from each weapon's DV table (autofire prefers its own table);
+  ROF 2/3, autofire, suppressive fire, magazines, reloads, and ammo overrides.
 - Typed, counted inventory for gear, clothing, ammo, vehicles, drugs, decks,
   programs, and upgrades; legacy `gear[]` saves migrate automatically.
 - Multiple characters, autosave, JSON import/export, per-Role accent themes.
@@ -33,12 +34,12 @@ This is a two-part project:
 
 **Known gaps / where it stopped**
 
-- Range DVs are entered manually (combat uses a target-DV field); automated
-  range-band lookup from the DV roll tables is not wired.
 - Weapon/cyberware upgrade installation is not modeled; only ammo and
   magazine state are tracked.
 - Inventory is typed and counted, but equip/install toggles and
   vehicle/deck/netrunning mechanics are not implemented.
+- Ammo boxes are counted but firing/reloading does not consume them yet;
+  magazine reloads are free.
 - Six of ten roles have no structured ability data.
 
 See the README inside each folder for details.

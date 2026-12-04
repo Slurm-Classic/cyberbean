@@ -171,7 +171,7 @@ export default function App() {
   const pushRoll = (entry: Omit<RollEntry, "id" | "at">) =>
     setLog((entries) => [{ ...entry, id: uid(), at: Date.now() }, ...entries].slice(0, 60));
 
-  const roll = (label: string, modifier: number) => {
+  const roll = (label: string, modifier: number, dv?: number) => {
     const penalty = derived.actionPenalty;
     const result = skillCheck(modifier + penalty);
     const crit = result.crit;
@@ -179,11 +179,15 @@ export default function App() {
       result.extra === null
         ? ""
         : ` ${crit === "success" ? "+" : "−"} ${result.extra}`;
+    const outcome =
+      typeof dv === "number"
+        ? ` · ${result.total >= dv ? "HIT" : "MISS"} vs DV ${dv}`
+        : "";
     pushRoll({
       label,
       detail: `1d10 [${result.die}] ${formatMod(modifier)}${
         penalty ? ` ${formatMod(penalty)} wound` : ""
-      }${extra}`,
+      }${extra}${outcome}`,
       total: result.total,
       crit,
       kind: "check",
@@ -243,7 +247,7 @@ export default function App() {
   const logCombat = (label: string, detail: string, total = 0) =>
     pushRoll({ label, detail, total, crit: null, kind: "combat" });
 
-  const fire = (item: CatalogItem, modifier: number, shots: number) => {
+  const fire = (item: CatalogItem, modifier: number, shots: number, dv?: number) => {
     const max = weaponMagazine(item);
     const loaded = weaponLoaded(character, item);
     const available = max > 0 ? Math.min(shots, loaded) : Math.max(1, shots);
@@ -257,6 +261,7 @@ export default function App() {
       roll(
         available > 1 ? `${item.name} attack ${i + 1}/${available}` : `${item.name} attack`,
         modifier,
+        dv,
       );
     }
     if (max > 0) {
@@ -315,7 +320,7 @@ export default function App() {
     }
   };
 
-  const suppress = (item: CatalogItem, modifier: number) => {
+  const suppress = (item: CatalogItem, modifier: number, dv?: number) => {
     const max = weaponMagazine(item);
     const loaded = weaponLoaded(character, item);
     if (max > 0 && loaded < 10) {
@@ -325,11 +330,15 @@ export default function App() {
 
     const penalty = derived.actionPenalty;
     const result = skillCheck(modifier + penalty);
+    const outcome =
+      typeof dv === "number"
+        ? ` vs DV ${dv} · ${result.total >= dv ? "HIT" : "MISS"}`
+        : "";
     pushRoll({
       label: `${item.name} suppressive fire`,
       detail: `1d10 [${result.die}] ${formatMod(modifier)}${
         penalty ? ` ${formatMod(penalty)} wound` : ""
-      } = ${result.total} · targets roll WILL + Concentration vs ${result.total}`,
+      } = ${result.total}${outcome} · targets roll WILL + Concentration vs ${result.total}`,
       total: result.total,
       crit: result.crit,
       kind: "combat",
@@ -479,7 +488,20 @@ export default function App() {
 
       <CharacterHeader character={character} roles={catalog.roles} onChange={update} />
 
-      <nav className="tabs" role="tablist" aria-label="Character sections">
+      <nav
+        className="tabs"
+        role="tablist"
+        aria-label="Character sections"
+        onKeyDown={(e) => {
+          if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+          e.preventDefault();
+          const index = TABS.findIndex((t) => t.id === tab);
+          const delta = e.key === "ArrowRight" ? 1 : -1;
+          const next = TABS[(index + delta + TABS.length) % TABS.length];
+          setTab(next.id);
+          window.setTimeout(() => document.getElementById(`tab-${next.id}`)?.focus(), 0);
+        }}
+      >
         {TABS.map((t) => (
           <button
             type="button"
@@ -487,7 +509,8 @@ export default function App() {
             id={`tab-${t.id}`}
             role="tab"
             aria-selected={tab === t.id}
-            aria-controls={`panel-${t.id}`}
+            aria-controls={tab === t.id ? `panel-${t.id}` : undefined}
+            tabIndex={tab === t.id ? 0 : -1}
             className={tab === t.id ? "active" : ""}
             onClick={() => setTab(t.id)}
           >
@@ -560,6 +583,7 @@ export default function App() {
               skills={catalog.skills}
               derived={derived}
               pending={pendingDamage}
+              tables={catalog.byType.rollTable ?? []}
               onRoll={roll}
               onDamage={damage}
               onFire={fire}

@@ -116,14 +116,15 @@ export function addItem(
     }
     default: {
       const inventory = character.inventory ?? [];
-      const existing = inventory.find((entry) => entry.catalogId === item.id);
+      const index = inventory.findIndex((entry) => entry.catalogId === item.id);
       return {
         ...character,
-        inventory: existing
-          ? inventory.map((entry) =>
-              entry.catalogId === item.id ? { ...entry, qty: entry.qty + 1 } : entry,
-            )
-          : [...inventory, { catalogId: item.id, qty: 1 }],
+        inventory:
+          index >= 0
+            ? inventory.map((entry, i) =>
+                i === index ? { ...entry, qty: entry.qty + 1 } : entry,
+              )
+            : [...inventory, { catalogId: item.id, qty: 1 }],
       };
     }
   }
@@ -136,12 +137,31 @@ export function inventoryQty(character: Character, id: string): number {
 }
 
 export function removeInventory(character: Character, id: string, qty = 1): Character {
-  const next = (character.inventory ?? [])
-    .map((entry) =>
-      entry.catalogId === id ? { ...entry, qty: entry.qty - qty } : entry,
-    )
-    .filter((entry) => entry.qty > 0);
-  return { ...character, inventory: next };
+  const inventory = character.inventory ?? [];
+  const index = inventory.findIndex((entry) => entry.catalogId === id);
+  const next =
+    index >= 0
+      ? inventory
+          .map((entry, i) =>
+            i === index ? { ...entry, qty: entry.qty - qty } : entry,
+          )
+          .filter((entry) => entry.qty > 0)
+      : inventory;
+
+  // If the last copy of this ammo is gone, clear any weapon that selected it.
+  let weaponAmmo = character.weaponAmmo;
+  const remaining = next
+    .filter((entry) => entry.catalogId === id)
+    .reduce((sum, entry) => sum + entry.qty, 0);
+  if (remaining === 0 && weaponAmmo) {
+    const copy = { ...weaponAmmo };
+    for (const [weaponId, ammoId] of Object.entries(copy)) {
+      if (ammoId === id) delete copy[weaponId];
+    }
+    weaponAmmo = copy;
+  }
+
+  return { ...character, inventory: next, weaponAmmo };
 }
 
 export function removeItem(
