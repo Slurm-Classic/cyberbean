@@ -7,7 +7,8 @@ This is a two-part project:
 
 > **Live:** <https://slurm-classic.github.io/cyberbean/>  
 > **Repo:** <https://github.com/Slurm-Classic/cyberbean> (public)  
-> See [`HANDOFF.md`](HANDOFF.md) for the current state and roadmap.
+> See [`HANDOFF.md`](HANDOFF.md) for the current state and roadmap, and
+> [`AGENTS.md`](AGENTS.md) for the subagent workflow this project is built with.
 
 | Folder | What it is |
 |---|---|
