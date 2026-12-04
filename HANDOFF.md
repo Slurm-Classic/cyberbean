@@ -52,8 +52,9 @@ dropping a Markdown file there (frontmatter: `description`, `mode: subagent`,
 1. **One task per subagent.** One sentence, exact paths, one proof command.
 2. **Always ask for the final line**: `RESULT: …` or `UNVERIFIED: …`.
 3. **Do not redo the task.** Only re-run it if the reply says `UNVERIFIED`.
-4. **Batch local jobs.** `OLLAMA_MAX_LOADED_MODELS=1`, so queue all Robot 1X
-   work together, then all Robot 1X Deep work. Alternating costs a model reload.
+4. **Batch local jobs.** `OLLAMA_MAX_LOADED_MODELS=3` is set, but the 16 GB
+   GPU and 10–12 GB models mean only one is ever resident (Ollama evicts to
+   make room). Queue all Robot 1X work together, then all Robot 1X Deep work.
 5. **Escalate deliberately.** Robot 1X first; Deep only when 1X got a hard
    reasoning/debugging problem wrong.
 6. **Never delegate** product decisions, licensing calls, ambiguous

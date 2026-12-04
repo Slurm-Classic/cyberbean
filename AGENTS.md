@@ -22,7 +22,11 @@ Also available: `explore` for repo questions, `general` for multi-step research,
 1. **One task per subagent.** Give exact paths and the command that proves success.
 2. **Ask for the final line**: `RESULT: …` or `UNVERIFIED: …`.
 3. **Do not redo the task yourself.** Only re-run if the reply says `UNVERIFIED`.
-4. **Batch local work.** Only one local model is resident at a time (`OLLAMA_MAX_LOADED_MODELS=1`), so running Robot 1X and Robot 1X Deep back-to-back costs a reload. Queue same-model jobs together.
+4. **Batch local work.** `OLLAMA_MAX_LOADED_MODELS=3` is set, but the GPU has
+   16 GB and each local model is 10–12 GB, so only one is ever actually
+   resident — Ollama evicts the old model when the next one loads. Switching
+   between Robot 1X and Robot 1X Deep still costs a full reload, so queue
+   same-model jobs together.
 5. **Escalate deliberately.** Robot 1X first; Robot 1X Deep only when the fast model got a hard reasoning/debugging problem wrong.
 6. **Never delegate** product decisions, licensing calls, cross-repo design changes, or anything ambiguous.
 
