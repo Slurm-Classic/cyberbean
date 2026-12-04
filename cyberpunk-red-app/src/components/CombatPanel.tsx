@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import type {
   CatalogItem,
   Character,
@@ -24,6 +24,8 @@ import {
   weaponRangeDV,
   weaponRof,
 } from "../lib/rules";
+import { effectiveItem, installedIds } from "../lib/upgrades";
+import { InstalledItems } from "./InstalledItems";
 import { SourceBadge } from "./SourceBadge";
 
 interface Props {
@@ -53,6 +55,8 @@ interface Props {
   ) => void;
   onCancelDamage: () => void;
   onRepairArmor: (id?: string) => void;
+  onInstall: (hostId: string, upgradeId: string) => void;
+  onUninstall: (hostId: string, upgradeId: string) => void;
 }
 
 export function CombatPanel({
@@ -73,6 +77,8 @@ export function CombatPanel({
   onApplyDamage,
   onCancelDamage,
   onRepairArmor,
+  onInstall,
+  onUninstall,
 }: Props) {
   const weapons = resolveEquipped(character.weapons, byId);
   const armor = resolveItems(character.armor, byId);
@@ -208,20 +214,25 @@ export function CombatPanel({
 
         <div className="combat-list">
           {weapons.map(({ entry, item }) => {
-            const attack = attackBonus(character, item, skills, derived);
-            const ammo = selectedAmmo(character, item, byId);
-            const compatibleAmmo = ownedAmmo.filter((candidate) =>
-              ammoFitsWeapon(item, candidate),
+            const effective = effectiveItem(
+              item,
+              installedIds(character, item.id),
+              byId,
             );
-            const damage = weaponDamageFormula(item, ammo);
-            const mag = weaponMagazine(item);
-            const loaded = weaponLoaded(character, item);
-            const rof = weaponRof(item);
-            const autoFire = Number(item.system?.fireModes?.autoFire ?? 0) || 0;
-            const suppressive = item.system?.fireModes?.suppressiveFire === true;
-            const isMelee = item.system?.isRanged !== true;
-            const normalDV = isMelee ? null : weaponRangeDV(item, range, tables);
-            const autoDV = isMelee ? null : weaponRangeDV(item, range, tables, true);
+            const attack = attackBonus(character, effective, skills, derived);
+            const ammo = selectedAmmo(character, effective, byId);
+            const compatibleAmmo = ownedAmmo.filter((candidate) =>
+              ammoFitsWeapon(effective, candidate),
+            );
+            const damage = weaponDamageFormula(effective, ammo);
+            const mag = weaponMagazine(effective);
+            const loaded = weaponLoaded(character, effective);
+            const rof = weaponRof(effective);
+            const autoFire = Number(effective.system?.fireModes?.autoFire ?? 0) || 0;
+            const suppressive = effective.system?.fireModes?.suppressiveFire === true;
+            const isMelee = effective.system?.isRanged !== true;
+            const normalDV = isMelee ? null : weaponRangeDV(effective, range, tables);
+            const autoDV = isMelee ? null : weaponRangeDV(effective, range, tables, true);
             const attackDV = isMelee ? undefined : normalDV?.dv ?? manualDV;
             const autofireDV = autoDV?.dv ?? normalDV?.dv ?? manualDV;
             const dvLabel = isMelee
@@ -266,9 +277,9 @@ export function CombatPanel({
                         max={mag}
                         value={loaded}
                         aria-label={`Rounds loaded in ${item.name}`}
-                        onChange={(e) => onSetLoaded(item, Number(e.target.value))}
+                        onChange={(e) => onSetLoaded(effective, Number(e.target.value))}
                       />
-                      <button type="button" className="ghost" onClick={() => onReload(item)}>
+                      <button type="button" className="ghost" onClick={() => onReload(effective)}>
                         Reload
                       </button>
                     </div>
@@ -289,13 +300,21 @@ export function CombatPanel({
                       ))}
                     </select>
                   </div>
+
+                  <InstalledItems
+                    character={character}
+                    host={item}
+                    byId={byId}
+                    onInstall={onInstall}
+                    onUninstall={onUninstall}
+                  />
                 </div>
 
                 <div className="row-buttons weapon-actions">
                   <button
                     type="button"
                     disabled={!attack.found}
-                    onClick={() => onFire(item, attack.total, 1, attackDV)}
+                    onClick={() => onFire(effective, attack.total, 1, attackDV)}
                   >
                     Attack
                   </button>
@@ -303,7 +322,7 @@ export function CombatPanel({
                     <button
                       type="button"
                       disabled={!attack.found}
-                      onClick={() => onFire(item, attack.total, rof, attackDV)}
+                      onClick={() => onFire(effective, attack.total, rof, attackDV)}
                     >
                       Fire ROF {rof}
                     </button>
@@ -312,7 +331,7 @@ export function CombatPanel({
                     <button
                       type="button"
                       disabled={!attack.found}
-                      onClick={() => onAutofire(item, attack.total, autofireDV)}
+                      onClick={() => onAutofire(effective, attack.total, autofireDV)}
                       title={`Autofire DV ${autofireDV}`}
                     >
                       Autofire
@@ -322,7 +341,7 @@ export function CombatPanel({
                     <button
                       type="button"
                       disabled={!attack.found}
-                      onClick={() => onSuppress(item, attack.total, autofireDV)}
+                      onClick={() => onSuppress(effective, attack.total, autofireDV)}
                     >
                       Suppress
                     </button>
@@ -358,36 +377,52 @@ export function CombatPanel({
 
         <ul className="equip-list">
           {armor.map((item) => {
-            const shield = shieldHitPoints(item, shieldDamage);
-            const isShield = item.system?.isShield === true;
-            const head = armorLocationSP(item, "head", ablation);
-            const body = armorLocationSP(item, "body", ablation);
+            const effective = effectiveItem(
+              item,
+              installedIds(character, item.id),
+              byId,
+            );
+            const shield = shieldHitPoints(effective, shieldDamage);
+            const isShield = effective.system?.isShield === true;
+            const head = armorLocationSP(effective, "head", ablation);
+            const body = armorLocationSP(effective, "body", ablation);
             const ablationCount = Math.max(
               Number(ablation[item.id] ?? 0) || 0,
               Number(shieldDamage[item.id] ?? 0) || 0,
             );
 
             return (
-              <li key={item.id}>
-                <span>
-                  {item.name}
-                  <SourceBadge item={item} />
-                </span>
-                <span className="muted small">
-                  {isShield
-                    ? `Shield HP ${shield.current}/${shield.max} · SP ${Math.max(head, body)}`
-                    : `SP ${head} head / ${body} body`}
-                  {ablationCount > 0 && !isShield ? ` · ablated ${ablationCount}` : ""}
-                </span>
-                <button
-                  type="button"
-                  className="ghost"
-                  aria-label={`Repair ${item.name}`}
-                  onClick={() => onRepairArmor(item.id)}
-                >
-                  repair
-                </button>
-              </li>
+              <Fragment key={item.id}>
+                <li>
+                  <span>
+                    {item.name}
+                    <SourceBadge item={item} />
+                  </span>
+                  <span className="muted small">
+                    {isShield
+                      ? `Shield HP ${shield.current}/${shield.max} · SP ${Math.max(head, body)}`
+                      : `SP ${head} head / ${body} body`}
+                    {ablationCount > 0 && !isShield ? ` · ablated ${ablationCount}` : ""}
+                  </span>
+                  <button
+                    type="button"
+                    className="ghost"
+                    aria-label={`Repair ${item.name}`}
+                    onClick={() => onRepairArmor(item.id)}
+                  >
+                    repair
+                  </button>
+                </li>
+                <li className="installed-row">
+                  <InstalledItems
+                    character={character}
+                    host={item}
+                    byId={byId}
+                    onInstall={onInstall}
+                    onUninstall={onUninstall}
+                  />
+                </li>
+              </Fragment>
             );
           })}
         </ul>

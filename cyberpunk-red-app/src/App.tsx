@@ -24,6 +24,7 @@ import {
   weaponLoaded,
   weaponMagazine,
 } from "./lib/rules";
+import { effectiveItem, installUpgrade, uninstallUpgrade } from "./lib/upgrades";
 import {
   deleteCharacter,
   downloadCharacter,
@@ -116,7 +117,16 @@ export default function App() {
   );
 
   const armorItems = useMemo(
-    () => (catalog && character ? resolveItems(character.armor, catalog.byId) : []),
+    () =>
+      catalog && character
+        ? resolveItems(character.armor, catalog.byId).map((item) =>
+            effectiveItem(
+              item,
+              character.installedItems?.[item.id] ?? [],
+              catalog.byId,
+            ),
+          )
+        : [],
     [catalog, character],
   );
 
@@ -573,7 +583,21 @@ export default function App() {
           {tab === "gear" && (
             <div className="gear-grid">
               <GearBrowser catalog={catalog} character={character} onAdd={add} />
-              <EquippedLists character={character} byId={catalog.byId} onRemove={remove} />
+              <EquippedLists
+                character={character}
+                byId={catalog.byId}
+                onRemove={remove}
+                onInstall={(hostId, upgradeId) =>
+                  setCharacter((current) =>
+                    current ? installUpgrade(current, hostId, upgradeId, catalog.byId) : current,
+                  )
+                }
+                onUninstall={(hostId, upgradeId) =>
+                  setCharacter((current) =>
+                    current ? uninstallUpgrade(current, hostId, upgradeId) : current,
+                  )
+                }
+              />
             </div>
           )}
 
@@ -607,6 +631,16 @@ export default function App() {
               onCancelDamage={() => setPendingDamage(null)}
               onRepairArmor={(id) =>
                 setCharacter((current) => (current ? repairArmor(current, id) : current))
+              }
+              onInstall={(hostId, upgradeId) =>
+                setCharacter((current) =>
+                  current ? installUpgrade(current, hostId, upgradeId, catalog.byId) : current,
+                )
+              }
+              onUninstall={(hostId, upgradeId) =>
+                setCharacter((current) =>
+                  current ? uninstallUpgrade(current, hostId, upgradeId) : current,
+                )
               }
             />
           )}

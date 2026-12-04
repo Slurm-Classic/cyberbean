@@ -58,6 +58,7 @@ export function newCharacter(catalog?: Catalog): Character {
     shieldDamage: {},
     weaponAmmo: {},
     weaponLoaded: {},
+    installedItems: {},
     eurobucks: 500,
     notes: "",
     createdAt: now,
@@ -136,6 +137,18 @@ export function inventoryQty(character: Character, id: string): number {
     .reduce((sum, entry) => sum + entry.qty, 0);
 }
 
+function cleanInstalledReferences(character: Character, id: string): Character {
+  const installed = character.installedItems;
+  if (!installed) return character;
+  const next: Record<string, string[]> = {};
+  for (const [hostId, children] of Object.entries(installed)) {
+    if (hostId === id) continue;
+    const filtered = children.filter((childId) => childId !== id);
+    if (filtered.length > 0) next[hostId] = filtered;
+  }
+  return { ...character, installedItems: next };
+}
+
 export function removeInventory(character: Character, id: string, qty = 1): Character {
   const inventory = character.inventory ?? [];
   const index = inventory.findIndex((entry) => entry.catalogId === id);
@@ -161,7 +174,9 @@ export function removeInventory(character: Character, id: string, qty = 1): Char
     weaponAmmo = copy;
   }
 
-  return { ...character, inventory: next, weaponAmmo };
+  let nextCharacter: Character = { ...character, inventory: next, weaponAmmo };
+  if (remaining === 0) nextCharacter = cleanInstalledReferences(nextCharacter, id);
+  return nextCharacter;
 }
 
 export function removeItem(
@@ -180,6 +195,10 @@ export function removeItem(
       if (!weapons.some((w) => w.catalogId === id)) {
         delete weaponAmmo[id];
         delete weaponLoaded[id];
+        return cleanInstalledReferences(
+          { ...character, weapons, weaponAmmo, weaponLoaded },
+          id,
+        );
       }
       return { ...character, weapons, weaponAmmo, weaponLoaded };
     }
@@ -189,18 +208,24 @@ export function removeItem(
       const shieldDamage = { ...(character.shieldDamage ?? {}) };
       delete armorAblation[id];
       delete shieldDamage[id];
-      return { ...character, armor, armorAblation, shieldDamage };
+      return cleanInstalledReferences(
+        { ...character, armor, armorAblation, shieldDamage },
+        id,
+      );
     }
     case "cyberware": {
       // Humanity loss is permanent: removing chrome freezes the loss, it does
       // not refund it.
       const base =
         character.humanityLoss ?? (byId ? cyberwareLoss(character.cyberware, byId) : 0);
-      return {
-        ...character,
-        humanityLoss: base,
-        cyberware: character.cyberware.filter((x) => x !== id),
-      };
+      return cleanInstalledReferences(
+        {
+          ...character,
+          humanityLoss: base,
+          cyberware: character.cyberware.filter((x) => x !== id),
+        },
+        id,
+      );
     }
     case "criticalInjury":
       return {

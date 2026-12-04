@@ -28,6 +28,10 @@ This is a two-part project:
 - Combat: damage resolves through armor with ablation and shields; range DVs
   are looked up from each weapon's DV table (autofire prefers its own table);
   ROF 2/3, autofire, suppressive fire, magazines, reloads, and ammo overrides.
+- **Upgrades**: install owned `itemUpgrade` children into weapons, armor,
+  cyberware, gear, and vehicles; slots and compatibility are enforced, and
+  magazine/attack/SP/SDP/seat/speed/shield modifiers apply to effective items.
+  Situational modifiers are skipped until a toggle exists.
 - Typed, counted inventory for gear, clothing, ammo, vehicles, drugs, decks,
   programs, and upgrades; legacy `gear[]` saves migrate automatically.
 - **2077-inspired visual theme**: Rajdhani/Orbitron UI faces, game-extracted
@@ -39,12 +43,12 @@ This is a two-part project:
 
 **Known gaps / where it stopped**
 
-- Weapon/cyberware upgrade installation is not modeled; only ammo and
-  magazine state are tracked.
 - Inventory is typed and counted, but equip/install toggles and
   vehicle/deck/netrunning mechanics are not implemented.
 - Ammo boxes are counted but firing/reloading does not consume them yet;
   magazine reloads are free.
+- Weapon/cyberware upgrade modifiers are applied for the common numeric keys;
+  exotic/situational modifiers still need a toggle.
 - Six of ten roles have no structured ability data.
 
 See the README inside each folder for details.

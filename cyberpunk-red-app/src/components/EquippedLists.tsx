@@ -1,6 +1,8 @@
+import { Fragment } from "react";
 import type { CatalogItem, Character } from "../types";
 import { ITEM_TYPE_LABELS } from "../types";
 import { resolveEquipped, resolveInventory, resolveItems } from "../lib/rules";
+import { InstalledItems } from "./InstalledItems";
 import { SourceBadge } from "./SourceBadge";
 
 interface Props {
@@ -10,11 +12,19 @@ interface Props {
     kind: "weapon" | "armor" | "cyberware" | "inventory" | "criticalInjury",
     id: string,
   ) => void;
+  onInstall: (hostId: string, upgradeId: string) => void;
+  onUninstall: (hostId: string, upgradeId: string) => void;
 }
 
 const TYPE_ORDER = Object.keys(ITEM_TYPE_LABELS);
 
-export function EquippedLists({ character, byId, onRemove }: Props) {
+export function EquippedLists({
+  character,
+  byId,
+  onRemove,
+  onInstall,
+  onUninstall,
+}: Props) {
   const weapons = resolveEquipped(character.weapons, byId);
   const armor = resolveItems(character.armor, byId);
   const cyberware = resolveItems(character.cyberware, byId);
@@ -27,6 +37,16 @@ export function EquippedLists({ character, byId, onRemove }: Props) {
     groups.set(row.item.type, list);
   }
 
+  const installedFor = (item: CatalogItem) => (
+    <InstalledItems
+      character={character}
+      host={item}
+      byId={byId}
+      onInstall={onInstall}
+      onUninstall={onUninstall}
+    />
+  );
+
   return (
     <section className="panel">
       <h2>Equipped</h2>
@@ -37,21 +57,24 @@ export function EquippedLists({ character, byId, onRemove }: Props) {
       ) : (
         <ul className="equip-list">
           {weapons.map(({ entry, item }) => (
-            <li key={item.id}>
-              <span>
-                {item.name}
-                {entry.qty > 1 ? ` ×${entry.qty}` : ""}
-              </span>
-              <SourceBadge item={item} />
-              <button
-                type="button"
-                className="ghost"
-                aria-label={`Remove ${item.name}`}
-                onClick={() => onRemove("weapon", item.id)}
-              >
-                remove
-              </button>
-            </li>
+            <Fragment key={item.id}>
+              <li>
+                <span>
+                  {item.name}
+                  {entry.qty > 1 ? ` ×${entry.qty}` : ""}
+                </span>
+                <SourceBadge item={item} />
+                <button
+                  type="button"
+                  className="ghost"
+                  aria-label={`Remove ${item.name}`}
+                  onClick={() => onRemove("weapon", item.id)}
+                >
+                  remove
+                </button>
+              </li>
+              <li className="installed-row">{installedFor(item)}</li>
+            </Fragment>
           ))}
         </ul>
       )}
@@ -62,18 +85,21 @@ export function EquippedLists({ character, byId, onRemove }: Props) {
       ) : (
         <ul className="equip-list">
           {armor.map((item) => (
-            <li key={item.id}>
-              <span>{item.name}</span>
-              <SourceBadge item={item} />
-              <button
-                type="button"
-                className="ghost"
-                aria-label={`Remove ${item.name}`}
-                onClick={() => onRemove("armor", item.id)}
-              >
-                remove
-              </button>
-            </li>
+            <Fragment key={item.id}>
+              <li>
+                <span>{item.name}</span>
+                <SourceBadge item={item} />
+                <button
+                  type="button"
+                  className="ghost"
+                  aria-label={`Remove ${item.name}`}
+                  onClick={() => onRemove("armor", item.id)}
+                >
+                  remove
+                </button>
+              </li>
+              <li className="installed-row">{installedFor(item)}</li>
+            </Fragment>
           ))}
         </ul>
       )}
@@ -84,19 +110,22 @@ export function EquippedLists({ character, byId, onRemove }: Props) {
       ) : (
         <ul className="equip-list">
           {cyberware.map((item) => (
-            <li key={item.id}>
-              <span>{item.name}</span>
-              <SourceBadge item={item} />
-              <span className="muted small">HL {item.system?.humanityLoss?.static ?? 0}</span>
-              <button
-                type="button"
-                className="ghost"
-                aria-label={`Remove ${item.name}`}
-                onClick={() => onRemove("cyberware", item.id)}
-              >
-                remove
-              </button>
-            </li>
+            <Fragment key={item.id}>
+              <li>
+                <span>{item.name}</span>
+                <SourceBadge item={item} />
+                <span className="muted small">HL {item.system?.humanityLoss?.static ?? 0}</span>
+                <button
+                  type="button"
+                  className="ghost"
+                  aria-label={`Remove ${item.name}`}
+                  onClick={() => onRemove("cyberware", item.id)}
+                >
+                  remove
+                </button>
+              </li>
+              <li className="installed-row">{installedFor(item)}</li>
+            </Fragment>
           ))}
         </ul>
       )}
@@ -112,21 +141,24 @@ export function EquippedLists({ character, byId, onRemove }: Props) {
             <h3>{ITEM_TYPE_LABELS[type] ?? type}</h3>
             <ul className="equip-list">
               {rows.map(({ entry, item }) => (
-                <li key={item.id}>
-                  <span>
-                    {item.name}
-                    {entry.qty > 1 ? ` ×${entry.qty}` : ""}
-                  </span>
-                  <SourceBadge item={item} />
-                  <button
-                    type="button"
-                    className="ghost"
-                    aria-label={`Remove ${item.name}`}
-                    onClick={() => onRemove("inventory", item.id)}
-                  >
-                    remove
-                  </button>
-                </li>
+                <Fragment key={item.id}>
+                  <li>
+                    <span>
+                      {item.name}
+                      {entry.qty > 1 ? ` ×${entry.qty}` : ""}
+                    </span>
+                    <SourceBadge item={item} />
+                    <button
+                      type="button"
+                      className="ghost"
+                      aria-label={`Remove ${item.name}`}
+                      onClick={() => onRemove("inventory", item.id)}
+                    >
+                      remove
+                    </button>
+                  </li>
+                  <li className="installed-row">{installedFor(item)}</li>
+                </Fragment>
               ))}
             </ul>
           </div>

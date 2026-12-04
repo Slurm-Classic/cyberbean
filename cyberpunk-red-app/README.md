@@ -43,6 +43,9 @@ server, no tracking — your sheet lives in your browser's `localStorage`.
 - **Weapon modes**: ROF 2/3 attacks, autofire (DV + margin, capped by the
   weapon), suppressive fire, magazines/reloads, and ammo selection with damage
   overrides and armor-piercing SP.
+- **Upgrade installation**: owned item upgrades install into host slots and
+  modify magazines, attack, SP, SDP, seats, speed, shield HP, and slot counts.
+  Install/uninstall from the Combat or Equipped panels.
 - **Range DVs**: enter a range once; each weapon reads its own DV table and
   autofire uses the `(Autofire)` table when present. Attacks log HIT/MISS.
 - Ammo is filtered to varieties the weapon accepts; removing the last box clears
@@ -172,6 +175,7 @@ src/
 | Autofire | 10 rounds; 2d6 × margin over DV, capped by the weapon's autofire |
 | Suppressive fire | 10 rounds; targets roll WILL + Concentration vs the check |
 | Range DV | lookup in the weapon's `dvTable` for the entered range band |
+| Upgrades | owned item upgrades consume host slots; numeric/override modifiers apply to effective items |
 
 ## Licensing
 

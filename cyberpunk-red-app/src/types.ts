@@ -141,6 +141,8 @@ export interface Character {
   weaponAmmo?: Record<string, string>;
   /** Per-weapon catalog ID -> rounds currently loaded. */
   weaponLoaded?: Record<string, number>;
+  /** Host catalog ID -> installed child catalog IDs (upgrades/ammo). */
+  installedItems?: Record<string, string[]>;
 
   eurobucks: number;
   notes: string;

@@ -59,6 +59,7 @@ export function normalizeCharacter(input: Partial<Character>): Character {
     shieldDamage: normalizeNumberMap(input.shieldDamage),
     weaponAmmo: normalizeStringMap(input.weaponAmmo),
     weaponLoaded: normalizeNumberMap(input.weaponLoaded),
+    installedItems: normalizeStringArrayMap(input.installedItems),
     eurobucks: Number.isFinite(input.eurobucks) ? Math.max(0, Number(input.eurobucks)) : 0,
     notes: input.notes ?? "",
     createdAt: input.createdAt || now,
@@ -81,6 +82,17 @@ function normalizeStringMap(value: unknown): Record<string, string> {
   if (!value || typeof value !== "object" || Array.isArray(value)) return out;
   for (const [key, raw] of Object.entries(value as Record<string, unknown>)) {
     if (key && typeof raw === "string" && raw) out[key] = raw;
+  }
+  return out;
+}
+
+function normalizeStringArrayMap(value: unknown): Record<string, string[]> {
+  const out: Record<string, string[]> = {};
+  if (!value || typeof value !== "object" || Array.isArray(value)) return out;
+  for (const [key, raw] of Object.entries(value as Record<string, unknown>)) {
+    if (!key || !Array.isArray(raw)) continue;
+    const list = [...new Set(raw.filter((id): id is string => typeof id === "string" && Boolean(id)))];
+    if (list.length > 0) out[key] = list;
   }
   return out;
 }

@@ -24,10 +24,11 @@ We planned four work items and completed them in order:
 | 7 | Expansion source taxonomy + labels (Phase 1A) | **Done, browser-tested 3 Dec** |
 | 8 | Expansion content pack (Phase 1B–1E) | **Merged and browser-tested 3 Dec** — 192 curated records; IR4/EVI partial, IR5 medium-confidence |
 | 9 | Role icons + HUD backdrop | **Done, browser-tested 3 Dec** |
+| 10 | Weapon/cyberware upgrades | **Done, browser-tested 3 Dec** — magazine/attack/SP/SDP/seat/speed modifiers |
 
 Current verification:
 
-- `npm test` → **36/36 passing**
+- `npm test` → **40/40 passing**
 - `npm run build` → **passes** (TypeScript + Vite)
 - `verify-data.ps1` → **PASS** (1,801 items, 117 tables, 198 install refs)
 - `verify-no-prose.ps1` → **PASS**
@@ -163,21 +164,23 @@ New catalog types (`cyberpet`, `spell`, `martialArt`, `explosive`, `acpa`,
 `acpaFrame`, `acpaShell`) are currently **catalog-only**; mechanics/installation
 come in later phases. IR4/IR5 entries carry confidence metadata.
 
+Task 6 upgrade smoke test: installed `Extended Magazine (Medium Pistol)` into
+a Medium Pistol; magazine changed 12→18, slot meter 0/3→1/3; uninstall returned
+it to 12 and 0/3.
+
 ## Recommended next work
 
-1. **Weapon/cyberware upgrades** — install `itemUpgrade`/`ammo` children into
-   `installedItems.list` slots; apply their `modifiers` (magazine, SP, damage,
-   ROF, SDP, seats, shield HP, speed).
-2. **Inventory equip/install toggles** — mark armor/cyberware as worn, ammo as
-   loaded, vehicles as active; consume counted ammo on reloads.
-3. **Role data for all 10 roles** — 6 roles still rely on `roleNotes.ts`; model
+1. **Inventory equip/install toggles + counted ammo** — mark armor/cyberware
+   as worn, ammo as loaded, vehicles as active; consume ammo on reloads.
+2. **Role data for all 10 roles** — 6 roles still rely on `roleNotes.ts`; model
    Solo 2-point allocation, Fixer/Medtech linked skill levels, and role
    `bonuses`/`universalBonuses`.
-4. **Robustness** — error boundary, beforeunload autosave flush, storage quota
+3. **Robustness** — error boundary, beforeunload autosave flush, storage quota
    errors, "export all characters", better import validation.
-5. **Deploy** — `npm run build` then publish `dist/` to GitHub Pages/Netlify/
+4. **Deploy** — `npm run build` then publish `dist/` to GitHub Pages/Netlify/
    Cloudflare Pages. The repo is currently **private**; make it public first if
-   using GitHub Pages. Keep the RTG disclaimer visible.
+   using GitHub Pages. Keep the RTG disclaimer visible and swap the private
+   CP2077 art first.
 
 ---
 
