@@ -15,6 +15,16 @@ interface Props {
   onRankRoll: (label: string, rank: number, mode: "rank" | "threshold") => void;
 }
 
+/** Raw Role ability rows as emitted by the data pipeline. */
+interface RoleAbilityRow {
+  name?: string;
+  stat?: string;
+  skill?: string;
+  hasRoll?: boolean;
+  multiplier?: number;
+  bonusRatio?: string;
+}
+
 export function RolePanel({
   role,
   rank,
@@ -32,7 +42,7 @@ export function RolePanel({
     );
   }
 
-  const abilities = (role.system?.abilities ?? []) as Array<Record<string, any>>;
+  const abilities = (role.system?.abilities ?? []) as RoleAbilityRow[];
   const statKey = (role.system?.stat ?? "cool") as StatKey;
   const statLabel = STAT_LABELS[statKey] ?? String(role.system?.stat ?? "—");
   const page = role.system?.sources?.[0]?.page;

@@ -13,7 +13,7 @@ export interface RoleTheme {
   glow2: string;
 }
 
-export const ROLE_THEMES: Record<string, RoleTheme> = {
+const ROLE_THEMES: Record<string, RoleTheme> = {
   // accent 15.5:1 on panel, accent2 12.2:1 on panel
   Solo: {
     accent: "#fcee0a",
@@ -87,7 +87,7 @@ export const ROLE_THEMES: Record<string, RoleTheme> = {
 };
 
 /** Solo is the original app palette and must stay exactly as specified below. */
-export const DEFAULT_ROLE_THEME: RoleTheme = ROLE_THEMES.Solo;
+const DEFAULT_ROLE_THEME: RoleTheme = ROLE_THEMES.Solo;
 
 export function themeForRole(name?: string | null): RoleTheme {
   return (name && ROLE_THEMES[name]) || DEFAULT_ROLE_THEME;

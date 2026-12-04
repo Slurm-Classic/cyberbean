@@ -143,6 +143,15 @@ export default function App() {
     setSaved(listCharacters());
   };
 
+  /** Switch the sheet to a different character and clear per-character UI state. */
+  const startCharacter = (next: Character) => {
+    flushPending();
+    setLog([]);
+    setPendingDamage(null);
+    setCharacter(next);
+    setTab("sheet");
+  };
+
   const cyberware = useMemo(
     () => (catalog && character ? resolveItems(character.cyberware, catalog.byId) : []),
     [catalog, character],
@@ -493,20 +502,12 @@ export default function App() {
   };
 
   const onNew = () => {
-    flushPending();
-    setLog([]);
-    setPendingDamage(null);
-    setCharacter(newCharacter(catalog));
-    setTab("sheet");
+    startCharacter(newCharacter(catalog));
   };
 
   const onLoad = (next: Character) => {
-    flushPending();
-    setLog([]);
-    setPendingDamage(null);
-    setCharacter(next);
+    startCharacter(next);
     setLastId(next.id);
-    setTab("sheet");
   };
 
   const onDelete = (id: string) => {
@@ -529,13 +530,9 @@ export default function App() {
   const onImport = async (file: File) => {
     try {
       const imported = await readCharacterFile(file);
-      flushPending();
-      setLog([]);
-      setPendingDamage(null);
       // Do not silently overwrite an existing character with the same id.
       const duplicate = saved.some((entry) => entry.id === imported.id);
-      setCharacter(duplicate ? { ...imported, id: uid() } : imported);
-      setTab("sheet");
+      startCharacter(duplicate ? { ...imported, id: uid() } : imported);
     } catch {
       window.alert("That file does not look like a Night City Sheets character.");
     }

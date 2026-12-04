@@ -1,4 +1,4 @@
-import type { CatalogItem, Character, InventoryEntry, StatKey } from "../types";
+import type { CatalogItem, Character, StatKey } from "../types";
 import { STAT_KEYS } from "../types";
 import {
   ammoAmount,
@@ -14,7 +14,7 @@ import {
 } from "./rules";
 import type { Catalog } from "../data/catalog";
 
-export function defaultStats(value = 6): Record<StatKey, number> {
+function defaultStats(value = 6): Record<StatKey, number> {
   return STAT_KEYS.reduce((acc, key) => {
     acc[key] = value;
     return acc;
@@ -75,10 +75,6 @@ export function newCharacter(catalog?: Catalog): Character {
   }
 
   return character;
-}
-
-export function withTimestamp(character: Character): Character {
-  return { ...character, updatedAt: new Date().toISOString() };
 }
 
 export function addItem(
@@ -163,7 +159,7 @@ function cleanInstalledReferences(character: Character, id: string): Character {
   return { ...character, installedItems: next };
 }
 
-export function removeInventory(
+function removeInventory(
   character: Character,
   id: string,
   qty = 1,

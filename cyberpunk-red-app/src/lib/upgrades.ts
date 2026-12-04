@@ -1,6 +1,12 @@
 import type { CatalogItem, Character } from "../types";
 
-type SystemMap = Record<string, any>;
+type SystemMap = Record<string, unknown>;
+
+interface ModifierValue {
+  type?: string;
+  value?: unknown;
+  isSituational?: boolean;
+}
 
 export function hostSlots(host: CatalogItem): number {
   return Math.max(0, Number(host.system?.installedItems?.slots ?? 0) || 0);
@@ -112,7 +118,7 @@ function cloneSystem(system: SystemMap | undefined): SystemMap {
     "installedItems",
   ]) {
     if (source[key] && typeof source[key] === "object") {
-      copy[key] = { ...source[key] };
+      copy[key] = { ...(source[key] as SystemMap) };
     }
   }
   return copy;
@@ -132,7 +138,7 @@ function applyNumeric(
   let node: SystemMap = target;
   for (const key of path.slice(0, -1)) {
     if (!node[key] || typeof node[key] !== "object") node[key] = {};
-    node = node[key];
+    node = node[key] as SystemMap;
   }
   const key = path[path.length - 1];
   if (mode === "override") {
@@ -160,7 +166,7 @@ export function effectiveItem(
     const modifiers = child?.system?.modifiers;
     if (!modifiers || typeof modifiers !== "object") continue;
 
-    for (const [key, raw] of Object.entries(modifiers as Record<string, any>)) {
+    for (const [key, raw] of Object.entries(modifiers as Record<string, ModifierValue>)) {
       if (!raw || typeof raw !== "object") continue;
       if (raw.isSituational === true) continue;
       if (raw.value === null || raw.value === undefined) continue;
@@ -213,15 +219,15 @@ export function effectiveItem(
     }
   }
 
-  const slots = system.installedItems?.slots;
+  const installedItems = (system.installedItems ?? {}) as SystemMap;
   system.installedItems = {
-    ...(system.installedItems ?? {}),
+    ...installedItems,
     list: installed,
     usedSlots: installed.reduce((sum, id) => {
       const child = byId.get(id);
       return sum + (child ? upgradeSize(child) : 0);
     }, 0),
-    slots: Number(slots ?? 0) || 0,
+    slots: Number(installedItems.slots ?? 0) || 0,
   };
 
   return { ...host, system };

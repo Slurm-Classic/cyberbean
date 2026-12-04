@@ -10,7 +10,7 @@ function hueFor(code: string): number {
   return hue;
 }
 
-export function CodeChip({ code, title }: { code: string; title?: string }) {
+function CodeChip({ code, title }: { code: string; title?: string }) {
   const style = { "--hue": hueFor(code) } as CSSProperties;
   return (
     <span className="src" style={style} title={title ?? code}>

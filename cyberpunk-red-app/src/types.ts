@@ -23,11 +23,6 @@ export const SKILL_CATEGORIES: Array<{ key: string; label: string }> = [
   { key: "techniqueSkills", label: "Technique" },
 ];
 
-export interface SourceRef {
-  book: string;
-  page: number;
-}
-
 export interface CatalogItem {
   id: string;
   name: string;

@@ -69,11 +69,11 @@ export function formatMod(n: number): string {
   return n > 0 ? `+${n}` : `${n}`;
 }
 
-export function statValue(c: Character, key: StatKey): number {
+function statValue(c: Character, key: StatKey): number {
   return c.stats[key] ?? 0;
 }
 
-export function skillLevel(c: Character, skillId: string): number {
+function skillLevel(c: Character, skillId: string): number {
   return c.skills[skillId] ?? 0;
 }
 
@@ -98,7 +98,7 @@ export function effectiveStatValue(
   return key === "emp" ? derived.empCurrent : statValue(c, key);
 }
 
-export function findSkillByName(
+function findSkillByName(
   skills: CatalogItem[],
   name: string | undefined,
 ): CatalogItem | undefined {
@@ -263,22 +263,27 @@ export function resolveItems(
   return ids.map((id) => byId.get(id)).filter((x): x is CatalogItem => Boolean(x));
 }
 
+function resolveEntries<T extends { catalogId: string }>(
+  entries: T[],
+  byId: Map<string, CatalogItem>,
+): Array<{ entry: T; item: CatalogItem }> {
+  return entries
+    .map((entry) => ({ entry, item: byId.get(entry.catalogId) }))
+    .filter((x): x is { entry: T; item: CatalogItem } => Boolean(x.item));
+}
+
 export function resolveEquipped(
   equipped: EquippedItem[],
   byId: Map<string, CatalogItem>,
 ): Array<{ entry: EquippedItem; item: CatalogItem }> {
-  return equipped
-    .map((entry) => ({ entry, item: byId.get(entry.catalogId) }))
-    .filter((x): x is { entry: EquippedItem; item: CatalogItem } => Boolean(x.item));
+  return resolveEntries(equipped, byId);
 }
 
 export function resolveInventory(
   inventory: InventoryEntry[],
   byId: Map<string, CatalogItem>,
 ): Array<{ entry: InventoryEntry; item: CatalogItem }> {
-  return inventory
-    .map((entry) => ({ entry, item: byId.get(entry.catalogId) }))
-    .filter((x): x is { entry: InventoryEntry; item: CatalogItem } => Boolean(x.item));
+  return resolveEntries(inventory, byId);
 }
 
 export interface ArmorSummary {
