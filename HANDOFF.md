@@ -79,8 +79,9 @@ are separate and not mixed into the 2045 default.
 - **2077 visual theme**: extracted tab icons and shape glyphs from the local
   game install, Rajdhani/Orbitron fonts, clipped panels, caution stripes,
   scanlines, HUD-style headings.
-- **Role icons + backdrop**: 10 original Role glyphs and an original neon
-  skyline SVG backdrop. No game art is bundled.
+- **Role emblems**: 10 original inline SVG emblems that depict each Role
+  (reticle, guitar, visor, gear, cross, camera, shield, briefcase, exchange,
+  wheel). No game art is bundled.
   See `cyberpunk-red-app/ASSETS.md`.
 - Typed, counted inventory for gear/clothing/ammo/upgrades/vehicles/drugs/
   cyberdecks/programs; legacy `gear: string[]` is migrated on load.

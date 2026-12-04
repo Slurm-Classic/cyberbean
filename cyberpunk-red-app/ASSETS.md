@@ -13,11 +13,13 @@ bundled.
 | `src/assets/ui/tab-gear.svg` | Gear tab icon (hex/tool) |
 | `src/assets/ui/tab-combat.svg` | Combat tab icon (crosshair) |
 | `src/assets/ui/tab-dice.svg` | Dice tab icon (d10) |
-| `src/assets/ui/roles/*.svg` | 10 original Role glyphs |
 | `src/assets/ui/night-city-backdrop.svg` | Original neon skyline/grid backdrop |
+| `src/components/RoleEmblem.tsx` | 10 original inline Role emblems: Solo reticle, Rockerboy guitar, Netrunner visor/jack, Tech gear + bolt, Medtech cross, Media camera, Lawman shield + star, Exec briefcase, Fixer exchange arrows, Nomad steering wheel |
 
-The tab and role icons are used as CSS masks, so they tint with the active
-Role accent.
+The tab icons are used as CSS masks, so they tint with the active accent. The
+Role emblems are inline SVG components that draw with `currentColor`, so they
+inherit the active Role accent and stay crisp at any size. Inline `mask-image`
+styles are avoided because React 19 does not apply them reliably.
 
 ## Fonts
 

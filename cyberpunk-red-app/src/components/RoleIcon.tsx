@@ -1,4 +1,4 @@
-import { roleIconFor } from "../data/roleIcons";
+import { RoleEmblem } from "./RoleEmblem";
 
 interface Props {
   role: string | null | undefined;
@@ -7,17 +7,5 @@ interface Props {
 }
 
 export function RoleIcon({ role, size = 28, className = "" }: Props) {
-  const icon = roleIconFor(role);
-  return (
-    <span
-      className={`role-icon ${className}`}
-      aria-hidden="true"
-      style={{
-        width: size,
-        height: size,
-        maskImage: `url(${icon})`,
-        WebkitMaskImage: `url(${icon})`,
-      }}
-    />
-  );
+  return <RoleEmblem role={role} size={size} className={className} />;
 }

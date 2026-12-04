@@ -1147,13 +1147,8 @@ button.add:hover {
 .role-icon {
   display: inline-block;
   flex: 0 0 auto;
-  background: var(--accent);
-  mask-repeat: no-repeat;
-  mask-position: center;
-  mask-size: contain;
-  -webkit-mask-repeat: no-repeat;
-  -webkit-mask-position: center;
-  -webkit-mask-size: contain;
+  color: var(--accent);
+  overflow: visible;
   filter: drop-shadow(0 0 7px color-mix(in srgb, var(--accent) 45%, transparent));
   vertical-align: middle;
 }
