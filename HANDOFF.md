@@ -22,6 +22,8 @@ they are not optional.
   Cloudflare/roberto auth — see [`DEPLOY.md`](DEPLOY.md).
 - Work is done with **subagents**. Start with `sheet-tests`, then the specialist
   that matches the job. Do not burn main-context tokens reading whole files.
+- **Next up: CSS consolidation.** A full, resumable plan is in
+  [Next up — CSS consolidation](#next-up--css-consolidation-resume-here).
 
 ---
 
@@ -130,6 +132,7 @@ context clean.
 | Catalog | 1,801 items · 1,685 tagged · 116 untagged · 58 sources | 4 Dec |
 | Live site | 200 OK, catalog loads, empty console | 4 Dec |
 | Deploy | GitHub Pages workflow, green | 4 Dec |
+| Context tooling | `digest` agent on qwen-worker:9b; `compaction.background=false` | 4 Dec |
 
 The 4 Dec rows were produced by the `sheet-tests` and `data-gates` subagents.
 Re-run those two after any change rather than verifying by hand.
@@ -235,11 +238,132 @@ workflow redeploys `main`. There is no server to roll back.
 
 ---
 
+## Next up — CSS consolidation (resume here)
+
+**Status:** not started (planned 4 Dec 2026). Nothing is broken; this is
+deliberate debt cleanup, so it can wait without risk.
+
+**Goal:** one declaration per property per selector, with **no visual change** at
+any breakpoint.
+
+**File:** `cyberpunk-red-app/src/styles.css` — currently **1,781 lines**.
+
+### Why it is messy
+
+The file stacks three layers, each overriding the one before:
+
+| Layer | Starts around | What it does |
+|---|---:|---|
+| Base components | line 1 | original component styles |
+| `/* neon HUD visual language */` | ~1515 | restyles panels, values, tabs |
+| `/* readability */` | ~1657 | bumps font sizes and contrast |
+
+A value edited in an earlier layer is silently overridden later, which is how
+the same selector ends up with three font sizes.
+
+### Measured duplicates
+
+Line numbers from commit `3a066cf`; they shift as you edit.
+
+| Selector | Lines | What wins |
+|---|---|---|
+| `.stat-value` | 596, 1527, 1679 | 20px/700 → 18px/500 → **20px** |
+| `.derived-value` | 663, 1532, 1560, 1675 | 20px/700 → 20px/500 → color rule → **22px** |
+| `.tabs button` | 355, 1712 | **13px** |
+| `.footer` | 1394, 1648, 1720 | border-color, then **12px** |
+| `.stat-label` | 589, 1663 | **11px** |
+| `.role-icon` | fixed in `8e39ce9` | inline SVG, do not reintroduce masks |
+
+Second tier (declared twice): `.combat-row`, `.src`, `.catalog-row:hover`,
+`.equip-list li`, `.rank-bands li`, `.weapon-actions`, `.log-total`,
+`.wound-state`.
+
+### Order of work
+
+**Step 0 — baseline before touching anything.**
+
+```powershell
+Get-CimInstance Win32_Process |
+  Where-Object { $_.CommandLine -match 'vite' } |
+  ForEach-Object { Stop-Process -Id $_.ProcessId -Force }
+cd cyberpunk-red-app
+npm run dev -- --port 5174
+```
+
+Capture screenshots at **1440, 1024, and 390 px** wide for all five tabs, with
+roles **Solo**, **Netrunner**, and **Rockerboy** selected. Save them outside the
+repo, e.g. `C:\Users\Christopher\AppData\Local\Temp\opencode\css-baseline\`.
+These are the gate: the test suite does not cover CSS.
+
+**Step 1 — map the file cheaply (do not read all 1,781 lines into main context).**
+
+```text
+Use digest on C:\Users\Christopher\Desktop\cyberbean\cyberpunk-red-app\src\styles.css.
+Target 250 words: list the layer boundaries, the selectors that repeat, and any
+rule that depends on source order. RESULT: digest <n> words.
+```
+
+**Step 2 — get the merge plan.**
+
+```text
+Use css-doctor on C:\Users\Christopher\Desktop\cyberbean\cyberpunk-red-app\src\styles.css.
+Return SAFE TO DELETE / KEEP per duplicate selector, max 15 bullets.
+RESULT: <n> selectors reviewed.
+```
+
+**Step 3 — apply in slices, one commit each:**
+
+1. Delete declarations that are fully shadowed and lose nothing (same winning
+   value, no side properties).
+2. Fold the readability values into the winning layer; drop the duplicated
+   block for selectors already covered.
+3. Fold HUD typography into base, then delete the HUD duplicates.
+4. Sweep the second-tier duplicates (footer border, tab size, etc.).
+
+After **every** slice: `sheet-tests`, re-capture the same screenshots, compare,
+and confirm the browser console is empty. If a screenshot changes, revert the
+slice and inspect before continuing.
+
+### Subagent sequence (recap)
+
+`digest` → `css-doctor` → apply → `sheet-tests` → screenshots → commit → push.
+
+Do not run `digest` (qwen-worker:9b, 6.6 GB) and Robot 1X (10.9 GB) at the same
+time; they do not both fit on the 16 GB card.
+
+### Acceptance criteria
+
+- [ ] No selector declares the same property more than once, outside `@media`
+      and pseudo-class/pseudo-element variants
+- [ ] Readability sizes are not reduced (13px body, 11px labels, 20/22px values)
+- [ ] Screenshots match the baseline at 1440 / 1024 / 390 for all tabs and the
+      three test roles
+- [ ] `sheet-tests` → `RESULT: PASS`
+- [ ] Browser console empty
+- [ ] GitHub Pages deploy green; live site spot-checked
+- [ ] `styles.css` line count reduced (expect roughly 150–250 lines removed)
+
+### Do not
+
+- Change font sizes, colors, or spacing intentionally — this is a refactor.
+- Remove `.panel h2:has(.role-icon)::before` (the `:has()` override is needed).
+- Hoist `@media` rules into the base layer.
+- Touch role-icon rendering; it is inline SVG now, not masks.
+- Combine this with a feature change. One concern per PR-sized commit.
+
+### Rollback
+
+Each slice is its own commit; `git revert <sha>` and push. Pages redeploys from
+`main` automatically.
+
+---
+
 ## Roadmap
 
 1. **Custom domain** `cyber.b3-4n.xyz` — blocked on roberto/Cloudflare auth; see
    `DEPLOY.md` for the two unblock paths.
-2. **CSS consolidation** — `css-doctor` plan → apply → screenshot diff.
+2. **CSS consolidation** — full plan in
+   [Next up — CSS consolidation](#next-up--css-consolidation-resume-here).
 3. **Mechanics gaps** — ACPA, spells, cyberpets are catalog-only; vehicle/deck/
    netrunning mechanics are partial; situational upgrade toggles not built.
 4. **Rules decisions** — Solo uses a 2-point/rank house rule (official is
@@ -299,8 +423,9 @@ the existing tunnel config + DNS route. Full detail in `DEPLOY.md`.
    npm run dev -- --port 5174
    ```
 3. Ask `sheet-tests` for the baseline before changing anything.
-4. Pick one item from **Known tech debt** or **Roadmap**; write the subagent
-   prompt; delegate the reading/running.
+4. Start with [Next up — CSS consolidation](#next-up--css-consolidation-resume-here);
+   otherwise pick one item from **Known tech debt** or **Roadmap**. Write the
+   subagent prompt; delegate the reading/running.
 5. Browser-smoke the change, update this file, commit, push, watch the deploy.
 
 ---
