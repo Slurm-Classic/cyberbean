@@ -7,11 +7,12 @@ import {
   applyDamage,
   consumeRounds,
   newCharacter,
-  reloadWeapon,
+  reloadWithAmmo,
   removeItem,
   repairArmor,
   setWeaponAmmo,
   setWeaponLoaded,
+  toggleInventoryEquipped,
 } from "./lib/character";
 import {
   derivedStats,
@@ -256,6 +257,21 @@ export default function App() {
 
   const logCombat = (label: string, detail: string, total = 0) =>
     pushRoll({ label, detail, total, crit: null, kind: "combat" });
+
+  const reload = (item: CatalogItem) => {
+    const result = reloadWithAmmo(character, item, catalog.byId);
+    setCharacter(result.character);
+    if (result.outOfAmmo) {
+      logCombat(`${item.name}: OUT OF AMMO`, `No ${result.ammoName ?? "selected"} ammo available.`);
+      return;
+    }
+    const source = result.basic
+      ? "basic ammo (unlimited)"
+      : `${result.consumedRounds} rounds from ${result.consumedBoxes} box${
+          result.consumedBoxes === 1 ? "" : "es"
+        } of ${result.ammoName ?? "ammo"}`;
+    logCombat(`${item.name}: RELOADED`, `${result.loaded} loaded · ${source}`, result.loaded);
+  };
 
   const fire = (item: CatalogItem, modifier: number, shots: number, dv?: number) => {
     const max = weaponMagazine(item);
@@ -597,6 +613,11 @@ export default function App() {
                     current ? uninstallUpgrade(current, hostId, upgradeId) : current,
                   )
                 }
+                onToggleEquipped={(id) =>
+                  setCharacter((current) =>
+                    current ? toggleInventoryEquipped(current, id) : current,
+                  )
+                }
               />
             </div>
           )}
@@ -614,9 +635,7 @@ export default function App() {
               onFire={fire}
               onAutofire={autofire}
               onSuppress={suppress}
-              onReload={(item) =>
-                setCharacter((current) => (current ? reloadWeapon(current, item) : current))
-              }
+              onReload={reload}
               onSetAmmo={(weaponId, ammoId) =>
                 setCharacter((current) =>
                   current ? setWeaponAmmo(current, weaponId, ammoId) : current,

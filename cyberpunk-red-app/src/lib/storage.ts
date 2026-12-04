@@ -60,6 +60,7 @@ export function normalizeCharacter(input: Partial<Character>): Character {
     weaponAmmo: normalizeStringMap(input.weaponAmmo),
     weaponLoaded: normalizeNumberMap(input.weaponLoaded),
     installedItems: normalizeStringArrayMap(input.installedItems),
+    ammoRounds: normalizeNumberMap(input.ammoRounds),
     eurobucks: Number.isFinite(input.eurobucks) ? Math.max(0, Number(input.eurobucks)) : 0,
     notes: input.notes ?? "",
     createdAt: input.createdAt || now,
@@ -99,20 +100,22 @@ function normalizeStringArrayMap(value: unknown): Record<string, string[]> {
 
 /** Migrates the old `gear: string[]` shape into counted inventory entries. */
 function normalizeInventory(value: unknown, legacyGear: unknown): Character["inventory"] {
-  const counts = new Map<string, number>();
+  const entries = new Map<string, { qty: number; equipped: boolean }>();
 
   if (Array.isArray(value)) {
     for (const raw of value) {
       if (!raw || typeof raw !== "object") continue;
-      const entry = raw as { catalogId?: unknown; qty?: unknown };
+      const entry = raw as { catalogId?: unknown; qty?: unknown; equipped?: unknown };
       const id = entry.catalogId;
       const qty = Number(entry.qty);
       if (typeof id !== "string" || !id) continue;
-      counts.set(
-        id,
-        (counts.get(id) ?? 0) +
-          (Number.isFinite(qty) && qty > 0 ? Math.max(1, Math.floor(qty)) : 1),
-      );
+      const add = Number.isFinite(qty) && qty > 0 ? Math.max(1, Math.floor(qty)) : 1;
+      const equipped = entry.equipped !== false;
+      const existing = entries.get(id);
+      entries.set(id, {
+        qty: (existing?.qty ?? 0) + add,
+        equipped: existing ? existing.equipped || equipped : equipped,
+      });
     }
   }
 
@@ -125,11 +128,15 @@ function normalizeInventory(value: unknown, legacyGear: unknown): Character["inv
       legacy.set(raw, (legacy.get(raw) ?? 0) + 1);
     }
     for (const [id, qty] of legacy.entries()) {
-      if (!counts.has(id)) counts.set(id, qty);
+      if (!entries.has(id)) entries.set(id, { qty, equipped: true });
     }
   }
 
-  return [...counts.entries()].map(([catalogId, qty]) => ({ catalogId, qty }));
+  return [...entries.entries()].map(([catalogId, entry]) => ({
+    catalogId,
+    qty: entry.qty,
+    equipped: entry.equipped,
+  }));
 }
 
 function readAll(): Character[] {

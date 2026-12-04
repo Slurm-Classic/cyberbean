@@ -57,7 +57,7 @@ export function canInstall(
   }
 
   const owned = (character.inventory ?? []).some(
-    (entry) => entry.catalogId === upgrade.id && entry.qty > 0,
+    (entry) => entry.catalogId === upgrade.id && entry.qty > 0 && entry.equipped !== false,
   );
   if (!owned) return { ok: false, reason: "Not in inventory." };
 

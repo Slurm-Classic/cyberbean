@@ -7,7 +7,9 @@ import {
   inventoryQty,
   newCharacter,
   reloadWeapon,
+  reloadWithAmmo,
   removeItem,
+  toggleInventoryEquipped,
 } from "./character";
 import { normalizeCharacter } from "./storage";
 import {
@@ -127,7 +129,13 @@ const apAmmo = item({
   id: "ap-ammo",
   name: "Medium Pistol (Armor-Piercing)",
   type: "ammo",
-  system: { type: "armorPiercing", variety: "medPistol", damage: "3d6", ablationValue: 2 },
+  system: {
+    type: "armorPiercing",
+    variety: "medPistol",
+    damage: "3d6",
+    ablationValue: 2,
+    amount: 10,
+  },
 });
 
 const arrowAmmo = item({
@@ -433,7 +441,7 @@ describe("typed inventory", () => {
     const once = addItem(sheet(), rope, byId);
     const twice = addItem(once, rope, byId);
     expect(inventoryQty(twice, "rope")).toBe(2);
-    expect(twice.inventory).toEqual([{ catalogId: "rope", qty: 2 }]);
+    expect(twice.inventory).toEqual([{ catalogId: "rope", qty: 2, equipped: true }]);
 
     const removed = removeItem(twice, "inventory", "rope", byId);
     expect(inventoryQty(removed, "rope")).toBe(1);
@@ -461,8 +469,8 @@ describe("typed inventory", () => {
       gear: ["a", "b", "b"],
     } as Partial<typeof base> & { gear: string[] });
 
-    expect(migrated.inventory).toContainEqual({ catalogId: "a", qty: 2 });
-    expect(migrated.inventory).toContainEqual({ catalogId: "b", qty: 2 });
+    expect(migrated.inventory).toContainEqual({ catalogId: "a", qty: 2, equipped: true });
+    expect(migrated.inventory).toContainEqual({ catalogId: "b", qty: 2, equipped: true });
     expect(migrated.inventory.filter((entry) => entry.catalogId === "a")).toHaveLength(1);
   });
 
@@ -471,7 +479,78 @@ describe("typed inventory", () => {
       ...newCharacter(),
       inventory: [{ catalogId: "x", qty: 0.5 }],
     } as Partial<Character>);
-    expect(migrated.inventory).toEqual([{ catalogId: "x", qty: 1 }]);
+    expect(migrated.inventory).toEqual([{ catalogId: "x", qty: 1, equipped: true }]);
+  });
+});
+
+describe("ammo accounting", () => {
+  it("consumes boxes and tracks loose rounds", () => {
+    const c = sheet({
+      weaponAmmo: { pistol: "ap-ammo" },
+      inventory: [{ catalogId: "ap-ammo", qty: 1, equipped: true }],
+      weaponLoaded: { pistol: 10 },
+    });
+    const result = reloadWithAmmo(c, pistol, byId);
+    expect(result.loaded).toBe(12);
+    expect(result.consumedBoxes).toBe(1);
+    expect(result.consumedRounds).toBe(2);
+    expect(result.character.ammoRounds?.["ap-ammo"]).toBe(8);
+    expect(inventoryQty(result.character, "ap-ammo")).toBe(0);
+    expect(selectedAmmo(result.character, pistol, byId)?.id).toBe("ap-ammo");
+  });
+
+  it("loads partially when only loose rounds remain", () => {
+    const c = sheet({
+      weaponAmmo: { pistol: "ap-ammo" },
+      ammoRounds: { "ap-ammo": 5 },
+      weaponLoaded: { pistol: 0 },
+    });
+    const result = reloadWithAmmo(c, pistol, byId);
+    expect(result.loaded).toBe(5);
+    expect(result.consumedBoxes).toBe(0);
+    expect(result.outOfAmmo).toBe(false);
+    expect(result.character.ammoRounds?.["ap-ammo"]).toBe(0);
+  });
+
+  it("reports out of ammo instead of falling back to free basic ammo", () => {
+    const c = sheet({
+      weaponAmmo: { pistol: "ap-ammo" },
+      weaponLoaded: { pistol: 0 },
+    });
+    const result = reloadWithAmmo(c, pistol, byId);
+    expect(result.outOfAmmo).toBe(true);
+    expect(result.loaded).toBe(0);
+  });
+
+  it("fills basic ammo without consuming inventory", () => {
+    const c = sheet({ weaponLoaded: { pistol: 0 } });
+    const result = reloadWithAmmo(c, pistol, byId);
+    expect(result.basic).toBe(true);
+    expect(result.loaded).toBe(12);
+    expect(result.consumedBoxes).toBe(0);
+  });
+
+  it("keeps the selected ammo at zero stock and reports out of ammo next time", () => {
+    const c = sheet({
+      weaponAmmo: { pistol: "ap-ammo" },
+      inventory: [{ catalogId: "ap-ammo", qty: 1, equipped: true }],
+      weaponLoaded: { pistol: 0 },
+    });
+    const first = reloadWithAmmo(c, pistol, byId);
+    expect(first.loaded).toBe(10);
+    expect(first.character.ammoRounds?.["ap-ammo"]).toBe(0);
+    expect(selectedAmmo(first.character, pistol, byId)?.id).toBe("ap-ammo");
+
+    const second = reloadWithAmmo(first.character, pistol, byId);
+    expect(second.outOfAmmo).toBe(true);
+    expect(second.loaded).toBe(10);
+  });
+
+  it("toggles inventory equipped state", () => {
+    const c = sheet({ inventory: [{ catalogId: "rope", qty: 1, equipped: true }] });
+    const stowed = toggleInventoryEquipped(c, "rope");
+    expect(stowed.inventory[0].equipped).toBe(false);
+    expect(toggleInventoryEquipped(stowed, "rope").inventory[0].equipped).toBe(true);
   });
 });
 

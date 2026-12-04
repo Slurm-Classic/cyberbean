@@ -372,6 +372,11 @@ export function weaponMagazine(item: CatalogItem): number {
   return Math.max(0, Number(item.system?.magazine?.max ?? 0) || 0);
 }
 
+/** Rounds per box/purchase for an ammo item. */
+export function ammoAmount(item: CatalogItem): number {
+  return Math.max(1, Number(item.system?.amount ?? 10) || 10);
+}
+
 export function weaponLoaded(character: Character, item: CatalogItem): number {
   const max = weaponMagazine(item);
   const stored = character.weaponLoaded?.[item.id];
@@ -458,13 +463,6 @@ export function selectedAmmo(
 ): CatalogItem | undefined {
   const id = character.weaponAmmo?.[weapon.id];
   if (!id) return undefined;
-
-  // The selected ammo must still be owned and fit this weapon.
-  const owned = (character.inventory ?? []).some(
-    (entry) => entry.catalogId === id && entry.qty > 0,
-  );
-  if (!owned) return undefined;
-
   const ammo = byId.get(id);
   if (ammo?.type !== "ammo") return undefined;
   return ammoFitsWeapon(weapon, ammo) ? ammo : undefined;

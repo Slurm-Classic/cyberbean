@@ -32,6 +32,9 @@ This is a two-part project:
   cyberware, gear, and vehicles; slots and compatibility are enforced, and
   magazine/attack/SP/SDP/seat/speed/shield modifiers apply to effective items.
   Situational modifiers are skipped until a toggle exists.
+- **Inventory state**: stow/equip toggles for typed inventory; ammo is counted
+  in boxes with loose-round tracking. Reloads consume the selected ammo and
+  report out-of-ammo. Basic ammo remains unlimited in this build.
 - Typed, counted inventory for gear, clothing, ammo, vehicles, drugs, decks,
   programs, and upgrades; legacy `gear[]` saves migrate automatically.
 - **2077-inspired visual theme**: Rajdhani/Orbitron UI faces, game-extracted
@@ -43,10 +46,8 @@ This is a two-part project:
 
 **Known gaps / where it stopped**
 
-- Inventory is typed and counted, but equip/install toggles and
-  vehicle/deck/netrunning mechanics are not implemented.
-- Ammo boxes are counted but firing/reloading does not consume them yet;
-  magazine reloads are free.
+- Vehicle/deck/netrunning mechanics are still catalog-only.
+- Basic ammo is unlimited; only special ammo is consumed from inventory.
 - Weapon/cyberware upgrade modifiers are applied for the common numeric keys;
   exotic/situational modifiers still need a toggle.
 - Six of ten roles have no structured ability data.

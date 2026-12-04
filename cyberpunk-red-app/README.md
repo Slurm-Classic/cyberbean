@@ -46,6 +46,8 @@ server, no tracking — your sheet lives in your browser's `localStorage`.
 - **Upgrade installation**: owned item upgrades install into host slots and
   modify magazines, attack, SP, SDP, seats, speed, shield HP, and slot counts.
   Install/uninstall from the Combat or Equipped panels.
+- **Inventory + ammo**: stow/equip toggles; special ammo is consumed by reload
+  with loose-round carry-over and out-of-ammo feedback.
 - **Range DVs**: enter a range once; each weapon reads its own DV table and
   autofire uses the `(Autofire)` table when present. Attacks log HIT/MISS.
 - Ammo is filtered to varieties the weapon accepts; removing the last box clears

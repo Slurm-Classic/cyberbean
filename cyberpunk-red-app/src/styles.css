@@ -920,6 +920,14 @@ button.add:hover {
   margin: 4px 0 8px;
 }
 
+.ammo-stock {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
 /* ---------- source chips ---------- */
 .src-group {
   display: inline-flex;

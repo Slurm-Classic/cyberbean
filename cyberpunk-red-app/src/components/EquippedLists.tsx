@@ -14,6 +14,7 @@ interface Props {
   ) => void;
   onInstall: (hostId: string, upgradeId: string) => void;
   onUninstall: (hostId: string, upgradeId: string) => void;
+  onToggleEquipped: (id: string) => void;
 }
 
 const TYPE_ORDER = Object.keys(ITEM_TYPE_LABELS);
@@ -24,6 +25,7 @@ export function EquippedLists({
   onRemove,
   onInstall,
   onUninstall,
+  onToggleEquipped,
 }: Props) {
   const weapons = resolveEquipped(character.weapons, byId);
   const armor = resolveItems(character.armor, byId);
@@ -148,6 +150,14 @@ export function EquippedLists({
                       {entry.qty > 1 ? ` ×${entry.qty}` : ""}
                     </span>
                     <SourceBadge item={item} />
+                    <button
+                      type="button"
+                      className="ghost"
+                      aria-label={`${entry.equipped === false ? "Equip" : "Stow"} ${item.name}`}
+                      onClick={() => onToggleEquipped(item.id)}
+                    >
+                      {entry.equipped === false ? "equip" : "stow"}
+                    </button>
                     <button
                       type="button"
                       className="ghost"

@@ -1,6 +1,7 @@
 import type { CatalogItem, Character, InventoryEntry, StatKey } from "../types";
 import { STAT_KEYS } from "../types";
 import {
+  ammoAmount,
   armorLocationSP,
   cyberwareLoss,
   humanityLossValue,
@@ -59,6 +60,7 @@ export function newCharacter(catalog?: Catalog): Character {
     weaponAmmo: {},
     weaponLoaded: {},
     installedItems: {},
+    ammoRounds: {},
     eurobucks: 500,
     notes: "",
     createdAt: now,
@@ -125,7 +127,7 @@ export function addItem(
             ? inventory.map((entry, i) =>
                 i === index ? { ...entry, qty: entry.qty + 1 } : entry,
               )
-            : [...inventory, { catalogId: item.id, qty: 1 }],
+            : [...inventory, { catalogId: item.id, qty: 1, equipped: true }],
       };
     }
   }
@@ -135,6 +137,18 @@ export function inventoryQty(character: Character, id: string): number {
   return (character.inventory ?? [])
     .filter((entry) => entry.catalogId === id)
     .reduce((sum, entry) => sum + entry.qty, 0);
+}
+
+export function toggleInventoryEquipped(character: Character, id: string): Character {
+  const inventory = character.inventory ?? [];
+  const index = inventory.findIndex((entry) => entry.catalogId === id);
+  if (index < 0) return character;
+  return {
+    ...character,
+    inventory: inventory.map((entry, i) =>
+      i === index ? { ...entry, equipped: entry.equipped === false } : entry,
+    ),
+  };
 }
 
 function cleanInstalledReferences(character: Character, id: string): Character {
@@ -149,7 +163,12 @@ function cleanInstalledReferences(character: Character, id: string): Character {
   return { ...character, installedItems: next };
 }
 
-export function removeInventory(character: Character, id: string, qty = 1): Character {
+export function removeInventory(
+  character: Character,
+  id: string,
+  qty = 1,
+  preserveAmmoSelection = false,
+): Character {
   const inventory = character.inventory ?? [];
   const index = inventory.findIndex((entry) => entry.catalogId === id);
   const next =
@@ -166,7 +185,12 @@ export function removeInventory(character: Character, id: string, qty = 1): Char
   const remaining = next
     .filter((entry) => entry.catalogId === id)
     .reduce((sum, entry) => sum + entry.qty, 0);
-  if (remaining === 0 && weaponAmmo) {
+  if (
+    !preserveAmmoSelection &&
+    remaining === 0 &&
+    (character.ammoRounds?.[id] ?? 0) === 0 &&
+    weaponAmmo
+  ) {
     const copy = { ...weaponAmmo };
     for (const [weaponId, ammoId] of Object.entries(copy)) {
       if (ammoId === id) delete copy[weaponId];
@@ -375,6 +399,125 @@ export function reloadWeapon(character: Character, item: CatalogItem): Character
   return {
     ...character,
     weaponLoaded: { ...(character.weaponLoaded ?? {}), [item.id]: max },
+  };
+}
+
+export interface ReloadResult {
+  character: Character;
+  loaded: number;
+  needed: number;
+  consumedBoxes: number;
+  consumedRounds: number;
+  ammoName?: string;
+  outOfAmmo: boolean;
+  basic: boolean;
+}
+
+/**
+ * Reload from the selected ammo: loose rounds first, then whole boxes.
+ * Basic ammo (no selected ammo) remains unlimited in this build.
+ */
+export function reloadWithAmmo(
+  character: Character,
+  item: CatalogItem,
+  byId: Map<string, CatalogItem>,
+): ReloadResult {
+  const max = weaponMagazine(item);
+  const current = weaponLoaded(character, item);
+  const needed = Math.max(0, max - current);
+  if (needed === 0) {
+    return {
+      character,
+      loaded: current,
+      needed,
+      consumedBoxes: 0,
+      consumedRounds: 0,
+      outOfAmmo: false,
+      basic: false,
+    };
+  }
+
+  const selectedId = character.weaponAmmo?.[item.id];
+  if (!selectedId) {
+    return {
+      character: { ...character, weaponLoaded: { ...(character.weaponLoaded ?? {}), [item.id]: max } },
+      loaded: max,
+      needed,
+      consumedBoxes: 0,
+      consumedRounds: 0,
+      outOfAmmo: false,
+      basic: true,
+    };
+  }
+
+  const ammo = byId.get(selectedId);
+  if (!ammo) {
+    return {
+      character,
+      loaded: current,
+      needed,
+      consumedBoxes: 0,
+      consumedRounds: 0,
+      outOfAmmo: true,
+      basic: false,
+    };
+  }
+
+  let loose = Math.max(0, character.ammoRounds?.[ammo.id] ?? 0);
+  let boxes = (character.inventory ?? [])
+    .filter((entry) => entry.catalogId === ammo.id)
+    .reduce((sum, entry) => sum + entry.qty, 0);
+  const perBox = ammoAmount(ammo);
+  let taken = 0;
+  let consumedBoxes = 0;
+
+  const fromLoose = Math.min(needed, loose);
+  loose -= fromLoose;
+  taken += fromLoose;
+
+  while (taken < needed && boxes > 0) {
+    boxes -= 1;
+    consumedBoxes += 1;
+    loose += perBox;
+    const batch = Math.min(needed - taken, loose);
+    loose -= batch;
+    taken += batch;
+  }
+
+  if (taken === 0) {
+    return {
+      character,
+      loaded: current,
+      needed,
+      consumedBoxes: 0,
+      consumedRounds: 0,
+      ammoName: ammo.name,
+      outOfAmmo: true,
+      basic: false,
+    };
+  }
+
+  let next: Character = {
+    ...character,
+    ammoRounds: { ...(character.ammoRounds ?? {}), [ammo.id]: loose },
+  };
+  if (consumedBoxes > 0) {
+    next = removeInventory(next, ammo.id, consumedBoxes, true);
+  }
+  next = {
+    ...next,
+    weaponLoaded: { ...(next.weaponLoaded ?? {}), [item.id]: current + taken },
+  };
+
+  return {
+    character: next,
+    loaded: current + taken,
+    needed,
+    consumedBoxes,
+    consumedRounds: taken,
+    ammoName: ammo.name,
+    outOfAmmo: false,
+    basic: false,
   };
 }
 

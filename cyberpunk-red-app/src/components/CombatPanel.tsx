@@ -86,8 +86,8 @@ export function CombatPanel({
   const shieldDamage = character.shieldDamage ?? {};
   const sp = armorSummary(armor, ablation);
   const ownedAmmo = resolveInventory(character.inventory ?? [], byId)
-    .map(({ item }) => item)
-    .filter((item) => item.type === "ammo");
+    .filter(({ entry, item }) => entry.equipped !== false && item.type === "ammo")
+    .map(({ item }) => item);
 
   const [range, setRange] = useState(6);
   const [manualDV, setManualDV] = useState(15);
@@ -221,9 +221,18 @@ export function CombatPanel({
             );
             const attack = attackBonus(character, effective, skills, derived);
             const ammo = selectedAmmo(character, effective, byId);
+            const ammoBoxes = ammo
+              ? (character.inventory ?? [])
+                  .filter((entry) => entry.catalogId === ammo.id)
+                  .reduce((sum, entry) => sum + entry.qty, 0)
+              : 0;
+            const ammoLoose = ammo ? character.ammoRounds?.[ammo.id] ?? 0 : 0;
             const compatibleAmmo = ownedAmmo.filter((candidate) =>
               ammoFitsWeapon(effective, candidate),
             );
+            if (ammo && !compatibleAmmo.some((candidate) => candidate.id === ammo.id)) {
+              compatibleAmmo.unshift(ammo);
+            }
             const damage = weaponDamageFormula(effective, ammo);
             const mag = weaponMagazine(effective);
             const loaded = weaponLoaded(character, effective);
@@ -292,13 +301,18 @@ export function CombatPanel({
                       aria-label={`Ammo for ${item.name}`}
                       onChange={(e) => onSetAmmo(item.id, e.target.value || null)}
                     >
-                      <option value="">Basic ammo</option>
+                      <option value="">Basic ammo (unlimited)</option>
                       {compatibleAmmo.map((a) => (
                         <option key={a.id} value={a.id}>
                           {a.name}
                         </option>
                       ))}
                     </select>
+                    {ammo && (
+                      <span className="ammo-stock">
+                        {ammoBoxes} box{ammoBoxes === 1 ? "" : "es"} · {ammoLoose} loose
+                      </span>
+                    )}
                   </div>
 
                   <InstalledItems

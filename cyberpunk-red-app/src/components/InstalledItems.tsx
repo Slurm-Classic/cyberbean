@@ -25,6 +25,7 @@ export function InstalledItems({
   if (!hostAllowsUpgrades(host) && installed.length === 0) return null;
 
   const candidates = (character.inventory ?? [])
+    .filter((entry) => entry.equipped !== false)
     .map((entry) => byId.get(entry.catalogId))
     .filter((item): item is CatalogItem => {
       if (!item || item.type !== "itemUpgrade") return false;

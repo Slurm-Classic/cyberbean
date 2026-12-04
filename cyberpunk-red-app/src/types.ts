@@ -101,6 +101,8 @@ export interface EquippedItem {
 export interface InventoryEntry {
   catalogId: string;
   qty: number;
+  /** Carried/active flag for inventory items (defaults true for legacy saves). */
+  equipped?: boolean;
 }
 
 export interface Character {
@@ -143,6 +145,8 @@ export interface Character {
   weaponLoaded?: Record<string, number>;
   /** Host catalog ID -> installed child catalog IDs (upgrades/ammo). */
   installedItems?: Record<string, string[]>;
+  /** Loose rounds left over from partial ammo boxes, by ammo catalog ID. */
+  ammoRounds?: Record<string, number>;
 
   eurobucks: number;
   notes: string;
