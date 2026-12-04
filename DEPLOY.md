@@ -1,6 +1,10 @@
 # Deploying Night City Sheets
 
-Current status: **not deployed**. The GitHub repo is private.
+**Live:** <https://slurm-classic.github.io/cyberbean/>  
+**Host:** GitHub Pages (Actions workflow), repo public.
+
+Netlify and Cloudflare are also supported; their CLIs are not logged in on this
+machine, so Pages is the current deploy path.
 
 ## Build
 

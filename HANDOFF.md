@@ -27,7 +27,8 @@ We planned four work items and completed them in order:
 | 10 | Weapon/cyberware upgrades | **Done, browser-tested 3 Dec** — magazine/attack/SP/SDP/seat/speed modifiers |
 | 11 | Inventory equip toggles + counted ammo | **Done, browser-tested 3 Dec** |
 | 12 | Full role ability data (six empty roles) | **Done, browser-tested 3 Dec** — rank bands + rank/threshold rolls |
-| 13 | Robustness + deploy readiness | **Done 3 Dec** — error boundary, unload save, quota banner, export-all, import guard; no public deploy |
+| 13 | Robustness + deploy readiness | **Done 3 Dec** — error boundary, unload save, quota banner, export-all, import guard |
+| 14 | Public release | **Deployed 4 Dec** — repo public, original SVG art, larger labels, GitHub Pages live |
 
 Current verification:
 
@@ -180,9 +181,7 @@ Moto as passive. Rank-band rows highlight the current rank.
 
 ## Recommended next work
 
-1. **Deploy** — use [`DEPLOY.md`](DEPLOY.md). The repo is private; choose
-   Netlify/Cloudflare for a private deploy, or make it public for GitHub Pages.
-   The artwork is now original SVG, so it is safe to publish.
+1. **Share + feedback** — live at <https://slurm-classic.github.io/cyberbean/>.
 2. **Polish** — vehicle/deck/netrunning mechanics, basic ammo counting option,
    situational upgrade toggles, and ACPA/spell/cyberpet mechanics.
 3. **Rules follow-up** — decide whether Solo uses the official 1 point/rank or

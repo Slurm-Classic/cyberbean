@@ -5,15 +5,16 @@ character manager for use with **Cyberpunk RED**.
 
 This is a two-part project:
 
-> **Paused 2 December 2026.** See [`HANDOFF.md`](HANDOFF.md) for the exact
-> resume point, verification checklist, and remaining roadmap.
+> **Live:** <https://slurm-classic.github.io/cyberbean/>  
+> **Repo:** <https://github.com/Slurm-Classic/cyberbean> (public)  
+> See [`HANDOFF.md`](HANDOFF.md) for the current state and roadmap.
 
 | Folder | What it is |
 |---|---|
 | [`cyberpunk-red-app/`](cyberpunk-red-app/) | Vite + React + TypeScript character sheet. Static, no backend; saves to `localStorage`. |
 | [`cyberpunk-red-data/`](cyberpunk-red-data/) | PowerShell pipeline that downloads Foundry VTT compendium YAML, strips book prose, tags source books, and emits the JSON catalog the app reads. |
 
-## Status snapshot (3 Dec 2026)
+## Status snapshot (4 Dec 2026)
 
 **Working**
 
