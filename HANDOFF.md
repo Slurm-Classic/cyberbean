@@ -18,12 +18,10 @@ they are not optional.
 - Current verification: **66/66 tests**, clean `tsc`, clean `vite build`,
   **1,801 items / 58 sources / 117 tables / 44 book codes**.
 - Artwork is **original SVG**; no Cyberpunk 2077/CDPR assets are in the repo.
-- The custom domain `cyber.b3-4n.xyz` is **not live**. It is blocked on
-  Cloudflare/roberto auth — see [`DEPLOY.md`](DEPLOY.md).
+- No custom domain is configured; the GitHub Pages URL is the public one.
 - Work is done with **subagents**. Start with `sheet-tests`, then the specialist
   that matches the job. Do not burn main-context tokens reading whole files.
-- **Next up: CSS consolidation.** A full, resumable plan is in
-  [Next up — CSS consolidation](#next-up--css-consolidation-resume-here).
+- **Next up: Cyberpets or ACPA.** Spells are done; both remain catalog-only.
 
 ---
 
@@ -148,7 +146,7 @@ Re-run those two after any change rather than verifying by hand.
 cyberbean/
 ├─ AGENTS.md                  project rules + subagent contract
 ├─ HANDOFF.md                 this file
-├─ DEPLOY.md                  Pages/Netlify/Cloudflare + custom-domain blocker
+├─ DEPLOY.md                  GitHub Pages deploy + other host options
 ├─ .opencode/agents/          project subagent definitions
 ├─ .github/workflows/deploy.yml   tests + build + Pages deploy on push to main
 ├─ reports/                   curated source metadata + expansion coverage
@@ -409,8 +407,8 @@ Each slice is its own commit; `git revert <sha>` and push. Pages redeploys from
 
 ## Roadmap
 
-1. **Custom domain** `cyber.b3-4n.xyz` — blocked on roberto/Cloudflare auth; see
-   `DEPLOY.md` for the two unblock paths.
+1. **Custom domain** — not configured. Add one at the hosting provider if
+   desired.
 2. **CSS consolidation** — done 8 Dec (slices 1 and 2, 1,781 → 1,648 lines,
    zero computed differences). Details and the shared-group warning are in
    [Next up — CSS consolidation](#next-up--css-consolidation-resume-here).
@@ -438,26 +436,6 @@ Each slice is its own commit; `git revert <sha>` and push. Pages redeploys from
 - Save keys: characters `ncs.characters.v1`, last ID `ncs.last.v1`.
 - CI warns that `actions/checkout@v4` etc. run on Node 24 while requesting
   Node 20. Harmless today; pin to newer action majors if it starts failing.
-
----
-
-## Custom domain status
-
-`b3-4n.xyz` is on Cloudflare (`treasure` / `felipe.ns.cloudflare.com`).
-`cyber.b3-4n.xyz` does not exist yet. The intended host is `roberto`
-(Tailscale `100.72.80.106`), which already runs a Cloudflare Tunnel and nginx.
-
-Blockers as of 4 Dec 2026:
-
-| Path | Blocker |
-|---|---|
-| roberto SSH | sshd rejects the `cyberbean_roberto` deploy key for `roberto`/`roberto1`/`christopher` |
-| roberto SMB | `roberto1` / `Stabbing` → `1326` (bad credentials) |
-| Cloudflare | dashboard logged out, no API token |
-
-Fastest unblock: sign in to Cloudflare, then Pages → custom domain (auto-creates
-the CNAME). Alternative: fix SMB auth, map `\\roberto\C$`, add the hostname to
-the existing tunnel config + DNS route. Full detail in `DEPLOY.md`.
 
 ---
 

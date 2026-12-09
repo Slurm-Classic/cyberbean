@@ -46,7 +46,7 @@ This is a two-part project:
 - **Robustness**: error boundary, unload/visibility autosave flush, storage
   quota banner, export-all backup, stricter imports, duplicate-ID remapping.
 - Live at <https://slurm-classic.github.io/cyberbean/> (public repo); the
-  roberto/Cloudflare tunnel runbook is in [`DEPLOY.md`](DEPLOY.md).
+  deploy runbook is in [`DEPLOY.md`](DEPLOY.md).
 - Typed, counted inventory for gear, clothing, ammo, vehicles, drugs, decks,
   programs, and upgrades; legacy `gear[]` saves migrate automatically.
 - **2077-inspired visual theme**: Rajdhani/Orbitron UI faces, original
