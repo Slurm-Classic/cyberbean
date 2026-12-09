@@ -370,11 +370,11 @@ Slice 1 (8 Dec):
 - [x] Browser console empty
 - [x] `styles.css` reduced 1,781 → 1,695 lines
 
-Not yet checked:
-
+- [x] Live deploy spot-check after pushing: same computed values, empty console
 - [ ] Screenshot comparison at 1440 / 1024 / 390 (screenshot tool was unavailable
       this session; the computed-style diff was the gate instead)
-- [ ] Live deploy spot-check after pushing
+
+Slice 2 (theme/structure overrides) has not been started.
 
 ### Do not
 
