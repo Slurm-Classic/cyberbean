@@ -133,6 +133,7 @@ context clean.
 | Live site | 200 OK, catalog loads, empty console | 4 Dec |
 | Deploy | GitHub Pages workflow, green | 4 Dec |
 | Context tooling | `digest` agent on qwen-worker:9b; `compaction.background=false` | 4 Dec |
+| CSS slice 1 | Typography duplicates consolidated; 1,781 → 1,695 lines; 0 computed diffs | 8 Dec |
 
 The 4 Dec rows were produced by the `sheet-tests` and `data-gates` subagents.
 Re-run those two after any change rather than verifying by hand.
@@ -225,10 +226,10 @@ workflow redeploys `main`. There is no server to roll back.
 
 ## Known tech debt (ranked)
 
-1. **CSS cascade (biggest).** `styles.css` (~1.7k lines) declares `.stat-value`,
-   `.derived-value`, `.footer`, `.tabs button` up to three times across base,
-   HUD, and readability layers. Safe to consolidate, but do it as its own change
-   with before/after screenshots. Start with `css-doctor`.
+1. **CSS cascade (mostly resolved).** Slice 1 (8 Dec) consolidated all
+   duplicated typography into single rules: 1,781 → 1,695 lines, zero computed
+   differences. What remains is theme/structure overrides (colours, borders,
+   clip-paths) listed in the CSS section; optional and lower value.
 2. **`App.tsx` size.** 721 lines, mostly handler functions. Extracting a
    `useCharacterActions()` hook would trim it; no bug justifies it yet.
 3. **`items.json` tracked twice** (~1.7 MB each). A CI copy step from
@@ -240,13 +241,20 @@ workflow redeploys `main`. There is no server to roll back.
 
 ## Next up — CSS consolidation (resume here)
 
-**Status:** not started (planned 4 Dec 2026). Nothing is broken; this is
-deliberate debt cleanup, so it can wait without risk.
+**Status:** **slice 1 complete 8 Dec 2026.** Typography duplicates are
+consolidated; the file is **1,695 lines** (down 86). Theme/structure overrides
+(slice 2) remain untouched. Nothing is broken.
+
+**Slice 1 result:** 17 selectors now have a single rule each; 0 computed-style
+differences across Sheet / Skills / Gear / Combat / Dice versus the original CSS
+at the same viewport (font, colour, background, line-height, letter-spacing
+compared). `sheet-tests` PASS. No `styles.css` line endings were harmed (file is
+CRLF in the working tree).
 
 **Goal:** one declaration per property per selector, with **no visual change** at
 any breakpoint.
 
-**File:** `cyberpunk-red-app/src/styles.css` — currently **1,781 lines**.
+**File:** `cyberpunk-red-app/src/styles.css` — currently **1,695 lines**.
 
 ### Why it is messy
 
@@ -313,16 +321,35 @@ RESULT: <n> selectors reviewed.
 
 **Step 3 — apply in slices, one commit each:**
 
-1. Delete declarations that are fully shadowed and lose nothing (same winning
-   value, no side properties).
-2. Fold the readability values into the winning layer; drop the duplicated
-   block for selectors already covered.
-3. Fold HUD typography into base, then delete the HUD duplicates.
-4. Sweep the second-tier duplicates (footer border, tab size, etc.).
+1. **Done 8 Dec.** Fold shadowed typography declarations into the base rules.
+2. **Done 8 Dec.** Remove the readability layer; its winners now live in base.
+3. **Done 8 Dec.** Remove the HUD typography overrides.
+4. **Remaining (slice 2).** Sweep the theme/structure duplicates below. Optional,
+   lower value, higher risk; do it only with the same computed-style gate.
 
 After **every** slice: `sheet-tests`, re-capture the same screenshots, compare,
 and confirm the browser console is empty. If a screenshot changes, revert the
 slice and inspect before continuing.
+
+### Slice 2 — what is left (8 Dec)
+
+These selectors still have two blocks, but the second block usually overrides
+**different properties** (colours, borders, clip-paths), not the same ones:
+
+`.save-dot`, `.menu summary`, `.menu-body`, `.char-header`, `.derived`,
+`.hp-fill`, `.hp-fill.low`, `button`, `.catalog-row:hover`, `.log-entry`,
+`.log-entry.success`, `.log-entry.failure`, `textarea`, `.stat-base`, `.footer`
+(border colour), `.derived-value` (the shared colour rule with `.stat-value`).
+
+Rules for slice 2:
+
+- Merge only when the later block's properties can move into the base rule
+  without crossing a higher-specificity rule that sits between them.
+- `.log-entry.success` / `.failure` override `border-left-color`; they are more
+  specific than `.log-entry`, so order does not protect them. Keep them or prove
+  the merge with the computed diff.
+- Do not touch the shared `.stat-value, .derived-value` colour rule without
+  updating both selectors.
 
 ### Subagent sequence (recap)
 
@@ -333,15 +360,21 @@ time; they do not both fit on the 16 GB card.
 
 ### Acceptance criteria
 
-- [ ] No selector declares the same property more than once, outside `@media`
-      and pseudo-class/pseudo-element variants
-- [ ] Readability sizes are not reduced (13px body, 11px labels, 20/22px values)
-- [ ] Screenshots match the baseline at 1440 / 1024 / 390 for all tabs and the
-      three test roles
-- [ ] `sheet-tests` → `RESULT: PASS`
-- [ ] Browser console empty
-- [ ] GitHub Pages deploy green; live site spot-checked
-- [ ] `styles.css` line count reduced (expect roughly 150–250 lines removed)
+Slice 1 (8 Dec):
+
+- [x] Typography properties have a single declaration per selector
+- [x] Readability sizes retained: 13px body, 11px labels, 20px stats, 22px derived
+- [x] 0 computed-style differences (font, colour, background, line-height,
+      letter-spacing) across all five tabs, original vs consolidated
+- [x] `sheet-tests` → `RESULT: PASS`
+- [x] Browser console empty
+- [x] `styles.css` reduced 1,781 → 1,695 lines
+
+Not yet checked:
+
+- [ ] Screenshot comparison at 1440 / 1024 / 390 (screenshot tool was unavailable
+      this session; the computed-style diff was the gate instead)
+- [ ] Live deploy spot-check after pushing
 
 ### Do not
 
@@ -362,7 +395,8 @@ Each slice is its own commit; `git revert <sha>` and push. Pages redeploys from
 
 1. **Custom domain** `cyber.b3-4n.xyz` — blocked on roberto/Cloudflare auth; see
    `DEPLOY.md` for the two unblock paths.
-2. **CSS consolidation** — full plan in
+2. **CSS consolidation** — slice 1 done 8 Dec (typography, 1,781 → 1,695 lines).
+   Slice 2 (theme/structure) is optional; details in
    [Next up — CSS consolidation](#next-up--css-consolidation-resume-here).
 3. **Mechanics gaps** — ACPA, spells, cyberpets are catalog-only; vehicle/deck/
    netrunning mechanics are partial; situational upgrade toggles not built.

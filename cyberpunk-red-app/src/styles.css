@@ -210,7 +210,7 @@ code {
 .brand-sub {
   display: block;
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: 10px;
   color: var(--accent-2);
   letter-spacing: 0.12em;
   text-transform: none;
@@ -312,7 +312,7 @@ code {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  font-size: 10px;
+  font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.14em;
   color: var(--muted);
@@ -365,7 +365,7 @@ textarea:focus,
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.16em;
-  font-size: 12px;
+  font-size: 13px;
   cursor: pointer;
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%);
   transition: color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
@@ -542,7 +542,7 @@ textarea:focus,
   font-family: var(--font-ui);
   font-weight: 600;
   text-transform: uppercase;
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.18em;
   color: var(--accent-2);
 }
@@ -566,7 +566,8 @@ textarea:focus,
 }
 
 .small {
-  font-size: 12px;
+  font-size: 13px;
+  line-height: 1.5;
 }
 
 /* ---------- stats ---------- */
@@ -588,15 +589,15 @@ textarea:focus,
 
 .stat-label {
   font-family: ui-monospace, Consolas, monospace;
-  font-size: 9px;
-  letter-spacing: 0.14em;
-  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: #b9c7cd;
 }
 
 .stat-value {
   font-family: ui-monospace, Consolas, monospace;
   font-size: 20px;
-  font-weight: 700;
+  font-weight: 500;
   min-width: 28px;
   text-align: center;
 }
@@ -654,16 +655,16 @@ textarea:focus,
 
 .derived-label {
   font-family: ui-monospace, Consolas, monospace;
-  font-size: 9px;
+  font-size: 11px;
   text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: var(--muted);
+  letter-spacing: 0.1em;
+  color: #c9d6db;
 }
 
 .derived-value {
   font-family: ui-monospace, Consolas, monospace;
-  font-size: 20px;
-  font-weight: 700;
+  font-size: 22px;
+  font-weight: 500;
 }
 
 .hp-bar {
@@ -847,8 +848,8 @@ button.add:hover {
 
 .skill-total {
   font-family: ui-monospace, Consolas, monospace;
-  font-size: 16px;
-  font-weight: 700;
+  font-size: 15px;
+  font-weight: 500;
   text-align: center;
   color: var(--accent);
 }
@@ -939,7 +940,7 @@ button.add:hover {
 .src {
   display: inline-block;
   font-family: ui-monospace, Consolas, monospace;
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.06em;
   padding: 2px 4px;
@@ -964,7 +965,7 @@ button.add:hover {
 .source-category {
   display: inline-block;
   font-family: var(--font-mono);
-  font-size: 8px;
+  font-size: 9px;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -998,7 +999,7 @@ button.add:hover {
 .source-era {
   display: inline-block;
   font-family: var(--font-mono);
-  font-size: 8px;
+  font-size: 9px;
   font-weight: 700;
   letter-spacing: 0.08em;
   padding: 2px 5px;
@@ -1081,7 +1082,7 @@ button.add:hover {
   gap: 8px;
   padding: 5px 0;
   border-bottom: 1px solid rgba(38, 48, 64, 0.65);
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .equip-list li::before {
@@ -1203,7 +1204,7 @@ button.add:hover {
   gap: 8px;
   padding: 4px 0;
   border-bottom: 1px dashed rgba(38, 48, 64, 0.7);
-  font-size: 12px;
+  font-size: 13px;
   color: var(--muted);
 }
 
@@ -1375,7 +1376,7 @@ button.add:hover {
 .log-total {
   font-family: ui-monospace, Consolas, monospace;
   font-size: 20px;
-  font-weight: 700;
+  font-weight: 500;
   color: var(--accent);
 }
 
@@ -1396,7 +1397,7 @@ textarea {
   border-top: 1px solid var(--line);
   padding-top: 14px;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .footer a {
@@ -1435,7 +1436,7 @@ textarea {
 
 .wound-state {
   font-family: ui-monospace, Consolas, monospace;
-  font-size: 11px;
+  font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 0.1em;
   color: var(--success);
@@ -1522,26 +1523,6 @@ textarea {
 .stat-base {
   font-family: var(--font-display);
   font-variant-numeric: tabular-nums;
-}
-
-.stat-value {
-  font-size: 18px;
-  font-weight: 500;
-}
-
-.derived-value {
-  font-size: 20px;
-  font-weight: 500;
-}
-
-.skill-total {
-  font-size: 15px;
-  font-weight: 500;
-}
-
-.log-total {
-  font-size: 20px;
-  font-weight: 500;
 }
 
 .char-header {
@@ -1652,73 +1633,6 @@ button:focus-visible::after {
 .save-dot {
   font-family: var(--font-mono);
   letter-spacing: 0.1em;
-}
-
-/* ---------- readability ---------- */
-.small {
-  font-size: 13px;
-  line-height: 1.5;
-}
-
-.stat-label {
-  font-size: 11px;
-  letter-spacing: 0.1em;
-  color: #b9c7cd;
-}
-
-.derived-label {
-  font-size: 11px;
-  letter-spacing: 0.1em;
-  color: #c9d6db;
-}
-
-.derived-value {
-  font-size: 22px;
-}
-
-.stat-value {
-  font-size: 20px;
-}
-
-.wound-state {
-  font-size: 12px;
-}
-
-.field {
-  font-size: 11px;
-}
-
-.panel h3 {
-  font-size: 12px;
-}
-
-.equip-list li {
-  font-size: 14px;
-}
-
-.rank-bands li {
-  font-size: 13px;
-}
-
-.src {
-  font-size: 10px;
-}
-
-.source-category,
-.source-era {
-  font-size: 9px;
-}
-
-.tabs button {
-  font-size: 13px;
-}
-
-.brand-sub {
-  font-size: 10px;
-}
-
-.footer {
-  font-size: 12px;
 }
 
 /* ---------- responsive ---------- */
