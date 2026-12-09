@@ -30,6 +30,9 @@ export function normalizeCharacter(input: Partial<Character>): Character {
     roleRank: Number.isFinite(input.roleRank) ? Number(input.roleRank) : 4,
     stats,
     damage: Number.isFinite(input.damage) ? Math.max(0, Number(input.damage)) : 0,
+    magicSkill: Number.isFinite(input.magicSkill)
+      ? Math.max(0, Math.min(10, Number(input.magicSkill)))
+      : 0,
     skills,
     cyberware: Array.isArray(input.cyberware) ? input.cyberware.filter(Boolean) : [],
     weapons: Array.isArray(input.weapons)

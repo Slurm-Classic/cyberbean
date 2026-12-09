@@ -436,6 +436,11 @@ textarea:focus,
   -webkit-mask-image: url("./assets/ui/tab-dice.svg");
 }
 
+.tab-icon-spells {
+  mask-image: url("./assets/ui/tab-spells.svg");
+  -webkit-mask-image: url("./assets/ui/tab-spells.svg");
+}
+
 /* ---------- layout ---------- */
 .layout {
   display: grid;
@@ -1586,6 +1591,71 @@ button:focus-visible::after {
   inset: 2px;
   border: 1px solid var(--accent);
   pointer-events: none;
+}
+
+/* ---------- spells ---------- */
+.spell-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  align-items: center;
+  margin: 12px 0 4px;
+}
+
+.spell-list {
+  display: grid;
+  gap: 10px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.spell {
+  display: grid;
+  gap: 6px;
+  padding: 10px 12px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%);
+}
+
+.spell-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.spell-name {
+  font-family: var(--font-ui);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.spell-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.spell-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.spell-tag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-2);
+  border: 1px solid var(--line);
+  padding: 1px 5px;
 }
 
 /* ---------- responsive ---------- */

@@ -110,6 +110,8 @@ export interface Character {
   stats: Record<StatKey, number>;
   /** damage taken; current HP = derived.maxHP - damage */
   damage?: number;
+  /** Elflines Online Magic skill level (not part of the CPR skill list). */
+  magicSkill?: number;
   /** catalog skill id -> points invested */
   skills: Record<string, number>;
 

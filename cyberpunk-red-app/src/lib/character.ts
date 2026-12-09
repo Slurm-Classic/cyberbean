@@ -47,6 +47,7 @@ export function newCharacter(catalog?: Catalog): Character {
     roleRank: 4,
     stats: defaultStats(),
     damage: 0,
+    magicSkill: 0,
     skills: {},
     cyberware: [],
     weapons: [],

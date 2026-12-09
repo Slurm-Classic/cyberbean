@@ -27,6 +27,7 @@ import {
   weaponMagazine,
 } from "./lib/rules";
 import { effectiveItem, installUpgrade, uninstallUpgrade } from "./lib/upgrades";
+import { isRollableDamage, paySpellHp, spellDamage, spellHpCost, spellMagicModifier } from "./lib/spells";
 import {
   deleteCharacter,
   downloadAllCharacters,
@@ -45,13 +46,15 @@ import { EquippedLists } from "./components/EquippedLists";
 import { GearBrowser } from "./components/GearBrowser";
 import { RolePanel } from "./components/RolePanel";
 import { SkillsPanel } from "./components/SkillsPanel";
+import { SpellsPanel } from "./components/SpellsPanel";
 import { StatsPanel } from "./components/StatsPanel";
 
-type Tab = "sheet" | "skills" | "gear" | "combat" | "dice";
+type Tab = "sheet" | "skills" | "spells" | "gear" | "combat" | "dice";
 
 const TABS: Array<{ id: Tab; label: string }> = [
   { id: "sheet", label: "Sheet" },
   { id: "skills", label: "Skills" },
+  { id: "spells", label: "Spells" },
   { id: "gear", label: "Gear" },
   { id: "combat", label: "Combat" },
   { id: "dice", label: "Dice" },
@@ -276,6 +279,61 @@ export default function App() {
       die: result.die,
     });
     if (!result.success) update({ dead: true });
+  };
+
+  /**
+   * Elflines Online cast: INT + Magic + 1d10 vs the spell's range DV. HP cost
+   * is paid whether or not the cast succeeds ("casting costs HP directly").
+   */
+  const castSpell = (item: CatalogItem, enhanced: boolean, dv: number | null) => {
+    const cost = spellHpCost(item, enhanced);
+    const magic = character.magicSkill ?? 0;
+    const base = spellMagicModifier(character, magic);
+    const penalty = derived.actionPenalty;
+    const result = skillCheck(base + penalty);
+    const extra =
+      result.extra === null ? "" : ` ${result.crit === "success" ? "+" : "−"} ${result.extra}`;
+    const outcome =
+      dv === null ? "" : ` · ${result.total >= dv ? "SUCCESS" : "FAIL"} vs DV ${dv}`;
+
+    pushRoll({
+      label: `${item.name}${enhanced ? " (enhanced)" : ""}`,
+      detail: `1d10 [${result.die}] INT ${character.stats.int} + Magic ${magic}${
+        penalty ? ` ${formatMod(penalty)} wound` : ""
+      }${extra} = ${result.total}${outcome}${cost > 0 ? ` · HP -${cost}` : ""}`,
+      total: result.total,
+      crit: result.crit,
+      kind: "check",
+      die: result.die,
+      extra: result.extra,
+      penalty,
+    });
+
+    setCharacter((current) => (current ? paySpellHp(current, cost) : current));
+
+    const formula = spellDamage(item, enhanced);
+    if (formula && (dv === null || result.total >= dv)) {
+      if (isRollableDamage(formula)) {
+        const rolled = rollDamage(formula);
+        pushRoll({
+          label: `${item.name} damage`,
+          detail: `${formula} [${rolled.rolls.join(", ")}]${
+            rolled.bonus ? ` ${formatMod(rolled.bonus)}` : ""
+          }`,
+          total: rolled.total,
+          crit: null,
+          kind: "damage",
+        });
+      } else {
+        pushRoll({
+          label: `${item.name} damage`,
+          detail: `${formula} — roll manually`,
+          total: 0,
+          crit: null,
+          kind: "damage",
+        });
+      }
+    }
   };
 
   const damage = (
@@ -676,6 +734,16 @@ export default function App() {
               derived={derived}
               onSetSkill={setSkill}
               onRoll={roll}
+            />
+          )}
+
+          {tab === "spells" && (
+            <SpellsPanel
+              character={character}
+              byId={catalog.byId}
+              derived={derived}
+              onChange={update}
+              onCast={castSpell}
             />
           )}
 

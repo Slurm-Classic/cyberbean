@@ -19,7 +19,7 @@ This is a two-part project:
 
 **Working**
 
-- Production build passes (`npm run build`), TypeScript clean, 32 rules tests pass.
+- Production build passes (`npm run build`), TypeScript clean, 67 unit tests pass.
 - 1,801 catalog entries from the core book and 30+ expansions / DLC.
 - 58 tracked sources with expansion / compilation / bonus / free DLC labels,
   grouped filters, and a 2077-era flag; 1,685 items are source-tagged.
@@ -40,10 +40,13 @@ This is a two-part project:
 - **Role abilities**: all 10 roles now have structured rank data; Exec, Lawman,
   Media, Netrunner, Nomad, and Rockerboy use curated policy-safe rank bands and
   rank-roll modes.
+- **Spells (Elflines Online)**: 40 official spells; casting rolls INT + Magic +
+  1d10 against a manual range DV, pays the spell's HP cost, and supports the
+  enhanced form where the data has one.
 - **Robustness**: error boundary, unload/visibility autosave flush, storage
   quota banner, export-all backup, stricter imports, duplicate-ID remapping.
-- Deployment runbook exists in [`DEPLOY.md`](DEPLOY.md); nothing is published
-  yet and the repo is private.
+- Live at <https://slurm-classic.github.io/cyberbean/> (public repo); the
+  roberto/Cloudflare tunnel runbook is in [`DEPLOY.md`](DEPLOY.md).
 - Typed, counted inventory for gear, clothing, ammo, vehicles, drugs, decks,
   programs, and upgrades; legacy `gear[]` saves migrate automatically.
 - **2077-inspired visual theme**: Rajdhani/Orbitron UI faces, original
@@ -55,11 +58,14 @@ This is a two-part project:
 
 **Known gaps / where it stopped**
 
-- Vehicle/deck/netrunning mechanics are still catalog-only.
+- Vehicle/deck/netrunning mechanics are partial; ACPA and cyberpets are still
+  catalog-only.
 - Basic ammo is unlimited; only special ammo is consumed from inventory.
 - Weapon/cyberware upgrade modifiers are applied for the common numeric keys;
   exotic/situational modifiers still need a toggle.
-- Six of ten roles have no structured ability data.
+- Spell range DVs are entered manually; the ELM range-DV table is not in the
+  catalog.
+- All ten roles have structured ability data.
 
 See the README inside each folder for details.
 
