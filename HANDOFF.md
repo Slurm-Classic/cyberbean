@@ -15,7 +15,7 @@ they are not optional.
 
 - The app is **live and public** at the URL above, deployed by GitHub Actions
   on every push to `main` (tests + build run before publish).
-- Current verification: **67/67 tests**, clean `tsc`, clean `vite build`,
+- Current verification: **66/66 tests**, clean `tsc`, clean `vite build`,
   **1,801 items / 58 sources / 117 tables / 44 book codes**.
 - Artwork is **original SVG**; no Cyberpunk 2077/CDPR assets are in the repo.
 - The custom domain `cyber.b3-4n.xyz` is **not live**. It is blocked on
@@ -124,7 +124,7 @@ context clean.
 
 | Check | Result | Last run |
 |---|---|---|
-| `npm test` | 67 passed / 7 files | 8 Dec |
+| `npm test` | 66 passed / 7 files | 8 Dec |
 | `npx tsc --noEmit` | clean | 4 Dec |
 | `npm run build` | passes (~298 kB JS, 32 kB CSS) | 4 Dec |
 | `verify-data.ps1` | PASS — 1,801 items, 117 tables, 198 install refs | 4 Dec |
@@ -495,4 +495,4 @@ the existing tunnel config + DNS route. Full detail in `DEPLOY.md`.
 | 15 | Role emblems: inline SVG per Role, accent-tinted, fixed the mask bug |
 | 16 | Cleanup: dead code, deduped helpers, `any` removal, 56 tests |
 | 17 | CSS consolidation slices 1–2: 1,781 → 1,648 lines, zero computed diffs |
-| 18 | Spells: Elflines casting tab, HP cost, Magic skill, enhanced forms, 67 tests |
+| 18 | Spells: Elflines casting tab, HP cost, Magic skill, enhanced forms, 66 tests |

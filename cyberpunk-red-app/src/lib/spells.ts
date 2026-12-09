@@ -75,14 +75,3 @@ export function paySpellHp(character: Character, cost: number): Character {
   if (hp === 0) return character;
   return { ...character, damage: (character.damage ?? 0) + hp };
 }
-
-/** Catalog ids of spells the character owns, in inventory order. */
-export function knownSpellIds(character: Character, byId: Map<string, CatalogItem>): string[] {
-  const ids: string[] = [];
-  for (const entry of character.inventory ?? []) {
-    if (entry.qty <= 0) continue;
-    const item = byId.get(entry.catalogId);
-    if (item?.type === "spell") ids.push(item.id);
-  }
-  return ids;
-}

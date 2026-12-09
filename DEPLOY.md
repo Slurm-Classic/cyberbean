@@ -167,7 +167,7 @@ The site build is public-safe, so this path needs no code changes.
 
 ## Deploy checklist
 
-- [ ] `npm test` passes (currently 67 tests)
+- [ ] `npm test` passes (currently 66 tests)
 - [ ] `npm run build` passes
 - [ ] `verify-data.ps1` PASS
 - [ ] `verify-no-prose.ps1` PASS

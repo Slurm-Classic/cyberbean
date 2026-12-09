@@ -4,7 +4,6 @@ import { STAT_KEYS } from "../types";
 import {
   hasEnhancedSpell,
   isRollableDamage,
-  knownSpellIds,
   paySpellHp,
   spellDamage,
   spellHpCost,
@@ -122,20 +121,5 @@ describe("casting maths", () => {
     expect(paySpellHp(base, 0)).toBe(base);
     expect(paySpellHp(base, 3).damage).toBe(3);
     expect(paySpellHp(character({ damage: 5 }), 3).damage).toBe(8);
-  });
-});
-
-describe("knownSpellIds", () => {
-  it("returns only owned spell entries", () => {
-    const item = spell();
-    const byId = new Map<string, CatalogItem>([[item.id, item]]);
-    const c = character({
-      inventory: [
-        { catalogId: "spell-1", qty: 1 },
-        { catalogId: "weapon-1", qty: 1 },
-        { catalogId: "spell-1", qty: 0 },
-      ],
-    });
-    expect(knownSpellIds(c, byId)).toEqual(["spell-1"]);
   });
 });

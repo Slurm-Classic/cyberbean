@@ -19,7 +19,7 @@ This is a two-part project:
 
 **Working**
 
-- Production build passes (`npm run build`), TypeScript clean, 67 unit tests pass.
+- Production build passes (`npm run build`), TypeScript clean, 66 unit tests pass.
 - 1,801 catalog entries from the core book and 30+ expansions / DLC.
 - 58 tracked sources with expansion / compilation / bonus / free DLC labels,
   grouped filters, and a 2077-era flag; 1,685 items are source-tagged.
@@ -104,7 +104,7 @@ Then copy `data/cpr/items.json` and `data/cpr/book-codes.json` into
 
 ## Licensing
 
-App code is free to license as you like. Game content is © R. Talsorian Games
+App code is free to license as you like. Game content is Â© R. Talsorian Games
 and used under their
 [Homebrew Content Policy](https://rtalsoriangames.com/homebrew-content-policy/):
 free distribution is allowed, selling is not, and book text may not be
