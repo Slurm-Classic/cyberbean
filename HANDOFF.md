@@ -134,6 +134,7 @@ context clean.
 | Deploy | GitHub Pages workflow, green | 4 Dec |
 | Context tooling | `digest` agent on qwen-worker:9b; `compaction.background=false` | 4 Dec |
 | CSS slice 1 | Typography duplicates consolidated; 1,781 → 1,695 lines; 0 computed diffs | 8 Dec |
+| CSS slice 2 | Standalone theme/structure overrides merged; 1,695 → 1,648 lines; 0 computed diffs | 8 Dec |
 
 The 4 Dec rows were produced by the `sheet-tests` and `data-gates` subagents.
 Re-run those two after any change rather than verifying by hand.
@@ -226,10 +227,10 @@ workflow redeploys `main`. There is no server to roll back.
 
 ## Known tech debt (ranked)
 
-1. **CSS cascade (mostly resolved).** Slice 1 (8 Dec) consolidated all
-   duplicated typography into single rules: 1,781 → 1,695 lines, zero computed
-   differences. What remains is theme/structure overrides (colours, borders,
-   clip-paths) listed in the CSS section; optional and lower value.
+1. **CSS cascade (resolved 8 Dec).** Slices 1 and 2 consolidated the duplicated
+   typography and standalone theme/structure blocks: 1,781 → 1,648 lines, zero
+   computed differences. Only shared selector groups remain, and each of those is
+   a single rule — see the CSS section for the do-not-touch list.
 2. **`App.tsx` size.** 721 lines, mostly handler functions. Extracting a
    `useCharacterActions()` hook would trim it; no bug justifies it yet.
 3. **`items.json` tracked twice** (~1.7 MB each). A CI copy step from
@@ -241,20 +242,24 @@ workflow redeploys `main`. There is no server to roll back.
 
 ## Next up — CSS consolidation (resume here)
 
-**Status:** **slice 1 complete 8 Dec 2026.** Typography duplicates are
-consolidated; the file is **1,695 lines** (down 86). Theme/structure overrides
-(slice 2) remain untouched. Nothing is broken.
+**Status:** **slice 1 complete 8 Dec 2026; slice 2 complete 8 Dec 2026.** All
+standalone duplicate blocks are consolidated; the file is **1,648 lines** (down
+from 1,781). Four shared selector groups are left intact on purpose. Nothing is
+broken.
 
 **Slice 1 result:** 17 selectors now have a single rule each; 0 computed-style
-differences across Sheet / Skills / Gear / Combat / Dice versus the original CSS
-at the same viewport (font, colour, background, line-height, letter-spacing
-compared). `sheet-tests` PASS. No `styles.css` line endings were harmed (file is
-CRLF in the working tree).
+differences across Sheet / Skills / Gear / Combat / Dice vs the original CSS at
+the same viewport.
+
+**Slice 2 result:** 12 theme/structure blocks merged (`.save-dot`,
+`.menu summary`, `.menu-body`, `.char-header`, `.hp-fill`, `.hp-fill.low`,
+`button`, `.catalog-row:hover`, `.log-entry`, `.log-entry.success`,
+`.log-entry.failure`, `.footer`); 0 computed differences. `sheet-tests` PASS.
 
 **Goal:** one declaration per property per selector, with **no visual change** at
 any breakpoint.
 
-**File:** `cyberpunk-red-app/src/styles.css` — currently **1,695 lines**.
+**File:** `cyberpunk-red-app/src/styles.css` — currently **1,648 lines**.
 
 ### Why it is messy
 
@@ -324,32 +329,32 @@ RESULT: <n> selectors reviewed.
 1. **Done 8 Dec.** Fold shadowed typography declarations into the base rules.
 2. **Done 8 Dec.** Remove the readability layer; its winners now live in base.
 3. **Done 8 Dec.** Remove the HUD typography overrides.
-4. **Remaining (slice 2).** Sweep the theme/structure duplicates below. Optional,
-   lower value, higher risk; do it only with the same computed-style gate.
+4. **Done 8 Dec.** Merged the standalone theme/structure blocks; shared selector
+   groups are left intact (list below).
 
 After **every** slice: `sheet-tests`, re-capture the same screenshots, compare,
 and confirm the browser console is empty. If a screenshot changes, revert the
 slice and inspect before continuing.
 
-### Slice 2 — what is left (8 Dec)
+### Slice 2 — done 8 Dec
 
-These selectors still have two blocks, but the second block usually overrides
-**different properties** (colours, borders, clip-paths), not the same ones:
+Merged 12 standalone theme/structure blocks, removing 47 lines. The computed
+diff was 0 across all five tabs for font, colour, background, background-image,
+box-shadow, padding, border colours/widths, position, and clip-path.
 
-`.save-dot`, `.menu summary`, `.menu-body`, `.char-header`, `.derived`,
-`.hp-fill`, `.hp-fill.low`, `button`, `.catalog-row:hover`, `.log-entry`,
-`.log-entry.success`, `.log-entry.failure`, `textarea`, `.stat-base`, `.footer`
-(border colour), `.derived-value` (the shared colour rule with `.stat-value`).
+Intentionally left alone — these are **shared selector groups**, one rule each,
+not duplicates:
 
-Rules for slice 2:
+- `.stat-value, .derived-value, .skill-total, .log-total, .pending-total,
+  .mag-readout, .stat-base` — display font + tabular numerals
+- `.stat, .derived` — clip-path
+- `.stat-value, .derived-value` — text colour + shadow
+- `input, select, textarea` — UI font
 
-- Merge only when the later block's properties can move into the base rule
-  without crossing a higher-specificity rule that sits between them.
-- `.log-entry.success` / `.failure` override `border-left-color`; they are more
-  specific than `.log-entry`, so order does not protect them. Keep them or prove
-  the merge with the computed diff.
-- Do not touch the shared `.stat-value, .derived-value` colour rule without
-  updating both selectors.
+**Warning for future edits:** never delete a single selector out of one of these
+groups. Slice 2 first failed exactly that way (removing `.stat-base` left
+`.mag-readout,` dangling and attached the next rule to it). The computed diff
+caught it immediately; always run the diff after a CSS edit.
 
 ### Subagent sequence (recap)
 
@@ -374,7 +379,17 @@ Slice 1 (8 Dec):
 - [ ] Screenshot comparison at 1440 / 1024 / 390 (screenshot tool was unavailable
       this session; the computed-style diff was the gate instead)
 
-Slice 2 (theme/structure overrides) has not been started.
+Slice 2 (8 Dec):
+
+- [x] 12 standalone theme/structure blocks merged; no selector edited inside a
+      shared group
+- [x] 0 computed differences across all five tabs for font, colour, background,
+      background-image, box-shadow, padding, border colours/widths, position,
+      clip-path
+- [x] `sheet-tests` → `RESULT: PASS`
+- [x] Braces balanced (220/220) and no dangling selector commas
+- [x] `styles.css` reduced 1,695 → 1,648 lines (1,781 total)
+- [x] Live deploy spot-check after pushing
 
 ### Do not
 
@@ -395,8 +410,8 @@ Each slice is its own commit; `git revert <sha>` and push. Pages redeploys from
 
 1. **Custom domain** `cyber.b3-4n.xyz` — blocked on roberto/Cloudflare auth; see
    `DEPLOY.md` for the two unblock paths.
-2. **CSS consolidation** — slice 1 done 8 Dec (typography, 1,781 → 1,695 lines).
-   Slice 2 (theme/structure) is optional; details in
+2. **CSS consolidation** — done 8 Dec (slices 1 and 2, 1,781 → 1,648 lines,
+   zero computed differences). Details and the shared-group warning are in
    [Next up — CSS consolidation](#next-up--css-consolidation-resume-here).
 3. **Mechanics gaps** — ACPA, spells, cyberpets are catalog-only; vehicle/deck/
    netrunning mechanics are partial; situational upgrade toggles not built.
