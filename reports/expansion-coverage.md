@@ -11,6 +11,12 @@ values; no book prose.
 > These are **candidate** files. They are not merged into
 > `data/cpr/items.json`, `data/cpr/book-codes.json`, or the app.
 
+> **Status 10 Dec 2026:** IR4, IR5, and EVI were removed from the catalog
+> because their records were sourced from Studocu/fandom rather than official
+> RTG material. The sections below document that historical work and are not
+> part of the current catalog (1,684 items). Only official Foundry data and
+> `rtalsoriangames.com` PDFs are accepted now.
+
 ---
 
 ## 1. Summary

@@ -296,8 +296,8 @@
     {
         "code":  "EVI",
         "book":  "Everyday Items",
-        "count":  28,
-        "appearsIn":  28,
+        "count":  0,
+        "appearsIn":  0,
         "auto":  false,
         "sourceType":  "dlc",
         "isExpansion":  false,
@@ -464,8 +464,8 @@
     {
         "code":  "IR4",
         "book":  "Interface RED v4",
-        "count":  23,
-        "appearsIn":  96,
+        "count":  0,
+        "appearsIn":  73,
         "auto":  false,
         "sourceType":  "compilation",
         "isExpansion":  false,
@@ -478,8 +478,8 @@
     {
         "code":  "IR5",
         "book":  "Interface RED v5",
-        "count":  66,
-        "appearsIn":  182,
+        "count":  0,
+        "appearsIn":  116,
         "auto":  false,
         "sourceType":  "compilation",
         "isExpansion":  false,

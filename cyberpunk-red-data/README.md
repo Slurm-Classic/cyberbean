@@ -5,8 +5,8 @@ scaffold for a free character manager.
 
 **Status**
 
-- **1,801** catalog entries merged from two upstream repos and curated packs
-- **1,685** tagged items; the remaining 116 are roll tables without a book source
+- **1,684** catalog entries merged from two upstream repos and curated packs
+- **1,568** tagged items; the remaining 116 are roll tables without a book source
 - **58** tracked source records: 47 cataloged, 3 partial, 8 not cataloged yet
 - **117** real roll tables (Foundry folder stubs and the empty "DV Generic"
   template are removed)
@@ -15,6 +15,11 @@ scaffold for a free character manager.
 - Book prose stripped by default, with a prose gate **and** a structural
   integrity gate to keep it out
 - App scaffold in `../cyberpunk-red-app` (React + TypeScript + Vite, static)
+
+**Provenance (10 Dec 2026).** Only official RTG material is cataloged: the
+official Foundry modules plus records transcribed from `rtalsoriangames.com`
+PDFs. IR4 (Studocu), IR5 (fandom), and Everyday Items (fandom) were removed;
+their sections below are historical and no longer part of the catalog.
 
 ```
 cyberpunk-red-data/
@@ -70,7 +75,6 @@ Missing official products are tracked rather than faked:
 | JSK / EZM | Jumpstart Kit / Easy Mode | not cataloged |
 | DPK / NRD / TRD / GMS | Data Pack, Netrunning Deck, Trauma Deck, GM Screen | not cataloged |
 | SPM | Single Player Mode | not cataloged |
-| ITU / EVI / ELM | Invented Tech Upgrades, Everyday Items, ELO: Magic Returns | not cataloged |
 | NCT | Night City Tarot | cataloged (table tagged) |
 
 `manifest.json → sourceCoverage` is the machine-readable coverage report.
@@ -78,22 +82,26 @@ Missing official products are tracked rather than faked:
 ### Curated additions
 
 `data/curated/*.json` contains stats-only records for official content the
-upstream Foundry packs do not carry. `convert-packs.ps1` merges them, assigns
-stable `curated-*` IDs, and merges reprints back into existing items.
+upstream Foundry packs do not carry. **Only official RTG PDFs are accepted.**
+`convert-packs.ps1` merges them, assigns stable `curated-*` IDs, and merges
+reprints back into existing items.
 
-| Pack | Records | Confidence |
+| Pack | Records | Source |
 |---|---:|---|
-| IR4 Cyberfists of Fury | 23 martial arts | partial (5 forms lack public move stats) |
-| IR5 Solo of Fortune 2045 | 66 | medium (wiki stat blocks; paid-PDF pass recommended) |
-| YNB Your New Best Friend | 8 cyberpets | high (official PDF) |
-| ITU Invented Tech Upgrades | 18 | high (official PDF) |
-| EVI Everyday Items | 28 | partial (price/type/page only) |
-| ELM ELO: Magic Returns | 40 spells | high (official PDF) |
-| CWE Cyberware Enhancements | 9 | high (official PDF, 2077 era) |
+| YNB Your New Best Friend | 8 cyberpets | official PDF |
+| ITU Invented Tech Upgrades | 18 | official PDF |
+| ELM ELO: Magic Returns | 40 spells | official PDF |
+| CWE Cyberware Enhancements | 9 | official PDF (2077 era) |
+| EMK Edgerunners Mission Kit | 0 | metadata only |
 
-New catalog-only types — `cyberpet`, `spell`, `martialArt`, `explosive`,
-`acpa`, `acpaFrame`, `acpaShell` — are labeled and browsable; their mechanics
-are follow-on work.
+**Removed 10 Dec 2026 for provenance:** IR4 (23 martial arts, Studocu),
+IR5 (66 records, fandom), EVI (28 records, fandom). Those item types are no
+longer present in the catalog; their source codes remain in the legend because
+other official records cite them as reprints.
+
+`cyberpet` and `spell` records now have mechanics (Pets and Spells tabs).
+`martialArt`, `explosive`, `acpa`, `acpaFrame`, and `acpaShell` have no
+official-sourced records and are not in the catalog.
 
 ---
 
@@ -142,6 +150,9 @@ Every item gets:
 So a Black Chrome item reprinted in Interface RED shows `BLC` as its badge and
 `BLC · EXO · IR2` in its detail view. This is why some books have a low `count`
 but a high `appearsIn`: Danger Gal Dossier mostly reprints Black Chrome gear.
+
+Counts in this table predate the 10 Dec provenance purge; use
+`data/cpr/manifest.json` for current per-book numbers.
 
 | Code | Book | Originals | Appears in |
 |---|---|---:|---:|
@@ -210,6 +221,9 @@ but a high `appearsIn`: Danger Gal Dossier mostly reprints Black Chrome gear.
 | EMK | Cyberpunk: Edgerunners Mission Kit | expansion | partial |
 | EVI | Everyday Items | dlc | partial |
 | IR4 | Interface RED v4 | compilation | partial |
+
+EVI and IR4 still appear in the legend because other official records cite them
+as reprints, but neither has cataloged primary records after the 10 Dec purge.
 
 Full machine-readable legend: `data/cpr/book-codes.json`
 (`{ code, book, count, appearsIn, sourceType, era, status, … }`).

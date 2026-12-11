@@ -1,9 +1,9 @@
 # Handoff — resume here
 
-Last updated: **4 December 2026, ~03:15**
+Last updated: **10 December 2026**
 Live: <https://slurm-classic.github.io/cyberbean/>
 Repo: <https://github.com/Slurm-Classic/cyberbean> (public, branch `main`)
-Latest code commit: `d9c0c46` — cleanup pass (docs commits may sit on top)
+Latest code: `git log -1` (docs commits may sit on top)
 
 This file is the fastest way back in. Read it, then [`AGENTS.md`](AGENTS.md)
 (project rules) and the folder READMEs. `AGENTS.md` encodes the subagent rules;
@@ -16,7 +16,10 @@ they are not optional.
 - The app is **live and public** at the URL above, deployed by GitHub Actions
   on every push to `main` (tests + build run before publish).
 - Current verification: **73/73 tests**, clean `tsc`, clean `vite build`,
-  **1,801 items / 58 sources / 117 tables / 44 book codes**.
+  **1,684 items / 58 sources / 117 tables**.
+- **Official-source only:** the catalog comes from the official Foundry modules
+  and `rtalsoriangames.com` PDFs. Fandom/Studocu sourced packs were removed on
+  10 Dec (see Current state).
 - Artwork is **original SVG**; no Cyberpunk 2077/CDPR assets are in the repo.
 - No custom domain is configured; the GitHub Pages URL is the public one.
 - Work is done with **subagents**. Start with `sheet-tests`, then the specialist
@@ -125,9 +128,9 @@ context clean.
 | `npm test` | 73 passed / 8 files | 10 Dec |
 | `npx tsc --noEmit` | clean | 4 Dec |
 | `npm run build` | passes (~298 kB JS, 32 kB CSS) | 4 Dec |
-| `verify-data.ps1` | PASS — 1,801 items, 117 tables, 198 install refs | 4 Dec |
+| `verify-data.ps1` | PASS — 1,684 items, 117 tables, 198 install refs | 4 Dec |
 | `verify-no-prose.ps1` | PASS | 4 Dec |
-| Catalog | 1,801 items · 1,685 tagged · 116 untagged · 58 sources | 4 Dec |
+| Catalog | 1,684 items · 1,568 tagged · 116 untagged · 58 sources | 4 Dec |
 | Live site | 200 OK, catalog loads, empty console | 4 Dec |
 | Deploy | GitHub Pages workflow, green | 4 Dec |
 | Context tooling | `digest` agent on qwen-worker:9b; `compaction.background=false` | 4 Dec |
@@ -135,6 +138,7 @@ context clean.
 | CSS slice 2 | Standalone theme/structure overrides merged; 1,695 → 1,648 lines; 0 computed diffs | 8 Dec |
 | Spells | Elflines Online casting: 40 spells, INT + Magic + 1d10, HP cost, enhanced forms, manual DV | 8 Dec |
 | Cyberpets | 8 pets: canon HP/SW/Death Save/armor/attributes, attacks, skills, damage tracking, death save | 10 Dec |
+| Provenance purge | Removed IR4 (Studocu), IR5 and EVI (fandom): 1,801 → 1,684 items, 1,568 tagged | 10 Dec |
 
 The 4 Dec rows were produced by the `sheet-tests` and `data-gates` subagents.
 Re-run those two after any change rather than verifying by hand.
@@ -418,8 +422,9 @@ Each slice is its own commit; `git revert <sha>` and push. Pages redeploys from
    and pet attack DVs are manual.
 4. **Rules decisions** — Solo uses a 2-point/rank house rule (official is
    1/rank); Fixer/Medtech rolls still lack stat+skill.
-5. **Expansion gaps** — IR4 cyberfists (5 missing public forms), IR5 medium
-   confidence, EVI effects partial; EMK/NC45 metadata-only.
+5. **Expansion gaps** — IR4, IR5, and Everyday Items were removed on 10 Dec
+   because their records came from Studocu/fandom rather than official material.
+   EMK and NC45 remain metadata-only (no public player-item stats).
 
 ---
 
@@ -476,3 +481,4 @@ Each slice is its own commit; `git revert <sha>` and push. Pages redeploys from
 | 17 | CSS consolidation slices 1–2: 1,781 → 1,648 lines, zero computed diffs |
 | 18 | Spells: Elflines casting tab, HP cost, Magic skill, enhanced forms |
 | 19 | Cyberpets: Pets tab, canon stats/attacks/skills, damage tracking, death save |
+| 20 | Provenance purge: removed IR4 (Studocu), IR5/EVI (fandom); 1,684 items |

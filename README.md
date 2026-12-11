@@ -20,9 +20,11 @@ This is a two-part project:
 **Working**
 
 - Production build passes (`npm run build`), TypeScript clean, 73 unit tests pass.
-- 1,801 catalog entries from the core book and 30+ expansions / DLC.
+- 1,684 catalog entries from the core book and official expansions / DLC.
+- **Official-source only:** records come from the official Foundry modules or
+  `rtalsoriangames.com` PDFs. Fandom/Studocu packs were removed on 10 Dec.
 - 58 tracked sources with expansion / compilation / bonus / free DLC labels,
-  grouped filters, and a 2077-era flag; 1,685 items are source-tagged.
+  grouped filters, and a 2077-era flag; 1,568 items are source-tagged.
 - Character sheet: stats, derived HP / Seriously Wounded / Death Save,
   permanent Humanity, current EMP, 147 skills with rolls, role rank + themes,
   gear browser with source-book badges, weapons/armor/cyberware/gear lists,

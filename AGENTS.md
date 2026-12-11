@@ -47,11 +47,14 @@ Reply: RESULT: PASS/FAIL, then only the failing output.
 - Data: `cyberpunk-red-data` — PowerShell pipeline (Windows PowerShell 5.1, execution policy Restricted).
 - Live: <https://slurm-classic.github.io/cyberbean/> via the Pages workflow on `main`.
 - Deploy on push to `main`; the workflow runs tests and build before publishing.
-- Catalog today: 1,801 items, 58 sources, 117 tables, 44 book codes.
+- Catalog today: 1,684 items, 58 sources, 117 tables.
 
 ## Hard rules
 
 - Official RTG Cyberpunk RED content only. No third-party or homebrew data.
+- **Provenance gate:** catalog records must come from the official Foundry
+  modules or an `rtalsoriangames.com` PDF. Never merge records sourced from
+  fandom wikis, Studocu, Reddit, or other third-party uploads.
 - No Cyberpunk 2077 / CD Projekt Red assets. All artwork is original SVG (see `cyberpunk-red-app/ASSETS.md`).
 - Keep the RTG Homebrew Content Policy disclaimer in the footer. No paywalls or paid access.
 - Never commit `cyberpunk-red-data/data/raw/` (upstream book text) or `cyberpunk-red-app/dist/`.

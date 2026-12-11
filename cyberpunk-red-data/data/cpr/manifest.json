@@ -1,13 +1,13 @@
 {
-    "generatedAt":  "2026-12-04T01:15:29Z",
+    "generatedAt":  "2026-12-11T01:37:52Z",
     "sources":  [
                     "https://gitlab.com/cyberpunk-red-team/fvtt-cyberpunk-red-core",
                     "https://gitlab.com/cyberpunk-red-team/fvtt-cyberpunk-red-dlc"
                 ],
     "sourceLicense":  "GPL-3.0 (code); game content (c) R. Talsorian Games, used under the Homebrew Content Policy",
     "includesProse":  false,
-    "totalItems":  1801,
-    "taggedItems":  1685,
+    "totalItems":  1684,
+    "taggedItems":  1568,
     "untaggedItems":  116,
     "totalSources":  58,
     "catalogedSources":  47,
@@ -16,19 +16,19 @@
     "countsByType":  [
                          {
                              "type":  "weapon",
-                             "count":  295
-                         },
-                         {
-                             "type":  "gear",
-                             "count":  254
+                             "count":  282
                          },
                          {
                              "type":  "cyberware",
                              "count":  231
                          },
                          {
+                             "type":  "gear",
+                             "count":  223
+                         },
+                         {
                              "type":  "itemUpgrade",
-                             "count":  197
+                             "count":  189
                          },
                          {
                              "type":  "skill",
@@ -40,7 +40,7 @@
                          },
                          {
                              "type":  "ammo",
-                             "count":  117
+                             "count":  108
                          },
                          {
                              "type":  "clothing",
@@ -48,7 +48,7 @@
                          },
                          {
                              "type":  "armor",
-                             "count":  67
+                             "count":  64
                          },
                          {
                              "type":  "vehicle",
@@ -56,7 +56,7 @@
                          },
                          {
                              "type":  "drug",
-                             "count":  53
+                             "count":  45
                          },
                          {
                              "type":  "spell",
@@ -67,10 +67,6 @@
                              "count":  32
                          },
                          {
-                             "type":  "martialArt",
-                             "count":  23
-                         },
-                         {
                              "type":  "cyberdeck",
                              "count":  18
                          },
@@ -79,28 +75,12 @@
                              "count":  15
                          },
                          {
-                             "type":  "acpa",
-                             "count":  10
-                         },
-                         {
                              "type":  "role",
                              "count":  10
                          },
                          {
                              "type":  "cyberpet",
                              "count":  8
-                         },
-                         {
-                             "type":  "acpaShell",
-                             "count":  5
-                         },
-                         {
-                             "type":  "acpaFrame",
-                             "count":  4
-                         },
-                         {
-                             "type":  "explosive",
-                             "count":  3
                          }
                      ],
     "countsByBook":  [
@@ -118,14 +98,6 @@
                              "count":  214,
                              "appearsIn":  214,
                              "sourceType":  "expansion",
-                             "status":  "cataloged"
-                         },
-                         {
-                             "code":  "IR5",
-                             "book":  "Interface RED v5",
-                             "count":  66,
-                             "appearsIn":  182,
-                             "sourceType":  "compilation",
                              "status":  "cataloged"
                          },
                          {
@@ -161,14 +133,6 @@
                              "status":  "cataloged"
                          },
                          {
-                             "code":  "EVI",
-                             "book":  "Everyday Items",
-                             "count":  28,
-                             "appearsIn":  28,
-                             "sourceType":  "dlc",
-                             "status":  "partial"
-                         },
-                         {
                              "code":  "MWU",
                              "book":  "Midnight with the Upload",
                              "count":  26,
@@ -193,14 +157,6 @@
                              "status":  "cataloged"
                          },
                          {
-                             "code":  "IR4",
-                             "book":  "Interface RED v4",
-                             "count":  23,
-                             "appearsIn":  96,
-                             "sourceType":  "compilation",
-                             "status":  "partial"
-                         },
-                         {
                              "code":  "BCP",
                              "book":  "Black Chrome+",
                              "count":  22,
@@ -209,8 +165,16 @@
                              "status":  "cataloged"
                          },
                          {
-                             "code":  "CTR",
-                             "book":  "Collecting the Random",
+                             "code":  "TSS",
+                             "book":  "TotR - Street Stories",
+                             "count":  20,
+                             "appearsIn":  20,
+                             "sourceType":  "expansion",
+                             "status":  "cataloged"
+                         },
+                         {
+                             "code":  "HRP",
+                             "book":  "Hornet\u0027s Pharmacy",
                              "count":  20,
                              "appearsIn":  20,
                              "sourceType":  "dlc",
@@ -225,19 +189,11 @@
                              "status":  "cataloged"
                          },
                          {
-                             "code":  "HRP",
-                             "book":  "Hornet\u0027s Pharmacy",
+                             "code":  "CTR",
+                             "book":  "Collecting the Random",
                              "count":  20,
                              "appearsIn":  20,
                              "sourceType":  "dlc",
-                             "status":  "cataloged"
-                         },
-                         {
-                             "code":  "TSS",
-                             "book":  "TotR - Street Stories",
-                             "count":  20,
-                             "appearsIn":  20,
-                             "sourceType":  "expansion",
                              "status":  "cataloged"
                          },
                          {
@@ -289,14 +245,6 @@
                              "status":  "cataloged"
                          },
                          {
-                             "code":  "RDM",
-                             "book":  "12 Days of Redmas",
-                             "count":  15,
-                             "appearsIn":  15,
-                             "sourceType":  "dlc",
-                             "status":  "cataloged"
-                         },
-                         {
                              "code":  "GMT",
                              "book":  "Going Metal",
                              "count":  15,
@@ -307,6 +255,14 @@
                          {
                              "code":  "NCW",
                              "book":  "Night City Weather",
+                             "count":  15,
+                             "appearsIn":  15,
+                             "sourceType":  "dlc",
+                             "status":  "cataloged"
+                         },
+                         {
+                             "code":  "RDM",
+                             "book":  "12 Days of Redmas",
                              "count":  15,
                              "appearsIn":  15,
                              "sourceType":  "dlc",
@@ -369,18 +325,18 @@
                              "status":  "cataloged"
                          },
                          {
-                             "code":  "CCA",
-                             "book":  "Corporate Conapts \u0026 Studio Apartments",
-                             "count":  8,
-                             "appearsIn":  8,
-                             "sourceType":  "dlc",
-                             "status":  "cataloged"
-                         },
-                         {
                              "code":  "YNB",
                              "book":  "Your New Best Friend",
                              "count":  8,
                              "appearsIn":  14,
+                             "sourceType":  "dlc",
+                             "status":  "cataloged"
+                         },
+                         {
+                             "code":  "CCA",
+                             "book":  "Corporate Conapts \u0026 Studio Apartments",
+                             "count":  8,
+                             "appearsIn":  8,
                              "sourceType":  "dlc",
                              "status":  "cataloged"
                          },
@@ -409,14 +365,6 @@
                              "status":  "cataloged"
                          },
                          {
-                             "code":  "EXO",
-                             "book":  "Exotics of 2045",
-                             "count":  3,
-                             "appearsIn":  9,
-                             "sourceType":  "dlc",
-                             "status":  "cataloged"
-                         },
-                         {
                              "code":  "CHR",
                              "book":  "Chasing the Rabbit",
                              "count":  3,
@@ -425,19 +373,11 @@
                              "status":  "cataloged"
                          },
                          {
-                             "code":  "CYC",
-                             "book":  "Cyberchairs",
-                             "count":  2,
-                             "appearsIn":  2,
+                             "code":  "EXO",
+                             "book":  "Exotics of 2045",
+                             "count":  3,
+                             "appearsIn":  9,
                              "sourceType":  "dlc",
-                             "status":  "cataloged"
-                         },
-                         {
-                             "code":  "THR",
-                             "book":  "TotR - Hope Reborn",
-                             "count":  2,
-                             "appearsIn":  7,
-                             "sourceType":  "expansion",
                              "status":  "cataloged"
                          },
                          {
@@ -457,11 +397,19 @@
                              "status":  "cataloged"
                          },
                          {
-                             "code":  "IR2",
-                             "book":  "Interface RED v2",
-                             "count":  1,
-                             "appearsIn":  29,
-                             "sourceType":  "compilation",
+                             "code":  "THR",
+                             "book":  "TotR - Hope Reborn",
+                             "count":  2,
+                             "appearsIn":  7,
+                             "sourceType":  "expansion",
+                             "status":  "cataloged"
+                         },
+                         {
+                             "code":  "CYC",
+                             "book":  "Cyberchairs",
+                             "count":  2,
+                             "appearsIn":  2,
+                             "sourceType":  "dlc",
                              "status":  "cataloged"
                          },
                          {
@@ -473,24 +421,40 @@
                              "status":  "cataloged"
                          },
                          {
-                             "code":  "TRD",
-                             "book":  "Trauma Deck",
-                             "count":  0,
-                             "appearsIn":  0,
-                             "sourceType":  "accessory",
-                             "status":  "not-cataloged"
-                         },
-                         {
-                             "code":  "IR1",
-                             "book":  "Interface RED v1",
-                             "count":  0,
+                             "code":  "IR2",
+                             "book":  "Interface RED v2",
+                             "count":  1,
                              "appearsIn":  29,
                              "sourceType":  "compilation",
                              "status":  "cataloged"
                          },
                          {
-                             "code":  "SPM",
-                             "book":  "Single Player Mode",
+                             "code":  "IR3",
+                             "book":  "Interface RED v3",
+                             "count":  0,
+                             "appearsIn":  155,
+                             "sourceType":  "compilation",
+                             "status":  "cataloged"
+                         },
+                         {
+                             "code":  "IR4",
+                             "book":  "Interface RED v4",
+                             "count":  0,
+                             "appearsIn":  73,
+                             "sourceType":  "compilation",
+                             "status":  "partial"
+                         },
+                         {
+                             "code":  "IR5",
+                             "book":  "Interface RED v5",
+                             "count":  0,
+                             "appearsIn":  116,
+                             "sourceType":  "compilation",
+                             "status":  "cataloged"
+                         },
+                         {
+                             "code":  "TRD",
+                             "book":  "Trauma Deck",
                              "count":  0,
                              "appearsIn":  0,
                              "sourceType":  "accessory",
@@ -505,18 +469,10 @@
                              "status":  "not-cataloged"
                          },
                          {
-                             "code":  "JSK",
-                             "book":  "Cyberpunk RED Jumpstart Kit",
+                             "code":  "IR1",
+                             "book":  "Interface RED v1",
                              "count":  0,
-                             "appearsIn":  0,
-                             "sourceType":  "accessory",
-                             "status":  "not-cataloged"
-                         },
-                         {
-                             "code":  "IR3",
-                             "book":  "Interface RED v3",
-                             "count":  0,
-                             "appearsIn":  155,
+                             "appearsIn":  29,
                              "sourceType":  "compilation",
                              "status":  "cataloged"
                          },
@@ -527,14 +483,6 @@
                              "appearsIn":  0,
                              "sourceType":  "accessory",
                              "status":  "not-cataloged"
-                         },
-                         {
-                             "code":  "EMK",
-                             "book":  "Cyberpunk: Edgerunners Mission Kit",
-                             "count":  0,
-                             "appearsIn":  0,
-                             "sourceType":  "expansion",
-                             "status":  "partial"
                          },
                          {
                              "code":  "NRD",
@@ -567,6 +515,38 @@
                              "appearsIn":  0,
                              "sourceType":  "accessory",
                              "status":  "not-cataloged"
+                         },
+                         {
+                             "code":  "SPM",
+                             "book":  "Single Player Mode",
+                             "count":  0,
+                             "appearsIn":  0,
+                             "sourceType":  "accessory",
+                             "status":  "not-cataloged"
+                         },
+                         {
+                             "code":  "JSK",
+                             "book":  "Cyberpunk RED Jumpstart Kit",
+                             "count":  0,
+                             "appearsIn":  0,
+                             "sourceType":  "accessory",
+                             "status":  "not-cataloged"
+                         },
+                         {
+                             "code":  "EMK",
+                             "book":  "Cyberpunk: Edgerunners Mission Kit",
+                             "count":  0,
+                             "appearsIn":  0,
+                             "sourceType":  "expansion",
+                             "status":  "partial"
+                         },
+                         {
+                             "code":  "EVI",
+                             "book":  "Everyday Items",
+                             "count":  0,
+                             "appearsIn":  0,
+                             "sourceType":  "dlc",
+                             "status":  "partial"
                          }
                      ],
     "sourceCoverage":  [
@@ -787,8 +767,8 @@
                                "era":  "2045",
                                "status":  "partial",
                                "hasItemData":  true,
-                               "count":  28,
-                               "appearsIn":  28
+                               "count":  0,
+                               "appearsIn":  0
                            },
                            {
                                "code":  "EXO",
@@ -907,8 +887,8 @@
                                "era":  "2045",
                                "status":  "partial",
                                "hasItemData":  true,
-                               "count":  23,
-                               "appearsIn":  96
+                               "count":  0,
+                               "appearsIn":  73
                            },
                            {
                                "code":  "IR5",
@@ -917,8 +897,8 @@
                                "era":  "2045",
                                "status":  "cataloged",
                                "hasItemData":  true,
-                               "count":  66,
-                               "appearsIn":  182
+                               "count":  0,
+                               "appearsIn":  116
                            },
                            {
                                "code":  "ITU",
