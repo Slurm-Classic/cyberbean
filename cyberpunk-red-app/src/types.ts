@@ -142,6 +142,8 @@ export interface Character {
   weaponLoaded?: Record<string, number>;
   /** Host catalog ID -> installed child catalog IDs (upgrades/ammo). */
   installedItems?: Record<string, string[]>;
+  /** Per-cyberpet catalog ID -> damage taken; current HP = pet HP - damage. */
+  petDamage?: Record<string, number>;
   /** Loose rounds left over from partial ammo boxes, by ammo catalog ID. */
   ammoRounds?: Record<string, number>;
 

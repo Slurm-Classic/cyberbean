@@ -63,6 +63,7 @@ export function normalizeCharacter(input: Partial<Character>): Character {
     weaponAmmo: normalizeStringMap(input.weaponAmmo),
     weaponLoaded: normalizeNumberMap(input.weaponLoaded),
     installedItems: normalizeStringArrayMap(input.installedItems),
+    petDamage: normalizeNumberMap(input.petDamage),
     ammoRounds: normalizeNumberMap(input.ammoRounds),
     eurobucks: Number.isFinite(input.eurobucks) ? Math.max(0, Number(input.eurobucks)) : 0,
     notes: input.notes ?? "",

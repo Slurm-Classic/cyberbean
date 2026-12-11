@@ -61,6 +61,7 @@ export function newCharacter(catalog?: Catalog): Character {
     weaponAmmo: {},
     weaponLoaded: {},
     installedItems: {},
+    petDamage: {},
     ammoRounds: {},
     eurobucks: 500,
     notes: "",

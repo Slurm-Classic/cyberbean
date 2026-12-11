@@ -65,6 +65,11 @@ export function rollDamage(formula: string): DamageResult {
   };
 }
 
+/** Only simple XdY+Z formulas can be rolled automatically. */
+export function isRollableDamage(formula: string | null): boolean {
+  return Boolean(formula && /^\s*\d+d\d+\s*([+-]\s*\d+)?\s*$/i.test(formula));
+}
+
 export function formatMod(n: number): string {
   return n > 0 ? `+${n}` : `${n}`;
 }

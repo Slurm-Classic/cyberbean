@@ -19,7 +19,7 @@ This is a two-part project:
 
 **Working**
 
-- Production build passes (`npm run build`), TypeScript clean, 66 unit tests pass.
+- Production build passes (`npm run build`), TypeScript clean, 73 unit tests pass.
 - 1,801 catalog entries from the core book and 30+ expansions / DLC.
 - 58 tracked sources with expansion / compilation / bonus / free DLC labels,
   grouped filters, and a 2077-era flag; 1,685 items are source-tagged.
@@ -43,6 +43,9 @@ This is a two-part project:
 - **Spells (Elflines Online)**: 40 official spells; casting rolls INT + Magic +
   1d10 against a manual range DV, pays the spell's HP cost, and supports the
   enhanced form where the data has one.
+- **Cyberpets**: 8 official pets with their printed HP, Seriously Wounded,
+  Death Save, armor, attributes, attacks, and skills; damage is tracked per pet
+  and attacks roll 1d10 + Combat Number against a manual DV.
 - **Robustness**: error boundary, unload/visibility autosave flush, storage
   quota banner, export-all backup, stricter imports, duplicate-ID remapping.
 - Live at <https://slurm-classic.github.io/cyberbean/> (public repo); the
@@ -58,13 +61,12 @@ This is a two-part project:
 
 **Known gaps / where it stopped**
 
-- Vehicle/deck/netrunning mechanics are partial; ACPA and cyberpets are still
-  catalog-only.
+- Vehicle/deck/netrunning mechanics are partial; ACPA is still catalog-only.
 - Basic ammo is unlimited; only special ammo is consumed from inventory.
 - Weapon/cyberware upgrade modifiers are applied for the common numeric keys;
   exotic/situational modifiers still need a toggle.
-- Spell range DVs are entered manually; the ELM range-DV table is not in the
-  catalog.
+- Spell range DVs and pet attack DVs are entered manually; those tables are not
+  in the catalog.
 - All ten roles have structured ability data.
 
 See the README inside each folder for details.

@@ -14,6 +14,7 @@ bundled.
 | `src/assets/ui/tab-combat.svg` | Combat tab icon (crosshair) |
 | `src/assets/ui/tab-dice.svg` | Dice tab icon (d10) |
 | `src/assets/ui/tab-spells.svg` | Spells tab icon (spark) |
+| `src/assets/ui/tab-pets.svg` | Pets tab icon (paw) |
 | `src/assets/ui/night-city-backdrop.svg` | Original neon skyline/grid backdrop |
 | `src/components/RoleEmblem.tsx` | 10 original inline Role emblems: Solo reticle, Rockerboy guitar, Netrunner visor/jack, Tech gear + bolt, Medtech cross, Media camera, Lawman shield + star, Exec briefcase, Fixer exchange arrows, Nomad steering wheel |
 

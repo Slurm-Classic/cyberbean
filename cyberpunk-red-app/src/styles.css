@@ -441,6 +441,11 @@ textarea:focus,
   -webkit-mask-image: url("./assets/ui/tab-spells.svg");
 }
 
+.tab-icon-pets {
+  mask-image: url("./assets/ui/tab-pets.svg");
+  -webkit-mask-image: url("./assets/ui/tab-pets.svg");
+}
+
 /* ---------- layout ---------- */
 .layout {
   display: grid;
@@ -1656,6 +1661,101 @@ button:focus-visible::after {
   color: var(--accent-2);
   border: 1px solid var(--line);
   padding: 1px 5px;
+}
+
+.pet-traits {
+  border-top: 1px solid var(--line);
+  padding-top: 6px;
+}
+
+.pet-list {
+  display: grid;
+  gap: 12px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pet {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%);
+}
+
+.pet-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.pet-name {
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.pet-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.pet-damage {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.pet-attrs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text);
+}
+
+.pet-attrs b {
+  color: var(--accent-2);
+  font-weight: 600;
+}
+
+.pet-attacks,
+.pet-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pet-skill {
+  padding: 4px 8px;
+  font-size: 10px;
+}
+
+.pet-traits summary {
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-2);
+}
+
+.pet-traits ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  color: var(--muted);
+  font-size: 12px;
 }
 
 /* ---------- responsive ---------- */

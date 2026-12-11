@@ -29,6 +29,13 @@ import {
 import { effectiveItem, installUpgrade, uninstallUpgrade } from "./lib/upgrades";
 import { isRollableDamage, paySpellHp, spellDamage, spellHpCost, spellMagicModifier } from "./lib/spells";
 import {
+  healPet,
+  petDeathSave as petDeathSaveTarget,
+  setPetDamage,
+  type PetAttack,
+  type PetSkill,
+} from "./lib/pets";
+import {
   deleteCharacter,
   downloadAllCharacters,
   downloadCharacter,
@@ -47,14 +54,16 @@ import { GearBrowser } from "./components/GearBrowser";
 import { RolePanel } from "./components/RolePanel";
 import { SkillsPanel } from "./components/SkillsPanel";
 import { SpellsPanel } from "./components/SpellsPanel";
+import { PetsPanel } from "./components/PetsPanel";
 import { StatsPanel } from "./components/StatsPanel";
 
-type Tab = "sheet" | "skills" | "spells" | "gear" | "combat" | "dice";
+type Tab = "sheet" | "skills" | "spells" | "pets" | "gear" | "combat" | "dice";
 
 const TABS: Array<{ id: Tab; label: string }> = [
   { id: "sheet", label: "Sheet" },
   { id: "skills", label: "Skills" },
   { id: "spells", label: "Spells" },
+  { id: "pets", label: "Pets" },
   { id: "gear", label: "Gear" },
   { id: "combat", label: "Combat" },
   { id: "dice", label: "Dice" },
@@ -334,6 +343,81 @@ export default function App() {
         });
       }
     }
+  };
+
+  /** Cyberpet attacks use the printed Combat Number: 1d10 + CN. */
+  const petAttack = (item: CatalogItem, attack: PetAttack, dv: number | null) => {
+    const result = skillCheck(attack.combatNumber);
+    const extra =
+      result.extra === null ? "" : ` ${result.crit === "success" ? "+" : "−"} ${result.extra}`;
+    const outcome = dv === null ? "" : ` · ${result.total >= dv ? "HIT" : "MISS"} vs DV ${dv}`;
+
+    pushRoll({
+      label: `${item.name}: ${attack.name}`,
+      detail: `1d10 [${result.die}] + CN ${attack.combatNumber}${extra} = ${result.total}${outcome}`,
+      total: result.total,
+      crit: result.crit,
+      kind: "check",
+      die: result.die,
+      extra: result.extra,
+      penalty: 0,
+    });
+
+    if (attack.damage && (dv === null || result.total >= dv)) {
+      if (isRollableDamage(attack.damage)) {
+        const rolled = rollDamage(attack.damage);
+        pushRoll({
+          label: `${item.name}: ${attack.name} damage`,
+          detail: `${attack.damage} [${rolled.rolls.join(", ")}]${
+            rolled.bonus ? ` ${formatMod(rolled.bonus)}` : ""
+          }`,
+          total: rolled.total,
+          crit: null,
+          kind: "damage",
+        });
+      } else {
+        pushRoll({
+          label: `${item.name}: ${attack.name} damage`,
+          detail: `${attack.damage} — roll manually`,
+          total: 0,
+          crit: null,
+          kind: "damage",
+        });
+      }
+    }
+  };
+
+  /** Pet skills are already printed as totals, so the roll is 1d10 + total. */
+  const petSkill = (item: CatalogItem, skill: PetSkill) => {
+    const result = skillCheck(skill.total);
+    const extra =
+      result.extra === null ? "" : ` ${result.crit === "success" ? "+" : "−"} ${result.extra}`;
+    pushRoll({
+      label: `${item.name}: ${skill.name}`,
+      detail: `1d10 [${result.die}] + ${skill.total}${extra} = ${result.total}`,
+      total: result.total,
+      crit: result.crit,
+      kind: "check",
+      die: result.die,
+      extra: result.extra,
+    });
+  };
+
+  const petDeathSave = (item: CatalogItem) => {
+    const result = rollDeathSave(petDeathSaveTarget(item));
+    const verdict = result.success
+      ? "SURVIVE"
+      : result.autoFail
+        ? "NATURAL 10 — FAIL"
+        : "FAIL";
+    pushRoll({
+      label: `${item.name}: Death Save`,
+      detail: `1d10 [${result.die}] vs ${result.target} · ${verdict}`,
+      total: result.die,
+      crit: result.success ? "success" : "failure",
+      kind: "deathSave",
+      die: result.die,
+    });
   };
 
   const damage = (
@@ -744,6 +828,22 @@ export default function App() {
               derived={derived}
               onChange={update}
               onCast={castSpell}
+            />
+          )}
+
+          {tab === "pets" && (
+            <PetsPanel
+              character={character}
+              byId={catalog.byId}
+              onSetDamage={(item, next) =>
+                setCharacter((current) => (current ? setPetDamage(current, item, next) : current))
+              }
+              onHeal={(item) =>
+                setCharacter((current) => (current ? healPet(current, item) : current))
+              }
+              onAttack={petAttack}
+              onSkill={petSkill}
+              onDeathSave={petDeathSave}
             />
           )}
 

@@ -60,7 +60,7 @@ machine-specific credentials belong in this repository.
 
 ## Deploy checklist
 
-- [ ] `npm test` passes (currently 66 tests)
+- [ ] `npm test` passes (currently 73 tests)
 - [ ] `npm run build` passes
 - [ ] `verify-data.ps1` PASS
 - [ ] `verify-no-prose.ps1` PASS

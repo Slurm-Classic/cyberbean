@@ -15,13 +15,13 @@ they are not optional.
 
 - The app is **live and public** at the URL above, deployed by GitHub Actions
   on every push to `main` (tests + build run before publish).
-- Current verification: **66/66 tests**, clean `tsc`, clean `vite build`,
+- Current verification: **73/73 tests**, clean `tsc`, clean `vite build`,
   **1,801 items / 58 sources / 117 tables / 44 book codes**.
 - Artwork is **original SVG**; no Cyberpunk 2077/CDPR assets are in the repo.
 - No custom domain is configured; the GitHub Pages URL is the public one.
 - Work is done with **subagents**. Start with `sheet-tests`, then the specialist
   that matches the job. Do not burn main-context tokens reading whole files.
-- **Next up: Cyberpets or ACPA.** Spells are done; both remain catalog-only.
+- **Next up: ACPA.** Spells and cyberpets are done; ACPA remains catalog-only.
 
 ---
 
@@ -122,7 +122,7 @@ context clean.
 
 | Check | Result | Last run |
 |---|---|---|
-| `npm test` | 66 passed / 7 files | 8 Dec |
+| `npm test` | 73 passed / 8 files | 10 Dec |
 | `npx tsc --noEmit` | clean | 4 Dec |
 | `npm run build` | passes (~298 kB JS, 32 kB CSS) | 4 Dec |
 | `verify-data.ps1` | PASS — 1,801 items, 117 tables, 198 install refs | 4 Dec |
@@ -134,6 +134,7 @@ context clean.
 | CSS slice 1 | Typography duplicates consolidated; 1,781 → 1,695 lines; 0 computed diffs | 8 Dec |
 | CSS slice 2 | Standalone theme/structure overrides merged; 1,695 → 1,648 lines; 0 computed diffs | 8 Dec |
 | Spells | Elflines Online casting: 40 spells, INT + Magic + 1d10, HP cost, enhanced forms, manual DV | 8 Dec |
+| Cyberpets | 8 pets: canon HP/SW/Death Save/armor/attributes, attacks, skills, damage tracking, death save | 10 Dec |
 
 The 4 Dec rows were produced by the `sheet-tests` and `data-gates` subagents.
 Re-run those two after any change rather than verifying by hand.
@@ -412,9 +413,9 @@ Each slice is its own commit; `git revert <sha>` and push. Pages redeploys from
 2. **CSS consolidation** — done 8 Dec (slices 1 and 2, 1,781 → 1,648 lines,
    zero computed differences). Details and the shared-group warning are in
    [Next up — CSS consolidation](#next-up--css-consolidation-resume-here).
-3. **Mechanics gaps** — spells are done (8 Dec). ACPA and cyberpets are still
+3. **Mechanics gaps** — spells and cyberpets are done (8–10 Dec). ACPA is still
    catalog-only; vehicle/deck/netrunning mechanics are partial. Spell range DVs
-   are manual until the ELM table is added.
+   and pet attack DVs are manual.
 4. **Rules decisions** — Solo uses a 2-point/rank house rule (official is
    1/rank); Fixer/Medtech rolls still lack stat+skill.
 5. **Expansion gaps** — IR4 cyberfists (5 missing public forms), IR5 medium
@@ -473,4 +474,5 @@ Each slice is its own commit; `git revert <sha>` and push. Pages redeploys from
 | 15 | Role emblems: inline SVG per Role, accent-tinted, fixed the mask bug |
 | 16 | Cleanup: dead code, deduped helpers, `any` removal, 56 tests |
 | 17 | CSS consolidation slices 1–2: 1,781 → 1,648 lines, zero computed diffs |
-| 18 | Spells: Elflines casting tab, HP cost, Magic skill, enhanced forms, 66 tests |
+| 18 | Spells: Elflines casting tab, HP cost, Magic skill, enhanced forms |
+| 19 | Cyberpets: Pets tab, canon stats/attacks/skills, damage tracking, death save |
