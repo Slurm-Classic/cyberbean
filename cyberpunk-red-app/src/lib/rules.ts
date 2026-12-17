@@ -74,6 +74,12 @@ export function formatMod(n: number): string {
   return n > 0 ? `+${n}` : `${n}`;
 }
 
+/** "+ 4" / "− 2" for a natural 10/1 explosion, or "" when there was none. */
+export function critNote(result: CheckResult): string {
+  if (result.extra === null) return "";
+  return ` ${result.crit === "success" ? "+" : "−"} ${result.extra}`;
+}
+
 function statValue(c: Character, key: StatKey): number {
   return c.stats[key] ?? 0;
 }

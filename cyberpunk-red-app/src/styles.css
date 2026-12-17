@@ -1599,7 +1599,7 @@ button:focus-visible::after {
 }
 
 /* ---------- spells ---------- */
-.spell-toolbar {
+.panel-toolbar {
   display: flex;
   flex-wrap: wrap;
   gap: 12px 18px;
@@ -1661,11 +1661,6 @@ button:focus-visible::after {
   color: var(--accent-2);
   border: 1px solid var(--line);
   padding: 1px 5px;
-}
-
-.pet-traits {
-  border-top: 1px solid var(--line);
-  padding-top: 6px;
 }
 
 .pet-list {
@@ -1740,6 +1735,11 @@ button:focus-visible::after {
 .pet-skill {
   padding: 4px 8px;
   font-size: 10px;
+}
+
+.pet-traits {
+  border-top: 1px solid var(--line);
+  padding-top: 6px;
 }
 
 .pet-traits summary {

@@ -17,6 +17,7 @@ import {
   armorLocationSP,
   armorSummary,
   attackBonus,
+  critNote,
   cyberwareLoss,
   derivedStats,
   effectiveStatValue,
@@ -591,5 +592,13 @@ describe("range DVs", () => {
       system: { dvTable: "DV Pistol", damage: "2d6", rof: 2, isRanged: true },
     });
     expect(weaponRangeDV(pistol, 7, tables, true)).toMatchObject({ dv: 15, table: "DV Pistol" });
+  });
+});
+
+describe("critNote", () => {
+  it("formats explosion notes", () => {
+    expect(critNote({ die: 10, extra: 4, total: 20, crit: "success" })).toBe(" + 4");
+    expect(critNote({ die: 1, extra: 3, total: 4, crit: "failure" })).toBe(" − 3");
+    expect(critNote({ die: 7, extra: null, total: 13, crit: null })).toBe("");
   });
 });

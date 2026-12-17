@@ -54,9 +54,6 @@ export function spellDamage(item: CatalogItem, enhanced: boolean): string | null
   return raw;
 }
 
-/** Only simple XdY+Z formulas can be rolled automatically. */
-export { isRollableDamage } from "./rules";
-
 /** Elflines casting: INT + Magic skill (the spell's `skill` field is "Magic (INT)"). */
 export function spellMagicModifier(character: Character, magicSkill = 0): number {
   const int = Number(character.stats?.int ?? 0) || 0;

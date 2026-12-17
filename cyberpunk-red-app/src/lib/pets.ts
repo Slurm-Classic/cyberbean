@@ -1,6 +1,6 @@
 import type { CatalogItem, Character, WoundState } from "../types";
 
-export const PET_ATTRIBUTE_ORDER = [
+const PET_ATTRIBUTE_ORDER = [
   "INT",
   "REF",
   "DEX",

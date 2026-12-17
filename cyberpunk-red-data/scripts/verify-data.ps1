@@ -11,6 +11,7 @@
       * every roll-table result has a range and a description/name
       * every roll-table documentId resolves
       * sourceCode is included in sourceCodes
+      * any sourceUrl is an official rtalsoriangames.com URL
       * roll tables actually contain results (no folder stubs)
       * the output contains no U+FFFD replacement characters
 
@@ -109,6 +110,22 @@ foreach ($item in $items) {
     }
 }
 $untagged = $items.Count - $tagged
+
+# Official provenance: a sourceUrl, when present, must come from RTG.
+$badSource = @()
+foreach ($item in $items) {
+    $rawUrl = $item.system.sourceUrl
+    if (-not $rawUrl) { continue }
+    $hostName = ''
+    try { $hostName = ([Uri][string]$rawUrl).Host.ToLowerInvariant() } catch { $hostName = '' }
+    if ($hostName -ne 'rtalsoriangames.com' -and $hostName -ne 'www.rtalsoriangames.com') {
+        $badSource += $item
+    }
+}
+if ($badSource.Count -gt 0) {
+    $names = (@($badSource | Select-Object -First 3 | ForEach-Object { $_.name }) -join ', ')
+    Fail "$($badSource.Count) item(s) have a non-official sourceUrl (first: $names)"
+}
 
 # Manifest and legend must agree.
 if ([int]$manifest.totalItems -ne $items.Count) {

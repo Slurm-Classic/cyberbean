@@ -64,7 +64,7 @@ export function PetsPanel({
         roll 1d10 plus the listed number; this sheet does not invent commands.
       </p>
 
-      <div className="spell-toolbar">
+      <div className="panel-toolbar">
         <label className="inline-field">
           Attack DV
           <input
@@ -116,7 +116,7 @@ export function PetsPanel({
                       type="number"
                       min={0}
                       max={hp}
-                      value={damage}
+                      value={Math.max(0, Math.min(hp, damage))}
                       onChange={(e) => onSetDamage(item, Number(e.target.value))}
                       aria-label={`${item.name} damage taken`}
                     />

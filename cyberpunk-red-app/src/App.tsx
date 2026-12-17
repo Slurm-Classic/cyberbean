@@ -15,9 +15,11 @@ import {
   toggleInventoryEquipped,
 } from "./lib/character";
 import {
+  critNote,
   d10,
   derivedStats,
   formatMod,
+  isRollableDamage,
   resolveItems,
   rollDamage,
   rollDeathSave,
@@ -27,7 +29,7 @@ import {
   weaponMagazine,
 } from "./lib/rules";
 import { effectiveItem, installUpgrade, uninstallUpgrade } from "./lib/upgrades";
-import { isRollableDamage, paySpellHp, spellDamage, spellHpCost, spellMagicModifier } from "./lib/spells";
+import { paySpellHp, spellDamage, spellHpCost, spellMagicModifier } from "./lib/spells";
 import {
   healPet,
   petDeathSave as petDeathSaveTarget,
@@ -246,10 +248,7 @@ export default function App() {
     const penalty = derived.actionPenalty;
     const result = skillCheck(modifier + penalty);
     const crit = result.crit;
-    const extra =
-      result.extra === null
-        ? ""
-        : ` ${crit === "success" ? "+" : "−"} ${result.extra}`;
+    const extra = critNote(result);
     const outcome =
       typeof dv === "number"
         ? ` · ${result.total >= dv ? "HIT" : "MISS"} vs DV ${dv}`
@@ -290,6 +289,30 @@ export default function App() {
     if (!result.success) update({ dead: true });
   };
 
+  /** Roll simple dice into the log; non-formula damage is flagged for manual rolls. */
+  const logDamageRoll = (label: string, formula: string) => {
+    if (isRollableDamage(formula)) {
+      const rolled = rollDamage(formula);
+      pushRoll({
+        label,
+        detail: `${formula} [${rolled.rolls.join(", ")}]${
+          rolled.bonus ? ` ${formatMod(rolled.bonus)}` : ""
+        }`,
+        total: rolled.total,
+        crit: null,
+        kind: "damage",
+      });
+    } else {
+      pushRoll({
+        label,
+        detail: `${formula} — roll manually`,
+        total: 0,
+        crit: null,
+        kind: "damage",
+      });
+    }
+  };
+
   /**
    * Elflines Online cast: INT + Magic + 1d10 vs the spell's range DV. HP cost
    * is paid whether or not the cast succeeds ("casting costs HP directly").
@@ -300,8 +323,7 @@ export default function App() {
     const base = spellMagicModifier(character, magic);
     const penalty = derived.actionPenalty;
     const result = skillCheck(base + penalty);
-    const extra =
-      result.extra === null ? "" : ` ${result.crit === "success" ? "+" : "−"} ${result.extra}`;
+    const extra = critNote(result);
     const outcome =
       dv === null ? "" : ` · ${result.total >= dv ? "SUCCESS" : "FAIL"} vs DV ${dv}`;
 
@@ -322,34 +344,14 @@ export default function App() {
 
     const formula = spellDamage(item, enhanced);
     if (formula && (dv === null || result.total >= dv)) {
-      if (isRollableDamage(formula)) {
-        const rolled = rollDamage(formula);
-        pushRoll({
-          label: `${item.name} damage`,
-          detail: `${formula} [${rolled.rolls.join(", ")}]${
-            rolled.bonus ? ` ${formatMod(rolled.bonus)}` : ""
-          }`,
-          total: rolled.total,
-          crit: null,
-          kind: "damage",
-        });
-      } else {
-        pushRoll({
-          label: `${item.name} damage`,
-          detail: `${formula} — roll manually`,
-          total: 0,
-          crit: null,
-          kind: "damage",
-        });
-      }
+      logDamageRoll(`${item.name} damage`, formula);
     }
   };
 
   /** Cyberpet attacks use the printed Combat Number: 1d10 + CN. */
   const petAttack = (item: CatalogItem, attack: PetAttack, dv: number | null) => {
     const result = skillCheck(attack.combatNumber);
-    const extra =
-      result.extra === null ? "" : ` ${result.crit === "success" ? "+" : "−"} ${result.extra}`;
+    const extra = critNote(result);
     const outcome = dv === null ? "" : ` · ${result.total >= dv ? "HIT" : "MISS"} vs DV ${dv}`;
 
     pushRoll({
@@ -364,34 +366,14 @@ export default function App() {
     });
 
     if (attack.damage && (dv === null || result.total >= dv)) {
-      if (isRollableDamage(attack.damage)) {
-        const rolled = rollDamage(attack.damage);
-        pushRoll({
-          label: `${item.name}: ${attack.name} damage`,
-          detail: `${attack.damage} [${rolled.rolls.join(", ")}]${
-            rolled.bonus ? ` ${formatMod(rolled.bonus)}` : ""
-          }`,
-          total: rolled.total,
-          crit: null,
-          kind: "damage",
-        });
-      } else {
-        pushRoll({
-          label: `${item.name}: ${attack.name} damage`,
-          detail: `${attack.damage} — roll manually`,
-          total: 0,
-          crit: null,
-          kind: "damage",
-        });
-      }
+      logDamageRoll(`${item.name}: ${attack.name} damage`, attack.damage);
     }
   };
 
   /** Pet skills are already printed as totals, so the roll is 1d10 + total. */
   const petSkill = (item: CatalogItem, skill: PetSkill) => {
     const result = skillCheck(skill.total);
-    const extra =
-      result.extra === null ? "" : ` ${result.crit === "success" ? "+" : "−"} ${result.extra}`;
+    const extra = critNote(result);
     pushRoll({
       label: `${item.name}: ${skill.name}`,
       detail: `1d10 [${result.die}] + ${skill.total}${extra} = ${result.total}`,

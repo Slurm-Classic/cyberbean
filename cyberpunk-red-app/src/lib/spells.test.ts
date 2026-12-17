@@ -3,13 +3,13 @@ import type { CatalogItem, Character } from "../types";
 import { STAT_KEYS } from "../types";
 import {
   hasEnhancedSpell,
-  isRollableDamage,
   paySpellHp,
   spellDamage,
   spellHpCost,
   spellMagicModifier,
   spellVariant,
 } from "./spells";
+import { isRollableDamage } from "./rules";
 
 function spell(overrides: Partial<CatalogItem> = {}): CatalogItem {
   return {

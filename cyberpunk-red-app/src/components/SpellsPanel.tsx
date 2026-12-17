@@ -41,7 +41,7 @@ export function SpellsPanel({ character, byId, derived, onChange, onCast }: Prop
         range DV. An elf knows at most 3 spells from a Spellstone.
       </p>
 
-      <div className="spell-toolbar">
+      <div className="panel-toolbar">
         <label className="inline-field">
           Magic (INT)
           <input
@@ -82,6 +82,8 @@ export function SpellsPanel({ character, byId, derived, onChange, onCast }: Prop
             const enhanced = spellVariant(item, true);
             const standardCost = spellHpCost(item, false);
             const enhancedCost = spellHpCost(item, true);
+            const standardDamage = spellDamage(item, false);
+            const enhancedDamage = spellDamage(item, true);
             const canEnhance = hasEnhancedSpell(item);
             return (
               <li className="spell" key={item.id}>
@@ -94,9 +96,7 @@ export function SpellsPanel({ character, byId, derived, onChange, onCast }: Prop
                   <span>HP {standardCost}</span>
                   <span>{standard.range ?? "—"}</span>
                   <span>
-                    {spellDamage(item, false)
-                      ? `DMG ${spellDamage(item, false)}`
-                      : "No damage"}
+                    {standardDamage ? `DMG ${standardDamage}` : "No damage"}
                   </span>
                   {standard.elementality && standard.elementality !== "None" ? (
                     <span>{standard.elementality}</span>
@@ -111,7 +111,7 @@ export function SpellsPanel({ character, byId, derived, onChange, onCast }: Prop
                 {canEnhance ? (
                   <p className="muted small">
                     Enhanced: HP {enhancedCost} · {enhanced.range ?? "—"} ·{" "}
-                    {spellDamage(item, true) ?? "No damage"}
+                    {enhancedDamage ?? "No damage"}
                     {enhanced.elementality && enhanced.elementality !== "None"
                       ? ` · ${enhanced.elementality}`
                       : ""}

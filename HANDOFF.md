@@ -128,7 +128,7 @@ context clean.
 | `npm test` | 73 passed / 8 files | 10 Dec |
 | `npx tsc --noEmit` | clean | 4 Dec |
 | `npm run build` | passes (~298 kB JS, 32 kB CSS) | 4 Dec |
-| `verify-data.ps1` | PASS — 1,684 items, 117 tables, 198 install refs | 4 Dec |
+| `verify-data.ps1` | PASS — 1,684 items, 117 tables, 198 install refs | 13 Dec |
 | `verify-no-prose.ps1` | PASS | 4 Dec |
 | Catalog | 1,684 items · 1,568 tagged · 116 untagged · 58 sources | 4 Dec |
 | Live site | 200 OK, catalog loads, empty console | 4 Dec |
@@ -432,6 +432,9 @@ Each slice is its own commit; `git revert <sha>` and push. Pages redeploys from
 
 - **Restart Vite after changing exported module shapes.** HMR can serve stale
   `character.ts`/`storage.ts` and throw `does not provide an export named …`.
+- `verify-data.ps1` now fails if any record carries a non-`rtalsoriangames.com`
+  `sourceUrl`. Add new catalog records only from official Foundry data or RTG
+  PDFs.
 - **React 19 ignores inline `mask-image` styles.** That is why role icons were
   solid squares. Use inline SVG with `currentColor` (see `RoleEmblem.tsx`).
 - `data/raw/` is not committed (upstream book text). `fetch-packs.ps1` rebuilds it.
